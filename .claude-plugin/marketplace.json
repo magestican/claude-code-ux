@@ -1,0 +1,12 @@
+{
+  "name": "magestican-ux",
+  "owner": { "name": "magestican", "url": "https://github.com/magestican" },
+  "description": "UX rules and a page audit for Claude Code",
+  "plugins": [
+    {
+      "name": "ux",
+      "source": "./",
+      "description": "UX rules for Claude Code and ux-audit, which measures the first phone screen of a page and asks Claude to look at the screenshots."
+    }
+  ]
+}

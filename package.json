@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-ux",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UX rules for Claude Code and ux-audit, which measures the first phone screen of a page",
+  "license": "MIT",
+  "repository": "github:magestican/claude-code-ux",
+  "engines": { "node": ">=20" },
+  "bin": { "ux-audit": "bin/ux-audit.mjs", "ux-look": "bin/ux-look.mjs" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "playwright-core": "1.62.1" }
+}
