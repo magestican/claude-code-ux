@@ -5,7 +5,7 @@ description: UX rules and a measuring tool for websites, web apps, landing pages
 
 # UX: the first phone screen is the content
 
-Sources for the rules are in `${CLAUDE_PLUGIN_ROOT}/knowledge/PRACTICES.md` (P01 to P31) and
+Sources for the rules are in `${CLAUDE_PLUGIN_ROOT}/knowledge/PRACTICES.md` (P01 to P37) and
 `${CLAUDE_PLUGIN_ROOT}/knowledge/NATIVE.md` (N01 to N08). The project's own design system and the person's own words
 come before anything here.
 
@@ -19,7 +19,7 @@ come before anything here.
 
 ## Big picture first
 
-Look at the whole first phone screen (390 x 664) and the whole page at 1440 wide before any CSS detail. What does a
+Look at the whole first phone screen (390 x 664) and the first desktop screen (1440 x 900) before any CSS detail. What does a
 person see before scrolling, and is it what they came for? Fix order and layout before colours, radii and shadows.
 
 ## The first phone screen (P01 to P08)
@@ -31,6 +31,25 @@ person see before scrolling, and is it what they came for? Fix order and layout 
 5. **No dead bands** (over 40 px of nothing) and no double gutters, where a card's padding sits inside the page's.
 6. **Nothing covers content.** Dock floating buttons, banners and chat bubbles, or reserve room for them.
 7. **Results before the map or the big picture.**
+
+## The desktop screen (P10, P32 to P37)
+
+A desktop page is laid out again, never the phone page stretched. The phone is designed first; then, at 1440 x 900:
+1. **What belongs together stands side by side on the first screen.** Everything needed to decide or act is there without
+   scrolling: for a product the picture, name, price, options, button, delivery AND its few details. Before anything goes
+   below the fold, look for empty space above it. A fold that hides four short facts beside an empty half screen is a defect.
+2. **A big showpiece section below may repeat facts, never be their only place.** Say them small on the first screen, then
+   show them large. The same goes for text that waits for a scroll effect.
+3. **Pick the shape by the content** (P34): one thing with its facts = main pane about 2/3 + side pane; a list you open things
+   from = list and detail side by side; many equal things = a grid that adds columns; reading = one column with the contents,
+   notes or the next step beside it. A tool keeps its inputs and its result next to each other, in one group.
+4. **Use the width, not the size.** Do not fill a wide screen by blowing up the title or the picture. A panel holding two lines
+   in half a screen of colour is empty space, and a full-height colour band reads as the end of the page.
+5. **Text lines 50 to 75 characters** (`max-width: 70ch`), whatever the window.
+6. **Show what the phone had to hide:** open the accordions and tabs, show the menu, keep filters in view. Tables: the first
+   column names the row, headers stay, a row opens beside the table and not in a dialog over it (P35).
+Check: `ux-audit` **UX-25** measures the page at 1440 x 900: it fails when the few things below the fold would have fitted in the
+empty room above it, and warns on lines of 100 characters or more. It cannot judge the shape: open the desktop shot.
 
 ## Spacing
 

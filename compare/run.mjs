@@ -1,4 +1,4 @@
-// Builds the same three pages with plain Claude Code and with this plugin, several times each.
+// Builds the same pages with plain Claude Code and with this plugin, several times each.
 // Usage: node compare/run.mjs <empty output dir> [--runs 3] [--at-once 3] [--model claude-opus-5-6] [--effort high] [--only tool-raw-1]
 // Uses your own Claude Code login and usage. Then: node compare/measure.mjs <the same dir>
 import { spawn } from "node:child_process";

@@ -30,7 +30,7 @@ const urlOf = (n) => `http://127.0.0.1:${server.address().port}/${n}/`;
 /** ux-audit on all pages of one task, with the options its README gives for that kind of page. */
 function audit(task) {
   const out = path.join(dir, `audit-${task}.json`);
-  const extra = { shop: ["--media", "content"], article: ["--screen", "reading"], tool: ["--screen", "app"] }[task] || [];
+  const extra = { shop: ["--media", "content"], article: ["--screen", "reading"], tool: ["--screen", "app"], dashboard: ["--screen", "app"], checkout: ["--screen", "app"], search: ["--media", "content", "--screen", "app"] }[task] || [];
   const mine = names.filter((n) => n.startsWith(`${task}-`));
   return new Promise((ok, no) => {
     const p = spawn(process.execPath, [path.join(here, "..", "bin", "ux-audit.mjs"), ...mine.map(urlOf), ...extra, "--page", "answer", "--json", out], { stdio: ["ignore", "ignore", "inherit"] });
@@ -91,6 +91,15 @@ async function look(browser, name) {
     const { found } = await p.evaluate(READABLE, Object.values(facts));
     r.factsOnFirstScreen = found.filter(Boolean).length;
     r.factsAsked = found.length;
+    const wide = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const w = await wide.newPage();
+    await w.goto(urlOf(name));
+    await w.waitForTimeout(1200);
+    const all = { ...facts, ...Object.fromEntries(j.details.map((x) => [x, [x]])) };
+    const onDesk = (await w.evaluate(READABLE, Object.values(all))).found;
+    await wide.close();
+    r.factsOnFirstDesktopScreen = onDesk.filter(Boolean).length;
+    r.factsAskedDesktop = onDesk.length;
     r.factsMissing = Object.keys(facts).filter((_, i) => !found[i]);
   }
   if (task === "tool") {
@@ -152,7 +161,7 @@ for (const t of tasks) for (const s of ["raw", "ux"]) {
 fs.writeFileSync(path.join(dir, "results.json"), `${JSON.stringify({ typical, runs }, null, 1)}\n`);
 for (const n of names) {
   const r = runs[n], id = (l) => l.map((x) => x.split(":")[0]).join(",") || 0;
-  const own = r.wordsOnFirstScreen ?? (r.factsAsked ? `${r.factsOnFirstScreen}/${r.factsAsked} ${r.factsMissing.join("/")}` : `${r.answerAfterOneTap} ${r.totalFor100}`);
+  const own = r.wordsOnFirstScreen ?? (r.factsAsked ? `${r.factsOnFirstScreen}/${r.factsAsked} ${r.factsMissing.join("/")}, desktop ${r.factsOnFirstDesktopScreen}/${r.factsAskedDesktop}` : r.totalFor100 != null ? `${r.answerAfterOneTap} ${r.totalFor100}` : "");
   console.log([n, `content ${r.contentPct}%`, `fails ${id(r.fails)}`, `warns ${id(r.warns)}`, `axe ${r.axe.join(",") || 0}`, own, `${r.seconds}s $${r.usd}`, `plugin ${r.plugin}`, `audit ${r.ranAudit}`].join(" | "));
 }
 console.log(typical);

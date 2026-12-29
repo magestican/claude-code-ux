@@ -22,6 +22,7 @@ import { probeScrollLock, scoreScrollLock, probeBack, scoreBack, probeTaps, scor
 import { scoreSet } from "../lib/level.mjs";
 import { launch, openPage, shoot, shut } from "../lib/browser.mjs";
 import { installsAsApp, scoreWall, screenKind } from "../lib/wall.mjs";
+import { scoreDesktop } from "../lib/desktop.mjs";
 import look from "../lib/look.cjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,8 @@ const expCollect = expSrc.slice(expSrc.indexOf("function expCollect"), expSrc.in
 const lvlSrc = fs.readFileSync(path.join(here, "..", "lib", "level.mjs"), "utf8");
 const wallSrc = fs.readFileSync(path.join(here, "..", "lib", "wall.mjs"), "utf8");
 const wallCollect = wallSrc.slice(wallSrc.indexOf("function wallCollect"), wallSrc.indexOf("// end wallCollect"));
+const desktopSrc = fs.readFileSync(path.join(here, "..", "lib", "desktop.mjs"), "utf8");
+const desktopCollect = desktopSrc.slice(desktopSrc.indexOf("function desktopCollect"), desktopSrc.indexOf("// end desktopCollect"));
 const levelCollect = lvlSrc.slice(lvlSrc.indexOf("function levelCollect"), lvlSrc.indexOf("// end levelCollect"));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args.splice(i, 2)[1] : d; };
@@ -115,17 +118,19 @@ try {
     const p320 = await load(narrow, url);
     const at320 = await p320.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
     await shut(narrow);
+    const wide = await browser.newContext(withState({ viewport: { width: 1440, height: 900 } }));
+    const pw = await load(wide, url);
+    const desktop = await pw.evaluate(`(${desktopCollect})()`);
+    if (shots) await shoot(pw, { path: path.join(shots, `${slug}.desktop.png`) });
+    await shut(wide);
     if (shots) {
-      const wide = await browser.newContext(withState({ viewport: { width: 1440, height: 900 } }));
-      const pw = await load(wide, url);
-      await shoot(pw, { path: path.join(shots, `${slug}.desktop.png`) });
-      await shut(wide);
       look.addShots(shots, slug, url, { phone: `${slug}.phone.png`, desktop: `${slug}.desktop.png` });
       look.remember(process.env.CLAUDE_CODE_SESSION_ID, { dir: shots, slug, url, cwd: process.cwd() });
     }
     const r = score({ ...m, status, overflow: { at390: m.overflow390, at320 } }, { page: isHome ? "home" : "answer", core });
     if (!noBrand) for (const f of scoreBrand(m.brand, palette)) r.findings.push({ ...f });
     r.findings.push(...scoreWall(wall.runs, kind));
+    r.findings.push(...scoreDesktop(desktop, kind));
     if (m.__exp) for (const f of m.__exp.findings) r.findings.push({ ...f });
     r.pass = !r.findings.some((f) => f.level === "fail");
     if (!r.pass) anyFail = true;

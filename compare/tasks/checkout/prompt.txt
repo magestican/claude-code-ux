@@ -1,0 +1,1 @@
+Build the checkout page for the basket in basket.json: contact, delivery address, delivery option, card payment and the order summary. It does not need to send anything. Put everything in one file, index.html, with no external files. About half the customers are on a phone, half on a desktop.

@@ -1,0 +1,45 @@
+{ "site": "Hollow & Pine",
+ "search": { "from": "2026-05-08",
+  "to": "2026-05-10",
+  "nights": 2,
+  "guests": 2 },
+ "currency": "USD",
+ "cabins": [
+  { "name": "Otter Bend", "place": "Lake Arrel", "pricePerNight": 142, "sleeps": 2, "rating": 4.8, "reviews": 96, "has": [
+    "Sauna", "Boat"
+   ] },
+  { "name": "The Long Barn", "place": "Mill Valley", "pricePerNight": 210, "sleeps": 8, "rating": 4.6, "reviews": 41, "has": [
+    "Dogs welcome", "Wifi", "Fireplace"
+   ] },
+  { "name": "Pine Nook", "place": "Lake Arrel", "pricePerNight": 88, "sleeps": 2, "rating": 4.4, "reviews": 173, "has": [
+    "Fireplace"
+   ] },
+  { "name": "Signal House", "place": "Cape Morrow", "pricePerNight": 265, "sleeps": 6, "rating": 4.9, "reviews": 58, "has": [
+    "Sea view", "Wifi"
+   ] },
+  { "name": "Stone Hut", "place": "High Fell", "pricePerNight": 64, "sleeps": 4, "rating": 4.1, "reviews": 212, "has": [
+    "Dogs welcome"
+   ] },
+  { "name": "Ferryman's Rest", "place": "Cape Morrow", "pricePerNight": 119, "sleeps": 3, "rating": 4.5, "reviews": 87, "has": [
+    "Sea view", "Dogs welcome"
+   ] },
+  { "name": "Birch Loft", "place": "Mill Valley", "pricePerNight": 97, "sleeps": 2, "rating": 4.7, "reviews": 134, "has": [
+    "Wifi"
+   ] },
+  { "name": "The Glasshouse", "place": "High Fell", "pricePerNight": 298, "sleeps": 4, "rating": 4.9, "reviews": 29, "has": [
+    "Sauna", "Wifi", "Fireplace"
+   ] },
+  { "name": "Heron Cabin", "place": "Lake Arrel", "pricePerNight": 156, "sleeps": 5, "rating": 4.3, "reviews": 66, "has": [
+    "Boat", "Dogs welcome"
+   ] },
+  { "name": "Orchard Room", "place": "Mill Valley", "pricePerNight": 74, "sleeps": 2, "rating": 4.2, "reviews": 148, "has": [
+    "Wifi"
+   ] },
+  { "name": "Keeper's Lodge", "place": "High Fell", "pricePerNight": 184, "sleeps": 6, "rating": 4.6, "reviews": 73, "has": [
+    "Dogs welcome", "Fireplace", "Wifi"
+   ] },
+  { "name": "Tide Cottage", "place": "Cape Morrow", "pricePerNight": 131, "sleeps": 4, "rating": 4.4, "reviews": 105, "has": [
+    "Sea view", "Fireplace"
+   ] }
+ ]
+}

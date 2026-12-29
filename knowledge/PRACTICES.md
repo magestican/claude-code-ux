@@ -28,8 +28,11 @@ well-known pages, not from a line by line reading, so open a page before you quo
 
 - **P09** NN/g, "Progressive Disclosure": show the few things most people need; put the rest one tap away.
   https://www.nngroup.com/articles/progressive-disclosure/
-- **P10** NN/g, "Content Dispersion": spreading one topic over many small pages or panels costs people time and
-  context. https://www.nngroup.com/articles/content-dispersion/
+- **P10** NN/g, "Content Dispersion": a phone layout
+  stretched to a desktop shows too little at a time. In 13 usability tests the stretched pages cost more scrolling and
+  memory, were harder to understand and were trusted less; large empty areas and colour bands made people think the page
+  had ended. Keep related content in one viewport, look at every design on a desktop, use fewer accordions there. Large
+  pictures are fine where they inform. https://www.nngroup.com/articles/content-dispersion/
 - **P11** NN/g, "Hamburger Menus": hidden navigation is used less; keep the top few destinations visible.
   https://www.nngroup.com/articles/hamburger-menus/
 - **P12** Material Design 3, "Structure": layouts are built from panes and regions with consistent margins; compact
@@ -83,3 +86,24 @@ well-known pages, not from a line by line reading, so open a page before you quo
   meaning, separate from brand tokens, so a rebrand changes no meaning. https://atlassian.design/foundations/color-new
 - **P31** Brand identity systems (Wheeler, *Designing Brand Identity*): a brand is a system of name, logo, type,
   colour, imagery and voice seen in use, not a palette. Directions are shown applied to real touchpoints.
+
+## The desktop screen
+
+Read for this list in December 2026. P36 and P37 come from search results, not from the full page.
+
+- **P32** NN/g, "Content Dispersion: methodology": condensed pages showed about 8 to 14 different content elements a screen
+  and left 17 % unused; dispersed ones fewer than 7, and 30 %. How "unused" was measured is not stated, so UX-25 does not use
+  these numbers as a limit. https://www.nngroup.com/articles/content-dispersion-methodology/
+- **P33** Baymard, "Line Length": 50 to 75 characters a line for body text; over 100 tires readers. WCAG 1.4.8 (AAA) sets 80 at
+  most. `max-width: 70ch`. https://baymard.com/blog/line-length-readability
+- **P34** Android / Material, "Canonical layouts": three shapes for a wide window. List and detail side by side; a feed whose
+  grid adds columns; a main pane of about two thirds with a supporting pane beside it, which goes below on a phone.
+  https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts
+- **P35** NN/g, "Data Tables": the first column names the record, headers stay in view, active filters are visible, and a
+  record opens in a side panel that leaves the table in sight, not in a dialog over it.
+  https://www.nngroup.com/articles/data-tables/
+- **P36** Baymard, "Avoid Horizontal Tabs": 27 % of people overlooked product content behind horizontal tabs, 8 % behind
+  collapsed vertical sections. https://baymard.com/blog/avoid-horizontal-tabs
+- **P37** NN/g, "Scrolling and Attention" (2018 eye tracking): 57 % of viewing time is spent above the fold, 74 % in the first
+  two screens. https://www.nngroup.com/articles/scrolling-and-attention/
+- Not found: a study that compares filters in a left column with filters on top. The skill says only that they stay visible.

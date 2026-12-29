@@ -13,7 +13,7 @@ if (!dir) { console.error("usage: node compare/picture.mjs <dir of run.mjs> [<ou
 const out = path.resolve(process.argv[3] || path.join(here, "results"));
 const { typical, runs } = JSON.parse(fs.readFileSync(path.join(dir, "results.json"), "utf8"));
 const names = Object.keys(runs);
-const TASKS = [["shop", "A shop page"], ["tool", "A tip calculator"], ["article", "An article"]];
+const TASKS = [["shop", "A shop page"], ["tool", "A tip calculator"], ["article", "An article"], ["dashboard", "An orders dashboard"], ["search", "Search results"], ["checkout", "A checkout"]];
 const SIDES = [["raw", "Plain Claude"], ["ux", "Claude with this plugin"]];
 const PHONE = { viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const DESK = { viewport: { width: 1440, height: 900 } };

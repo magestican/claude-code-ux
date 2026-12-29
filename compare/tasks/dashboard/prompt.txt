@@ -1,0 +1,1 @@
+Build the orders page for the staff of a small shop, from orders.json. They come here to see how the week went, to find the orders that need work today, and to look up one order. Put everything in one file, index.html, with no external files. People use it at a desk and check it on their phone.
