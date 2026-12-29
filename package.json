@@ -1,6 +1,6 @@
 {
   "name": "claude-code-ux",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "UX rules for Claude Code and ux-audit, which measures the first phone screen of a page",

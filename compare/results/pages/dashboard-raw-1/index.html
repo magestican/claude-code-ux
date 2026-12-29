@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Orders · Fern &amp; Field</title>
+<style>
+:root {
+  --page: #ffffff;
+  --panel: #eef3ee;
+  --ink: #17211b;
+  --ink-2: #536058;
+  --line: #dbe2dc;
+  --field-line: #7d8a81;
+  --hover: #f4f7f4;
+  --fern: #2c7a4b;
+  --fern-soft: #d5e5d9;
+  --late: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121714;
+    --panel: #1a211c;
+    --ink: #e7ede8;
+    --ink-2: #a3b0a7;
+    --line: #2c352f;
+    --field-line: #728077;
+    --hover: #1a211c;
+    --fern: #4fa673;
+    --fern-soft: #2a3d31;
+    --late: #ff8a7d;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, table { margin: 0; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--fern); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Phone first: the week on top, the orders under it */
+.side { background: var(--panel); padding: 16px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; }
+h1 { font-size: 1.125rem; font-weight: 650; }
+.today { color: var(--ink-2); font-size: .875rem; }
+
+.week { margin-top: 12px; }
+.week h2 { font-size: .875rem; font-weight: 500; color: var(--ink-2); }
+.sum { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; }
+.sum strong { font-size: 2rem; line-height: 1.2; font-weight: 650; letter-spacing: -.02em; }
+.sum span, .note { color: var(--ink-2); font-size: .875rem; }
+.note { margin-top: 8px; }
+
+.days { display: grid; grid-template-columns: repeat(7, 1fr); margin: 8px -6px 0; }
+.day {
+  display: grid; grid-template-rows: auto 56px auto; justify-items: center; gap: 4px;
+  padding: 6px 0; border-radius: 8px; font-size: .8125rem;
+}
+.day .amount { order: -1; font-variant-numeric: tabular-nums; }
+.day .name { color: var(--ink-2); order: 1; }
+.track { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; }
+.bar { width: 22px; height: calc(var(--v) * 100%); background: var(--fern); border-radius: 4px 4px 0 0; }
+.day[aria-pressed="true"] { background: var(--fern-soft); }
+.day[aria-pressed="true"] .name { color: var(--ink); font-weight: 600; }
+
+main { padding: 16px; min-height: 100vh; min-height: 100dvh; }
+.tools { display: grid; gap: 12px; }
+.find label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 4px; }
+.find input {
+  width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--field-line);
+  border-radius: 8px; background: var(--page); font-size: 1rem;
+}
+.find input::placeholder { color: var(--ink-2); opacity: 1; }
+.find input:focus-visible { outline-offset: -1px; }
+
+.views { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.view { min-height: 44px; padding: 0 2px; font-size: .9375rem; color: var(--ink-2); white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.view span { font-variant-numeric: tabular-nums; margin-left: 2px; }
+.view[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--fern); }
+
+.head { margin: 20px 0 4px; }
+.head h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; overflow-wrap: anywhere; }
+.head p { color: var(--ink-2); font-size: .9375rem; }
+.reset { min-height: 44px; font-size: .9375rem; font-weight: 600; color: var(--fern); text-decoration: underline; text-underline-offset: 3px; }
+
+table, tbody { display: block; }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+th { text-align: left; font-weight: 500; }
+.group { display: block; padding: 18px 0 6px; }
+.group th { display: block; padding: 0; font-weight: 650; }
+.group .do { margin-left: 4px; }
+.group .do { font-weight: 400; color: var(--ink-2); }
+.is-late { color: var(--late); }
+.row {
+  display: grid; grid-template-columns: auto 1fr auto auto; column-gap: 8px; align-items: baseline;
+  grid-template-areas: "who state state total" "what what when when";
+  padding: 10px 0; border-top: 1px solid var(--line);
+}
+.row td, .row th { padding: 0; }
+.who { grid-area: who; font-weight: 600; }
+.state { grid-area: state; }
+.total { grid-area: total; text-align: right; font-variant-numeric: tabular-nums; }
+.what { grid-area: what; display: flex; flex-wrap: wrap; column-gap: 8px; }
+.when { grid-area: when; text-align: right; }
+.what, .when, .state { font-size: .875rem; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.status { white-space: nowrap; }
+.status .icon { vertical-align: -.125em; margin-right: 5px; }
+.status.is-late { font-weight: 600; color: var(--late); }
+/* The date is dropped on phones where the age already says it */
+.aged .date { display: none; }
+
+@media (hover: hover) {
+  .day:hover .bar { filter: brightness(1.12); }
+  .day:not([aria-pressed="true"]):hover { background: color-mix(in srgb, var(--fern-soft) 50%, transparent); }
+  .view:hover { color: var(--ink); }
+}
+
+@media (max-width: 359px) { .view { font-size: .8125rem; } }
+
+/* Wide enough for a real table */
+@media (min-width: 700px) {
+  .side, main { padding: 24px; }
+  .tools { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 32px; }
+  .find { max-width: 340px; }
+  .views { gap: 24px; justify-content: flex-start; }
+  .day { grid-template-rows: auto 72px auto; }
+
+  table { display: table; width: 100%; border-collapse: collapse; }
+  tbody { display: table-row-group; }
+  thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  thead th { font-size: .875rem; color: var(--ink-2); padding: 8px 16px 8px 0; }
+  thead th.total { text-align: right; padding-right: 0; }
+  .group { display: table-row; }
+  .group th { display: table-cell; padding: 20px 0 8px; }
+  .row { display: table-row; }
+  .row td, .row th { border-top: 1px solid var(--line); padding: 9px 16px 9px 0; font-size: .9375rem; color: var(--ink); }
+  .row td.total { padding-right: 0; }
+  .row .what { display: table-cell; }
+  .num { display: inline-block; margin-right: 12px; }
+  .when { text-align: left; white-space: nowrap; }
+  .age { color: var(--ink-2); }
+  .aged .date { display: inline; }
+  .aged .age { margin-left: 6px; }
+}
+@media (min-width: 700px) and (hover: hover) { .row:hover { background: var(--hover); } }
+
+/* At a desk: the week stays in view beside the list */
+@media (min-width: 1040px) {
+  body { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100vh; }
+  .side { padding: 28px 24px; }
+  .side-in { position: sticky; top: 28px; }
+  .top { display: block; }
+  h1 { font-size: 1.375rem; line-height: 1.3; }
+  .week { margin-top: 32px; }
+  .sum { display: block; }
+  .sum strong { display: block; font-size: 3rem; line-height: 1.15; }
+  .days { grid-template-columns: 1fr; margin: 20px -10px 0; }
+  .day { grid-template-columns: 52px 1fr 44px; grid-template-rows: 36px; gap: 8px; align-items: center; justify-items: stretch; padding: 0 10px; font-size: .9375rem; text-align: left; }
+  .day .name { order: -1; }
+  .day .amount { order: 1; text-align: right; }
+  .track { justify-content: flex-start; align-items: center; }
+  .bar { width: calc(var(--v) * 100%); height: 16px; border-radius: 0 4px 4px 0; }
+  .note { margin-top: 16px; }
+  main { padding: 28px 40px 48px; max-width: 1120px; }
+}
+</style>
+</head>
+<body>
+
+<header class="side">
+  <div class="side-in">
+    <div class="top">
+      <h1><span id="shop"></span> orders</h1>
+      <p class="today" id="today"></p>
+    </div>
+    <section class="week" aria-labelledby="week-title">
+      <h2 id="week-title">Sales, last 7 days</h2>
+      <p class="sum"><strong id="week-total"></strong> <span id="week-orders"></span></p>
+      <div class="days" id="days" role="group" aria-label="Sales by day"></div>
+      <p class="note"><span id="returns"></span>Pick a day to see its orders.</p>
+    </section>
+  </div>
+</header>
+
+<main>
+  <div class="tools" id="tools">
+    <div class="find" role="search">
+      <label for="q">Find an order</label>
+      <input id="q" type="search" placeholder="Number, customer or item" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    </div>
+    <div class="views" id="views" role="group" aria-label="Show orders"></div>
+  </div>
+  <div class="head">
+    <div aria-live="polite"><h2 id="list-title"></h2><p id="list-note"></p></div>
+    <button class="reset" id="reset" type="button">Back to orders that need work</button>
+  </div>
+  <table id="table" role="table" aria-labelledby="list-title"></table>
+</main>
+
+<!-- The contents of orders.json. To update the page, replace everything between the script tags. -->
+<script type="application/json" id="data">
+{ "shop": "Fern & Field",
+ "today": "2026-03-12",
+ "currency": "USD",
+ "salesPerDay": [
+  { "date": "2026-03-06", "total": 331 },
+  { "date": "2026-03-07", "total": 379 },
+  { "date": "2026-03-08", "total": 427 },
+  { "date": "2026-03-09", "total": 315 },
+  { "date": "2026-03-10", "total": 363 },
+  { "date": "2026-03-11", "total": 411 },
+  { "date": "2026-03-12", "total": 299 }
+ ],
+ "orders": [
+  { "order": "FF-2084", "date": "2026-03-12", "customer": "Ines Duarte", "item": "Trail Bottle 750 ml", "total": 19, "status": "New" },
+  { "order": "FF-2083", "date": "2026-03-12", "customer": "Leo Marchetti", "item": "Enamel Mug", "total": 56.5, "status": "New" },
+  { "order": "FF-2082", "date": "2026-03-12", "customer": "Mei Lindqvist", "item": "Camp Lantern", "total": 93, "status": "New" },
+  { "order": "FF-2081", "date": "2026-03-12", "customer": "Sam Whitlock", "item": "Wool Blanket", "total": 130.5, "status": "Packed" },
+  { "order": "FF-2080", "date": "2026-03-11", "customer": "Hana Brandt", "item": "Rain Shell", "total": 167, "status": "Late" },
+  { "order": "FF-2079", "date": "2026-03-11", "customer": "Tom Okafor", "item": "Trail Bottle 750 ml", "total": 44.5, "status": "Returned" },
+  { "order": "FF-2078", "date": "2026-03-11", "customer": "Ada Novak", "item": "Enamel Mug", "total": 81, "status": "Packed" },
+  { "order": "FF-2077", "date": "2026-03-11", "customer": "Ravi Castell", "item": "Camp Lantern", "total": 118.5, "status": "Packed" },
+  { "order": "FF-2076", "date": "2026-03-10", "customer": "Ines Duarte", "item": "Folding Stool", "total": 155, "status": "Packed" },
+  { "order": "FF-2075", "date": "2026-03-10", "customer": "Leo Marchetti", "item": "Rain Shell", "total": 32.5, "status": "Packed" },
+  { "order": "FF-2074", "date": "2026-03-10", "customer": "Mei Lindqvist", "item": "Trail Bottle 750 ml", "total": 69, "status": "Packed" },
+  { "order": "FF-2073", "date": "2026-03-10", "customer": "Sam Whitlock", "item": "Enamel Mug", "total": 106.5, "status": "Packed" },
+  { "order": "FF-2072", "date": "2026-03-09", "customer": "Hana Brandt", "item": "Wool Blanket", "total": 143, "status": "Returned" },
+  { "order": "FF-2071", "date": "2026-03-09", "customer": "Tom Okafor", "item": "Folding Stool", "total": 20.5, "status": "Late" },
+  { "order": "FF-2070", "date": "2026-03-09", "customer": "Ada Novak", "item": "Rain Shell", "total": 57, "status": "Sent" },
+  { "order": "FF-2069", "date": "2026-03-09", "customer": "Ravi Castell", "item": "Trail Bottle 750 ml", "total": 94.5, "status": "Sent" },
+  { "order": "FF-2068", "date": "2026-03-08", "customer": "Ines Duarte", "item": "Camp Lantern", "total": 131, "status": "Sent" },
+  { "order": "FF-2067", "date": "2026-03-08", "customer": "Leo Marchetti", "item": "Wool Blanket", "total": 168.5, "status": "Sent" },
+  { "order": "FF-2066", "date": "2026-03-08", "customer": "Mei Lindqvist", "item": "Folding Stool", "total": 45, "status": "Sent" },
+  { "order": "FF-2065", "date": "2026-03-08", "customer": "Sam Whitlock", "item": "Rain Shell", "total": 82.5, "status": "Returned" },
+  { "order": "FF-2064", "date": "2026-03-07", "customer": "Hana Brandt", "item": "Enamel Mug", "total": 119, "status": "Sent" },
+  { "order": "FF-2063", "date": "2026-03-07", "customer": "Tom Okafor", "item": "Camp Lantern", "total": 156.5, "status": "Sent" },
+  { "order": "FF-2062", "date": "2026-03-07", "customer": "Ada Novak", "item": "Wool Blanket", "total": 33, "status": "Late" },
+  { "order": "FF-2061", "date": "2026-03-07", "customer": "Ravi Castell", "item": "Folding Stool", "total": 70.5, "status": "Sent" },
+  { "order": "FF-2060", "date": "2026-03-06", "customer": "Ines Duarte", "item": "Trail Bottle 750 ml", "total": 107, "status": "Sent" },
+  { "order": "FF-2059", "date": "2026-03-06", "customer": "Leo Marchetti", "item": "Enamel Mug", "total": 144.5, "status": "Sent" },
+  { "order": "FF-2058", "date": "2026-03-06", "customer": "Mei Lindqvist", "item": "Camp Lantern", "total": 21, "status": "Returned" },
+  { "order": "FF-2057", "date": "2026-03-06", "customer": "Sam Whitlock", "item": "Wool Blanket", "total": 58.5, "status": "Sent" }
+ ]
+}
+</script>
+
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById('data').textContent);
+  const $ = id => document.getElementById(id);
+
+  // The work queue, in the order to do it
+  const WORK = [
+    { status: 'Late', todo: 'to send first' },
+    { status: 'New', todo: 'to pack' },
+    { status: 'Packed', todo: 'to send' }
+  ];
+  const ICONS = {
+    Late: 'M8 4.5v4M8 11.2v.1M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13',
+    New: 'M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M8 5v6M5 8h6',
+    Packed: 'M2 5l6-3 6 3v6.5l-6 3-6-3zM2 5l6 3 6-3M8 8v6.5',
+    Sent: 'M2.5 8.5l3.5 3.5 7.5-8',
+    Returned: 'M6 3L2.5 6.5 6 10M2.5 6.5H10a3.5 3.5 0 0 1 0 7H7'
+  };
+
+  const orders = data.orders;
+  const needsWork = o => WORK.some(w => w.status === o.status);
+  const VIEWS = [
+    { id: 'work', label: 'Needs work', test: needsWork },
+    { id: 'sent', label: 'Sent', test: o => o.status === 'Sent' },
+    { id: 'returned', label: 'Returned', test: o => o.status === 'Returned' },
+    { id: 'all', label: 'All', test: () => true }
+  ];
+
+  // Dates are plain calendar days, so read and print them in one zone
+  const toDate = iso => new Date(iso + 'T00:00:00Z');
+  const fmtDate = (iso, opts) => toDate(iso).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
+  const short = iso => fmtDate(iso, { month: 'short', day: 'numeric' });
+  const long = iso => fmtDate(iso, { weekday: 'long', month: 'long', day: 'numeric' });
+  const age = iso => {
+    const n = Math.round((toDate(data.today) - toDate(iso)) / 864e5);
+    return n === 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago';
+  };
+  const cash = new Intl.NumberFormat('en-US', { style: 'currency', currency: data.currency });
+  const money = n => cash.format(n);
+  const moneyShort = n => cash.format(n).replace(/\.00$/, '');
+  const count = n => n + (n === 1 ? ' order' : ' orders');
+  const sum = (list, key = 'total') => list.reduce((t, o) => t + o[key], 0);
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    node.append(...kids);
+    return node;
+  };
+  const icon = status => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', ICONS[status] || '');
+    svg.append(path);
+    return svg;
+  };
+
+  // One thing decides the list at a time: a view, a day, or a search
+  let view = 'work', day = null, query = '';
+
+  /* The week */
+  document.title = 'Orders · ' + data.shop;
+  $('shop').textContent = data.shop;
+  $('today').textContent = long(data.today);
+  const week = data.salesPerDay;
+  const weekTotal = sum(week);
+  $('week-total').textContent = moneyShort(weekTotal);
+  $('week-orders').textContent = `${count(orders.length)}, ${short(week[0].date)} to ${short(week[week.length - 1].date)}`;
+  const returned = orders.filter(o => o.status === 'Returned');
+  if (returned.length && Math.abs(sum(orders) - weekTotal) < 0.005) {
+    $('returns').textContent = `Includes ${moneyShort(sum(returned))} from ${returned.length} returned ${returned.length === 1 ? 'order' : 'orders'}. `;
+  }
+
+  const peak = Math.max(...week.map(d => d.total), 1);
+  for (const d of week) {
+    const name = d.date === data.today ? 'Today' : fmtDate(d.date, { weekday: 'short' });
+    const b = el('button', { type: 'button', class: 'day', 'data-day': d.date, 'aria-label': `${long(d.date)}, ${moneyShort(d.total)}` },
+      el('span', { class: 'name' }, name),
+      el('span', { class: 'track' }, el('span', { class: 'bar', style: `--v:${d.total / peak}` })),
+      el('span', { class: 'amount' }, moneyShort(d.total)));
+    b.addEventListener('click', () => day === d.date ? show({ view: 'work' }) : show({ day: d.date }));
+    $('days').append(b);
+  }
+
+  for (const v of VIEWS) {
+    const b = el('button', { type: 'button', class: 'view', 'data-view': v.id }, v.label + ' ', el('span', {}, String(orders.filter(v.test).length)));
+    b.addEventListener('click', () => show({ view: v.id }));
+    $('views').append(b);
+  }
+
+  /* Search: every word must appear somewhere in the order */
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const haystack = new Map(orders.map(o =>
+    [o, plain([o.order, o.order.replace(/-/g, ''), o.customer, o.item, o.status, short(o.date)].join(' '))]));
+  const search = q => {
+    const words = plain(q).replace(/#/g, '').split(/\s+/).filter(Boolean);
+    return orders.filter(o => words.every(w => haystack.get(o).includes(w)));
+  };
+
+  /* The list */
+  const newestFirst = (a, b) => b.date.localeCompare(a.date) || b.order.localeCompare(a.order);
+  const oldestFirst = (a, b) => newestFirst(b, a);
+
+  const row = (o, withStatus) => {
+    const tr = el('tr', { class: 'row', role: 'row' },
+      el('th', { class: 'who', scope: 'row', role: 'rowheader' }, o.customer),
+      el('td', { class: 'what', role: 'cell' }, el('span', { class: 'num' }, o.order), ' ', el('span', { class: 'thing' }, o.item)));
+    tr.append(el('td', { class: 'when', role: 'cell' }, el('span', { class: 'date' }, short(o.date)), ...(withStatus ? [] : [' ', el('span', { class: 'age' }, age(o.date))])));
+    if (withStatus) tr.append(el('td', { class: 'state', role: 'cell' },
+      el('span', { class: 'status' + (o.status === 'Late' ? ' is-late' : '') }, icon(o.status), o.status)));
+    tr.append(el('td', { class: 'total', role: 'cell' }, money(o.total)));
+    return tr;
+  };
+
+  const render = () => {
+    const grouped = !query && !day && view === 'work';
+    let list, title, note = '';
+    if (query) {
+      list = search(query).sort(newestFirst);
+      title = list.length ? `${count(list.length)} ${list.length === 1 ? 'matches' : 'match'} “${query}”` : `No order matches “${query}”`;
+      note = list.length ? '' : 'Try just the number, like ' + orders[0].order.replace(/\D/g, '') + ', or part of a customer’s name.';
+    } else if (day) {
+      list = orders.filter(o => o.date === day).sort(newestFirst);
+      title = long(day);
+      note = `${count(list.length)}, ${moneyShort(sum(list))}`;
+    } else {
+      const v = VIEWS.find(v => v.id === view);
+      list = orders.filter(v.test).sort(grouped ? oldestFirst : newestFirst);
+      title = grouped
+        ? (list.length ? `${count(list.length)} ${list.length === 1 ? 'needs' : 'need'} work` : 'Nothing needs work right now')
+        : v.id === 'all' ? `All ${count(list.length)}` : `${count(list.length)} ${v.label.toLowerCase()}`;
+      note = grouped ? (list.length ? 'Oldest first in each group.' : '') : `${moneyShort(sum(list))}, newest first`;
+    }
+
+    $('list-title').textContent = title;
+    $('list-note').textContent = note;
+    $('list-note').hidden = !note;
+    $('reset').hidden = !(query || day);
+    document.querySelectorAll('.day').forEach(b => b.setAttribute('aria-pressed', !query && b.dataset.day === day));
+    document.querySelectorAll('.view').forEach(b => b.setAttribute('aria-pressed', !query && !day && b.dataset.view === view));
+
+    const table = $('table');
+    table.hidden = !list.length;
+    table.className = grouped ? 'aged' : '';
+    const th = (text, cls = '') => el('th', { scope: 'col', role: 'columnheader', class: cls }, text);
+    const heads = [th('Customer'), th('Order'), th('Ordered'), ...(grouped ? [] : [th('Status')]), th('Total', 'total')];
+    const parts = [el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, ...heads))];
+    if (grouped) {
+      for (const w of WORK) {
+        const own = list.filter(o => o.status === w.status);
+        if (!own.length) continue;
+        const cell = el('th', { colspan: heads.length, scope: 'rowgroup', role: 'rowheader' },
+          el('span', { class: 'status' + (w.status === 'Late' ? ' is-late' : '') }, icon(w.status), w.status), ' ',
+          el('span', { class: 'do' }, `${own.length} ${w.todo}`));
+        parts.push(el('tbody', { role: 'rowgroup' }, el('tr', { class: 'group', role: 'row' }, cell), ...own.map(o => row(o, false))));
+      }
+    } else parts.push(el('tbody', { role: 'rowgroup' }, ...list.map(o => row(o, true))));
+    table.replaceChildren(...parts);
+  };
+
+  function show(next) {
+    if (next.view) view = next.view;
+    day = next.day || null;
+    query = next.query || '';
+    if (!query) $('q').value = '';
+    render();
+  }
+
+  $('q').addEventListener('input', e => {
+    const q = e.target.value.trim();
+    day = null; query = q;
+    render();
+  });
+  // On a phone the keyboard covers half the screen: bring the box to the top so results show
+  $('q').addEventListener('focus', () => {
+    if (matchMedia('(max-width: 699px)').matches) $('tools').scrollIntoView({ block: 'start' });
+  });
+  $('reset').addEventListener('click', () => { show({ view: 'work' }); document.querySelector('.view').focus(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

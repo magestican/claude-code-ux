@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabins for your dates | Hollow &amp; Pine</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #17263f;
+  --ink-2: #51607a;
+  --line: #d5dce7;
+  --edge: #7f8ca3;
+  --tint: #eef2f8;
+  --paper: #fff;
+  --go: #ffc72c;
+  --go-dark: #f0b400;
+  --focus: #1f5fd6;
+  --sign: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Franklin Gothic Medium", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 var(--body); }
+body.has-tray { padding-bottom: 96px; }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+/* Buttons */
+.btn { min-height: 44px; padding: 8px 18px; border-radius: 6px; border: 1.5px solid var(--edge); background: var(--paper); font-weight: 600; line-height: 1.2; }
+.btn:hover { background: var(--tint); border-color: var(--ink); }
+.btn.go { background: var(--go); border-color: var(--go); }
+.btn.go:hover { background: var(--go-dark); border-color: var(--go-dark); }
+.btn.solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.solid:hover { background: #26395c; }
+.link { min-height: 44px; padding: 0 4px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.link:hover { text-decoration-thickness: 2px; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); }
+
+/* Page head */
+.site { border-bottom: 1px solid var(--line); }
+.site .wrap { display: flex; align-items: center; min-height: 52px; }
+.brand { font: 600 20px/1 var(--sign); }
+.head { padding-top: 20px; padding-bottom: 14px; }
+h1 { font: 600 clamp(27px, 5vw, 38px)/1.1 var(--sign); text-wrap: balance; }
+.head p { margin-top: 6px; color: var(--ink-2); }
+.picked { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 14px; padding: 4px 14px; background: var(--go); border-radius: 6px; }
+.picked b { font-weight: 700; }
+.picked .link { padding: 0; }
+
+/* Toolbar */
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 10px; align-items: center; background: var(--paper); padding: 8px 16px; margin: 0 -16px; border-bottom: 1px solid var(--line); }
+.bar .btn { padding-inline: 14px; white-space: nowrap; }
+.sort { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.sort span { color: var(--ink-2); }
+select { min-height: 44px; min-width: 0; width: 100%; padding: 0 10px; border: 1.5px solid var(--edge); border-radius: 6px; background: var(--paper); }
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 0 4px; }
+.count { font-weight: 700; margin-right: 6px; }
+.chip { min-height: 44px; padding: 0; border: 0; background: none; }
+.chip span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 6px; background: var(--tint); font-size: 15px; }
+.chip:hover span { background: #dde5f1; }
+
+/* Filters */
+.filters { display: grid; gap: 24px; }
+.filters legend, .filters .legend { padding: 0; margin-bottom: 4px; font: 600 19px/1.2 var(--sign); }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.opt .n { margin-left: auto; color: var(--ink-2); }
+.opt:has(:disabled) { cursor: default; color: #6b778c; }
+.opt:has(:disabled) .n { color: #6b778c; }
+input[type=checkbox] { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--edge); border-radius: 4px; background: var(--paper) center/16px no-repeat; cursor: pointer; }
+input[type=checkbox]:checked { border-color: var(--ink); background-color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E"); }
+input[type=checkbox]:disabled { border-color: var(--line); background-color: var(--tint); cursor: default; }
+.price-now { display: flex; justify-content: space-between; gap: 8px; }
+.dots { position: relative; height: 14px; margin-top: 10px; }
+.dots i { position: absolute; bottom: 0; width: 6px; height: 12px; margin-left: -3px; border-radius: 1px; background: #b9c3d3; }
+.dots i.in { background: var(--ink); }
+input[type=range] { appearance: none; display: block; width: 100%; height: 44px; margin: -8px 0 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--edge); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--edge); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11px; border-radius: 50%; border: 3px solid #fff; background: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; background: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+aside { display: none; }
+
+/* Results */
+.cabin { display: grid; grid-template-columns: 108px minmax(0, 1fr); grid-template-areas: "pic main" "price act"; gap: 12px 14px; padding: 16px; margin: 0 -16px; border-bottom: 1px solid var(--line); }
+.cabin:has(.cmp :checked) { background: var(--tint); }
+.pic { grid-area: pic; border-radius: 6px; overflow: hidden; min-height: 108px; position: relative; }
+.pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.main { grid-area: main; min-width: 0; }
+.cabin h2 { font: 600 22px/1.15 var(--sign); }
+.where { color: var(--ink-2); }
+.rate { margin-top: 2px; }
+.rate b, .rate svg { display: inline-block; vertical-align: baseline; }
+.rate svg { width: 14px; height: 14px; vertical-align: -1px; }
+.rate span { color: var(--ink-2); }
+.has { margin-top: 2px; }
+.has b { font-weight: 700; }
+.cost { grid-area: price; }
+.cost b { display: block; font: 600 25px/1.05 var(--sign); }
+.cost span { display: block; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.act { grid-area: act; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cmp { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.btn.is-pick { background: var(--ink); border-color: var(--ink); color: #fff; }
+.note { padding: 16px 0 32px; font-size: 15px; color: var(--ink-2); }
+.empty { padding: 28px 0; }
+.empty h2 { font: 600 24px/1.2 var(--sign); }
+.empty p { margin: 6px 0 14px; color: var(--ink-2); }
+.empty div { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Compare tray */
+.tray { position: fixed; inset: auto 0 0; z-index: 10; background: var(--ink); color: #fff; padding-bottom: env(safe-area-inset-bottom); }
+.tray :focus-visible { outline-color: var(--go); }
+.tray .wrap { padding-top: 10px; padding-bottom: 10px; }
+.tray-msg { font-weight: 600; padding-bottom: 8px; }
+.tray-row { display: flex; align-items: center; gap: 10px; }
+.tray-names { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
+.tray-items { display: none; }
+.tray .btn { border-color: #fff; color: var(--ink); white-space: nowrap; }
+.tray .link { color: #fff; }
+
+/* Dialogs */
+dialog { border: 0; padding: 0; color: inherit; background: var(--paper); max-width: none; max-height: none; }
+dialog::backdrop { background: rgb(23 38 63 / .55); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.dlg-head h2 { font: 600 24px/1.15 var(--sign); }
+#sheet { width: 100%; margin: auto 0 0; max-height: 88dvh; border-radius: 12px 12px 0 0; overflow: auto; overscroll-behavior: contain; }
+#sheet .dlg-head { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+#sheet .slot { padding: 18px 16px; }
+#sheet .foot { position: sticky; bottom: 0; display: flex; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+#sheet .foot .solid { flex: 1; }
+#sheet fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: 20px; }
+
+#compare { width: 100%; height: 100dvh; margin: 0; overflow: auto; overscroll-behavior: contain; }
+#compare table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+#compare th, #compare td { text-align: left; vertical-align: top; font-weight: 400; padding: 10px 6px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#compare tr > :last-child { padding-right: 12px; }
+#compare tr > :nth-child(2) { padding-left: 12px; }
+#compare thead th { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+#compare thead svg { width: 100%; height: auto; border-radius: 5px; margin-bottom: 6px; }
+#compare thead b { font: 600 18px/1.15 var(--sign); overflow-wrap: normal; }
+#compare tfoot td { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); border-bottom: 0; padding-bottom: calc(10px + env(safe-area-inset-bottom)); vertical-align: bottom; }
+#compare tfoot .btn { flex: 1; width: 100%; padding-inline: 4px; }
+#compare tfoot .link { width: 100%; }
+#compare .big { font: 600 22px/1.1 var(--sign); }
+#compare small { display: block; font-size: 14px; color: var(--ink-2); }
+.best { display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 4px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+.yes { font-weight: 700; }
+.no { color: var(--ink-2); }
+
+#pick { width: min(460px, calc(100% - 24px)); margin: auto; border-radius: 10px; max-height: calc(100dvh - 24px); overflow: auto; }
+#pick .art svg { width: 100%; height: auto; }
+#pick .in { padding: 18px 20px 20px; }
+#pick h2 { font: 600 28px/1.1 var(--sign); }
+#pick dl { margin: 14px 0; }
+#pick dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+#pick dt { color: var(--ink-2); }
+#pick dd { margin: 0; text-align: right; }
+#pick .sum { font-weight: 700; }
+#pick .sum dt { color: inherit; }
+#pick .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+#pick .btns .btn { flex: 1 1 auto; }
+
+@media (max-width: 350px) {
+  .cabin { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; }
+  .sort span { display: none; }
+  .act { gap: 6px; }
+  .act .btn { padding-inline: 8px; white-space: nowrap; font-size: 15px; }
+  .cmp { gap: 6px; font-size: 15px; }
+}
+
+@media (min-width: 640px) {
+  .cabin { grid-template-columns: 208px minmax(0, 1fr) auto; grid-template-areas: "pic main price" "pic act act"; grid-template-rows: 1fr auto; gap: 8px 22px; padding: 18px 12px; margin: 0 -12px; }
+  .pic { min-height: 146px; }
+  .cabin h2 { font-size: 25px; }
+  .where, .rate, .has { margin-top: 3px; }
+  .cost { text-align: right; }
+  .cost b { font-size: 30px; }
+  .act .btn { min-width: 124px; }
+  .tray-names { display: none; }
+  .tray-items { display: flex; gap: 10px; flex: 1; min-width: 0; }
+  .tray-items li { display: flex; align-items: center; gap: 10px; min-width: 0; background: #26395c; border-radius: 6px; overflow: hidden; }
+  .tray-items li { padding-left: 12px; }
+  .tray-items svg { display: none; width: 64px; height: 44px; flex: none; margin-left: -12px; }
+  .tray-items span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tray-items button { width: 44px; height: 44px; flex: none; border: 0; background: none; color: #fff; font-size: 20px; line-height: 1; }
+  .tray-items button:hover { background: #38507d; }
+  #compare { width: min(940px, calc(100% - 48px)); height: auto; max-height: calc(100dvh - 48px); margin: auto; border-radius: 10px; }
+  #compare .dlg-head { padding: 16px 20px 8px; }
+  #compare th, #compare td { padding: 11px 14px; }
+  #compare tr > :first-child { width: 170px; padding-left: 20px; color: var(--ink-2); }
+  #compare tr > :last-child { padding-right: 14px; }
+  #compare tr > :nth-child(2) { padding-left: 14px; }
+  #compare thead b { font-size: 22px; }
+  #compare thead svg { height: 116px; }
+  #compare tfoot .acts { display: flex; gap: 10px; }
+  #compare tfoot .link { width: auto; }
+  #sheet { max-width: 600px; margin-inline: auto; }
+  .sort { flex: none; margin-left: auto; }
+  select { width: auto; }
+}
+
+/* Narrow compare: each row label sits above its values so three cabins fit */
+@media (max-width: 639px) {
+  #compare table, #compare thead, #compare tbody, #compare tfoot { display: block; }
+  #compare tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  #compare tr > * { padding: 0 !important; border: 0 !important; }
+  #compare tr > :first-child { grid-column: 1 / -1; margin-bottom: 3px; font-size: 14px; color: var(--ink-2); }
+  #compare thead tr > :first-child, #compare tfoot tr > :first-child { display: none; }
+  #compare thead { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+  #compare tfoot { position: sticky; bottom: 0; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  #compare tfoot tr { border: 0; }
+  #compare thead th, #compare tfoot td { position: static; }
+  #compare thead b { font-size: 16px; display: block; }
+  #compare thead svg { height: 64px; }
+  #compare tfoot .btn, #compare tfoot .link { font-size: 15px; }
+}
+@media (max-height: 560px) {
+  #compare thead, #compare tfoot, #compare thead th, #compare tfoot td { position: static; }
+}
+
+@media (min-width: 960px) {
+  .wrap { padding: 0 24px; }
+  .head { padding-top: 30px; padding-bottom: 20px; }
+  .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 44px; align-items: start; }
+  aside { display: block; position: sticky; top: 0; max-height: 100dvh; overflow: auto; padding: 12px 6px 24px; margin: 0 -6px; }
+  body.has-tray aside { max-height: calc(100dvh - 66px); }
+  .opt { min-height: 36px; }
+  #openFilters { display: none; }
+  .results { position: relative; }
+  .bar { position: absolute; top: 0; right: 0; margin: 0; padding: 0; border: 0; }
+  .status { min-height: 58px; padding: 0 250px 12px 0; border-bottom: 1px solid var(--line); }
+  .tray-items svg { display: block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tray { animation: up .18s ease-out; }
+  @keyframes up { from { transform: translateY(100%); } }
+}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap"><span class="brand">Hollow &amp; Pine</span></div></header>
+
+<main class="wrap">
+  <div class="head">
+    <h1 id="title"></h1>
+    <p id="dates"></p>
+    <div class="picked" id="picked" hidden></div>
+  </div>
+
+  <div class="layout">
+    <aside aria-label="Narrow the list" id="side">
+      <form class="filters" id="filters"></form>
+    </aside>
+
+    <section class="results" aria-label="Results">
+      <div class="bar">
+        <button class="btn" type="button" id="openFilters">Filters</button>
+        <label class="sort"><span>Sort</span>
+          <select id="sort"></select>
+        </label>
+      </div>
+      <div class="status">
+        <span class="count" id="count" role="status" tabindex="-1"></span>
+        <span id="chips" style="display:contents"></span>
+      </div>
+      <ul id="list"></ul>
+      <div class="empty" id="empty" hidden></div>
+      <p class="note">The pictures are drawings, not photos. They show the setting and what each cabin has, not its exact look.</p>
+    </section>
+  </div>
+</main>
+
+<section class="tray" id="tray" aria-label="Cabins to compare" hidden>
+  <div class="wrap">
+    <p class="tray-msg" id="trayMsg" role="status"></p>
+    <div class="tray-row">
+      <p class="tray-names" id="trayNames"></p>
+      <ul class="tray-items" id="trayItems"></ul>
+      <button class="link" type="button" id="clearCompare">Clear</button>
+      <button class="btn" type="button" id="openCompare"></button>
+    </div>
+  </div>
+</section>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="dlg-head"><h2 id="sheetTitle">Filters</h2><button class="link" type="button" data-close>Close</button></div>
+  <div class="slot" id="slot"></div>
+  <div class="foot">
+    <button class="link" type="button" id="sheetClear">Clear all</button>
+    <button class="btn solid" type="button" data-close id="sheetShow"></button>
+  </div>
+</dialog>
+
+<dialog id="compare" aria-labelledby="compareTitle">
+  <div class="dlg-head"><h2 id="compareTitle" tabindex="-1"></h2><button class="btn" type="button" data-close>Close</button></div>
+  <div id="compareBody"></div>
+</dialog>
+
+<dialog id="pick" aria-labelledby="pickTitle"></dialog>
+
+<!-- Contents of cabins.json -->
+<script type="application/json" id="data">
+{ "site": "Hollow & Pine",
+ "search": { "from": "2026-05-08", "to": "2026-05-10", "nights": 2, "guests": 2 },
+ "currency": "USD",
+ "cabins": [
+  { "name": "Otter Bend", "place": "Lake Arrel", "pricePerNight": 142, "sleeps": 2, "rating": 4.8, "reviews": 96, "has": ["Sauna", "Boat"] },
+  { "name": "The Long Barn", "place": "Mill Valley", "pricePerNight": 210, "sleeps": 8, "rating": 4.6, "reviews": 41, "has": ["Dogs welcome", "Wifi", "Fireplace"] },
+  { "name": "Pine Nook", "place": "Lake Arrel", "pricePerNight": 88, "sleeps": 2, "rating": 4.4, "reviews": 173, "has": ["Fireplace"] },
+  { "name": "Signal House", "place": "Cape Morrow", "pricePerNight": 265, "sleeps": 6, "rating": 4.9, "reviews": 58, "has": ["Sea view", "Wifi"] },
+  { "name": "Stone Hut", "place": "High Fell", "pricePerNight": 64, "sleeps": 4, "rating": 4.1, "reviews": 212, "has": ["Dogs welcome"] },
+  { "name": "Ferryman's Rest", "place": "Cape Morrow", "pricePerNight": 119, "sleeps": 3, "rating": 4.5, "reviews": 87, "has": ["Sea view", "Dogs welcome"] },
+  { "name": "Birch Loft", "place": "Mill Valley", "pricePerNight": 97, "sleeps": 2, "rating": 4.7, "reviews": 134, "has": ["Wifi"] },
+  { "name": "The Glasshouse", "place": "High Fell", "pricePerNight": 298, "sleeps": 4, "rating": 4.9, "reviews": 29, "has": ["Sauna", "Wifi", "Fireplace"] },
+  { "name": "Heron Cabin", "place": "Lake Arrel", "pricePerNight": 156, "sleeps": 5, "rating": 4.3, "reviews": 66, "has": ["Boat", "Dogs welcome"] },
+  { "name": "Orchard Room", "place": "Mill Valley", "pricePerNight": 74, "sleeps": 2, "rating": 4.2, "reviews": 148, "has": ["Wifi"] },
+  { "name": "Keeper's Lodge", "place": "High Fell", "pricePerNight": 184, "sleeps": 6, "rating": 4.6, "reviews": 73, "has": ["Dogs welcome", "Fireplace", "Wifi"] },
+  { "name": "Tide Cottage", "place": "Cape Morrow", "pricePerNight": 131, "sleeps": 4, "rating": 4.4, "reviews": 105, "has": ["Sea view", "Fireplace"] }
+ ]
+}
+</script>
+
+<script>
+/* ---------- Drawings: 320 x 220, flat shapes ---------- */
+const art = (() => {
+  const R = (x, y, w, h, f, x2 = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${x2}/>`;
+  const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+  const E = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+  const P = (d, f) => `<path d="${d}" fill="${f}"/>`;
+  const L = (d, s, w = 3) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const G = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+
+  // Base at (x, y), height h
+  const pine = (x, y, h, f) => {
+    const w = h * .24;
+    return R(x - h * .025, y - h * .15, h * .05, h * .15, '#4a3528') +
+      P(`M${x} ${y - h}L${x + w * .6} ${y - h * .62}H${x + w * .32}L${x + w * .82} ${y - h * .36}H${x + w * .45}L${x + w} ${y - h * .1}H${x - w}L${x - w * .45} ${y - h * .36}H${x - w * .82}L${x - w * .32} ${y - h * .62}H${x - w * .6}Z`, f);
+  };
+  const smoke = (x, y, f = '#fff') => L(`M${x} ${y}c-7-9 8-13 2-23s9-13 4-24`, f, 6);
+  const steam = (x, y) => L(`M${x} ${y}c-4-5 4-8 0-13M${x + 10} ${y}c-4-5 4-8 0-13M${x + 20} ${y}c-4-5 4-8 0-13`, '#fff', 3);
+  const boat = (x, y, s = 1) => G(x, y, s, P('M0 0H56Q50 15 38 15H15Q4 15 0 0Z', '#c9402f') + R(0, -2, 56, 4, '#f7ead0') + L('M20 -8L44 10', '#f7ead0', 3));
+  const dog = (x, y, s = 1, f = '#2b2230') => G(x, y, s, P('M0 6Q0 0 6 0H20L22-8L26-5L32-3V2L26 4V20H22V11H7V20H3V9Z', f) + L('M2 4Q-4 0-4-6', f, 3));
+  const gable = (x, y, w, h, rh, wall, roof, o = 9) =>
+    P(`M${x} ${y}V${y - h}L${x + w / 2} ${y - h - rh}L${x + w} ${y - h}V${y}Z`, wall) +
+    P(`M${x - o} ${y - h + 5}L${x + w / 2} ${y - h - rh - 8}L${x + w + o} ${y - h + 5}V${y - h - 4}L${x + w / 2} ${y - h - rh - 17}L${x - o} ${y - h - 4}Z`, roof);
+  const long = (x, y, w, h, rh, wall, roof, o = 8, s = 14) =>
+    R(x, y - h, w, h, wall) + P(`M${x - o} ${y - h + 2}L${x + s} ${y - h - rh}H${x + w - s}L${x + w + o} ${y - h + 2}Z`, roof);
+  const win = (x, y, w, h, f = '#ffe08a', b = '#fff') => R(x, y, w, h, f) + L(`M${x + w / 2} ${y}V${y + h}M${x} ${y + h / 2}H${x + w}`, b, 2) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${b}" stroke-width="2.5"/>`;
+
+  /* One setting per place */
+  const lake = (sky, sun, hill, sx) => R(0, 0, 320, 220, sky) + C(sx, 48, 20, sun) +
+    P('M0 100Q40 62 92 84T190 70T320 92V140H0Z', hill) +
+    P('M0 122l9-15 8 13 10-19 9 18 8-12 9 14 11-20 10 19 9-13 9 14 10-18 9 17 11-14 8 13 10-19 9 18 10-12 8 13 11-20 9 19 10-13 9 13 10-18 10 17 9-12 9 13 10-19 9 18 10-13 10 14 9-17 10 16 9-9V140H0Z', '#2f6f6a') +
+    R(0, 128, 320, 92, '#64aab4') + L('M24 142H70M120 137H158M236 143H290M60 158H88', '#a9d6d8', 3);
+  const valley = (sky, sun, sx) => R(0, 0, 320, 220, sky) + C(sx, 46, 21, sun) +
+    P('M0 112Q70 60 150 98T320 80V220H0Z', '#bcd07c') + P('M0 138Q90 98 190 130T320 116V220H0Z', '#93b85b') +
+    L('M8 126Q60 112 104 119M214 128Q264 122 314 120', '#a9c76a', 3) + P('M0 172Q120 150 320 168V220H0Z', '#5d9148');
+  const cape = (sky, sun, sx) => R(0, 0, 320, 220, sky) + C(sx, 50, 21, sun) +
+    R(0, 104, 320, 116, '#3c78b4') + L('M20 118H64M118 112H150M200 122H250M280 114H306M60 134H96', '#8bb6de', 3);
+  const fell = (sky, back, front) => R(0, 0, 320, 220, sky) +
+    P('M-10 170L58 62L98 112L156 34L226 122L262 84L340 170Z', back) +
+    P('M156 34L132 66L146 62L157 74L168 60L181 66Z M58 62L42 88L54 84L64 92L76 85Z', '#fff') +
+    P('M0 150Q80 118 170 142T320 128V220H0Z', front);
+
+  const D = {
+    'Otter Bend': () => lake('#f8dcc4', '#f58a5b', '#93bdb4', 72) +
+      P('M320 134Q214 136 196 158T260 196T320 220Z', '#3d7a52') + pine(296, 146, 92, '#1f5a50') + pine(212, 150, 62, '#28695c') +
+      gable(236, 176, 50, 32, 20, '#7a4a33', '#2b2f45') + win(253, 146, 17, 16) +
+      E(300, 180, 15, 14, '#b9814f') + E(300, 180, 9, 8, '#5c3a27') + steam(290, 160) +
+      boat(118, 170, 1) +
+      E(58, 194, 17, 11, '#6b4630') + E(58, 198, 10, 6, '#d9b38c') + C(47, 185, 4, '#6b4630') + C(69, 185, 4, '#6b4630') + C(53, 191, 1.8, '#1c1414') + C(63, 191, 1.8, '#1c1414') + E(58, 195, 3, 2, '#1c1414') + L('M30 205H86', '#c6e6e6', 3),
+
+    'Pine Nook': () => lake('#d3ebe6', '#ffd65c', '#9fc7bf', 262) +
+      P('M0 158Q160 136 320 160V220H0Z', '#3d7a52') +
+      pine(42, 182, 150, '#1f5a50') + pine(94, 172, 112, '#28695c') + pine(278, 184, 158, '#1f5a50') + pine(232, 172, 104, '#28695c') +
+      smoke(183, 92) + R(177, 94, 11, 30, '#7d7f8c') +
+      P('M160 84L206 188H114Z', '#2b2f45') + P('M160 104L195 188H125Z', '#d89a55') + R(150, 158, 20, 30, '#2b2f45') + win(151, 130, 18, 17) +
+      pine(14, 210, 100, '#174a44') + pine(312, 212, 90, '#174a44'),
+
+    'Heron Cabin': () => lake('#d9e3f2', '#fff3c4', '#9ab6c9', 60) +
+      L('M176 150V192M206 150V196M240 150V196M272 150V192M300 150V188', '#4a3528', 6) + R(160, 146, 150, 7, '#6d4c37') +
+      long(180, 146, 92, 40, 26, '#3f7f83', '#26344f') + win(192, 116, 18, 16) + win(243, 116, 18, 16) + R(219, 114, 15, 32, '#f2d9a6') +
+      dog(281, 131, .75) + boat(116, 178, .95) +
+      G(52, 116, 1.05, L('M14 52V88M20 52V88', '#3a4152', 2.5) + P('M-2 52Q8 28 28 36Q34 50 18 56Q6 58-2 52Z', '#8b9db8') + L('M26 40Q34 24 25 14Q20 4 28 0', '#e6ecf5', 6) + P('M25-4L48 4L27 5Z', '#f0a02c') + L('M26-2Q18-5 12-3', '#26344f', 3)) +
+      L('M18 212Q18 184 12 170M28 214Q30 188 34 174M8 214Q4 196 2 184M100 216Q102 198 98 188M108 216Q112 200 116 194', '#2f6f6a', 4),
+
+    'The Long Barn': () => valley('#fbeab8', '#f7a93b', 268) +
+      smoke(98, 74) + R(91, 76, 14, 30, '#7d6a62') +
+      long(34, 176, 252, 48, 42, '#b83a2c', '#3b3340', 10, 16) +
+      L('M62 176V130M90 176V130M230 176V130M258 176V130', '#9c2c22', 2) +
+      R(130, 134, 60, 42, '#7d221b') + L('M130 176V134H190V176M130 134L160 176M160 134L130 176M160 134L190 176M190 134L160 176M160 134V176', '#f7ead0', 3) +
+      win(54, 140, 20, 16) + win(92, 140, 20, 16) + win(208, 140, 20, 16) + win(246, 140, 20, 16) + dog(222, 184, 1),
+
+    'Birch Loft': () => valley('#dcefdc', '#ffd65c', 58) +
+      L('M136 186V128M222 186V128', '#6d4c37', 7) + L('M178 186L190 130M192 186L204 130M181 174H195M184 160H198M187 146H201', '#6d4c37', 4) +
+      R(120, 124, 118, 8, '#6d4c37') + gable(130, 124, 98, 34, 40, '#e8b04a', '#33424f') + win(144, 94, 24, 20) + win(190, 94, 24, 20) + C(179, 70, 8, '#fff3c4') +
+      [[34, 14], [82, 10], [266, 11], [300, 15]].map(([x, w]) => R(x - w / 2, 0, w, 206, '#fbfaf5') + L(`M${x - w / 2} 40h6M${x + w / 2} 70h-7M${x - w / 2} 104h7M${x + w / 2} 138h-6M${x - w / 2} 168h6`, '#3b3340', 3)).join('') +
+      P('M0 0H132Q126 26 100 22Q92 44 64 34Q46 54 22 42Q8 50 0 44Z', '#7fae4a') + P('M320 0H226Q232 24 256 20Q268 42 290 32Q306 44 320 36Z', '#7fae4a'),
+
+    'Orchard Room': () => valley('#fde3d3', '#f58a5b', 160) +
+      [[46, 176, 34], [276, 176, 36], [104, 156, 20], [222, 154, 19]].map(([x, y, r]) => R(x - r * .1, y - r * .7, r * .2, r * .9, '#6d4c37') + C(x, y - r * 1.3, r, '#3f7d3c') +
+        [[-.45, -.2], [.3, -.5], [.5, .15], [-.1, .4], [-.15, -.6]].map(([a, b]) => C(x + a * r, y - r * 1.3 + b * r, r * .13, '#e0432f')).join('')).join('') +
+      gable(122, 186, 78, 42, 26, '#fbf3e2', '#c2553a') + R(134, 156, 20, 30, '#4b7f8a') + win(166, 152, 22, 20) +
+      R(210, 176, 28, 14, '#a8763f') + C(217, 175, 5, '#e0432f') + C(225, 173, 5, '#e0432f') + C(232, 175, 5, '#e0432f'),
+
+    'Signal House': () => cape('#ffe3b0', '#f58a5b', 58) +
+      P('M320 124Q216 118 186 150Q168 168 150 220H320Z', '#4e8a63') + P('M186 150Q168 168 150 220H178Q184 176 200 156Z', '#d9cdb4') +
+      G(-18, 0, 1, gable(218, 164, 48, 78, 20, '#fbfaf5', '#26344f', 7) + win(234, 78, 17, 15) + win(234, 104, 17, 15) + R(234, 134, 17, 30, '#c9402f') +
+      L('M294 162V32M280 46H308', '#26344f', 4) + L('M280 46L294 34L308 46', '#26344f', 2) +
+      R(268, 48, 14, 12, '#c9402f') + R(268, 64, 14, 12, '#ffc72c') + R(306, 48, 12, 12, '#fff') + R(306, 48, 6, 12, '#26344f') + R(306, 64, 12, 12, '#3c78b4') +
+      L('M280 46V78M306 46V78', '#26344f', 1.5)) + L('M30 176H76M92 192H128M20 206H54', '#8bb6de', 3),
+
+    "Ferryman's Rest": () => cape('#d3e6f6', '#fff3c4', 250) +
+      G(198, 92, 1, P('M0 4H62L54 16H8Z', '#26344f') + R(10, -6, 38, 10, '#fff') + R(30, -18, 9, 12, '#c9402f')) +
+      P('M0 134Q80 126 128 160Q140 184 150 220H0Z', '#5b9670') +
+      L('M160 176V204M206 176V204M252 176V204', '#4a3528', 6) + R(112, 170, 164, 8, '#8a6243') +
+      long(30, 170, 84, 44, 28, '#e8b04a', '#3a4d74') + R(44, 138, 18, 32, '#26344f') + win(76, 138, 24, 18) +
+      L('M260 170V138H246', '#4a3528', 4) + P('M239 152Q240 140 246 140Q252 140 253 152Z', '#d99a1c') + dog(182, 150, 1) +
+      L('M180 200H196M218 194H240M270 200H304', '#8bb6de', 3),
+
+    'Tide Cottage': () => cape('#cfe9ea', '#ffd65c', 48) +
+      P('M320 132Q190 122 128 156Q96 174 60 186H320Z', '#e9d6a8') + P('M320 132Q230 126 178 136Q230 150 320 152Z', '#5b9670') +
+      smoke(258, 62) + R(251, 64, 15, 34, '#8c8f9c') +
+      long(166, 162, 110, 40, 36, '#fdfcf7', '#4a5e74') + win(180, 130, 20, 17, '#ffe08a', '#3c78b4') + win(242, 130, 20, 17, '#ffe08a', '#3c78b4') + R(212, 128, 18, 34, '#3c78b4') +
+      P('M0 180Q20 166 40 180T80 180T120 180T160 180T200 180T240 180T280 180T320 180V220H0Z', '#5f9bd0') + L('M0 180Q20 166 40 180T80 180T120 180T160 180T200 180T240 180T280 180T320 180', '#fff', 4) +
+      P('M0 204Q20 190 40 204T80 204T120 204T160 204T200 204T240 204T280 204T320 204V220H0Z', '#2d6299'),
+
+    'Stone Hut': () => fell('#dfe4f3', '#8f93b8', '#77906c') +
+      P('M0 186Q140 164 320 184V220H0Z', '#5c7655') +
+      long(104, 184, 116, 46, 28, '#a4a5ad', '#565b6e') +
+      [[110, 142, 22], [138, 142, 16], [188, 142, 26], [106, 154, 16], [128, 154, 20], [196, 154, 18], [110, 166, 24], [190, 166, 22], [106, 177, 14], [126, 177, 20], [194, 177, 20]].map(([x, y, w], i) => R(x, y, w, 8, i % 3 ? '#8d8f9a' : '#c1c2c8', 'rx="3"')).join('') +
+      R(154, 150, 22, 34, '#5a3b2a') + dog(236, 172, 1) + E(48, 190, 22, 10, '#8d8f9a') + E(74, 196, 13, 7, '#a4a5ad') + E(292, 196, 18, 8, '#8d8f9a'),
+
+    'The Glasshouse': () => fell('#4b4c7c', '#777ab0', '#3b4263') +
+      [[24, 26], [96, 18], [210, 30], [252, 14], [296, 40], [60, 44]].map(([x, y]) => C(x, y, 1.8, '#fff')).join('') +
+      smoke(212, 82, '#c9cbe6') + R(206, 84, 11, 34, '#23263f') +
+      P('M92 188V118L156 76L220 118V188Z', '#ffd978') + P('M92 188V118L156 76V188Z', '#ffe9ab') + R(142, 150, 28, 38, '#f2b43c') +
+      L('M92 188V118L156 76L220 118V188ZM124 188V98M156 188V76M188 188V98M92 118H220M92 152H220', '#23263f', 3.5) +
+      E(268, 184, 20, 18, '#b9814f') + E(268, 184, 11, 10, '#ffd978') + steam(256, 160) + P('M0 188H320V220H0Z', '#282d49') + pine(38, 196, 78, '#23304a') + pine(66, 200, 54, '#1c2740'),
+
+    "Keeper's Lodge": () => fell('#fbdccb', '#a987a8', '#6f7f63') +
+      pine(24, 178, 104, '#2c5148') + pine(296, 178, 112, '#2c5148') + pine(268, 170, 76, '#3a6457') + P('M0 182Q160 166 320 182V220H0Z', '#4f6650') +
+      smoke(204, 58) + R(196, 60, 17, 46, '#8c8f9c') +
+      long(62, 188, 192, 52, 44, '#8a5636', '#34404f', 9, 18) +
+      L('M62 150H254M62 163H254M62 176H254', '#74452a', 2) +
+      gable(116, 188, 72, 56, 34, '#b27443', '#25303d', 8) + win(140, 116, 24, 18) + R(140, 152, 24, 36, '#25303d') + win(78, 150, 24, 19) + win(208, 150, 24, 19) + dog(206, 192, 1)
+  };
+  const fallback = () => valley('#dcefdc', '#ffd65c', 250) + gable(120, 184, 80, 44, 30, '#b27443', '#34404f') + win(148, 150, 24, 20);
+  // Which side to keep when a small square crop trims the drawing
+  const keep = { 'Otter Bend': 'xMax', 'Signal House': 'xMax', 'Heron Cabin': 'xMax', "Ferryman's Rest": 'xMin', 'Tide Cottage': 'xMax' };
+  return name => `<svg viewBox="0 0 320 220" preserveAspectRatio="${keep[name] || 'xMid'}YMid slice" aria-hidden="true" focusable="false">${(D[name] || fallback)()}</svg>`;
+})();
+
+/* ---------- Data ---------- */
+// Set this to the booking page address to show a "Continue to booking" button after a pick.
+const BOOKING_URL = '';
+const MAX_COMPARE = 3;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const data = JSON.parse($('data').textContent);
+const { from, to, nights, guests } = data.search;
+const cabins = data.cabins.map(c => ({ ...c, id: c.name.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-'), total: c.pricePerNight * nights }));
+const byId = id => cabins.find(c => c.id === id);
+const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: data.currency, maximumFractionDigits: 0 }).format(n);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const forNights = `for ${plural(nights, 'night')}`;
+const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(new Date(d + 'T00:00Z')).replace(',', '');
+const places = [...new Set(cabins.map(c => c.place))];
+const features = [...new Set(cabins.flatMap(c => c.has))].sort((a, b) => a.localeCompare(b));
+const STEP = 20;
+const priceMin = Math.ceil(Math.min(...cabins.map(c => c.total)) / STEP) * STEP;
+const priceMax = Math.ceil(Math.max(...cabins.map(c => c.total)) / STEP) * STEP;
+
+const sorts = {
+  fit: [`Closest size for ${guests}`, (a, b) => a.sleeps - b.sleeps || b.rating - a.rating],
+  price: ['Lowest price', (a, b) => a.total - b.total],
+  rating: ['Highest rated', (a, b) => b.rating - a.rating || b.reviews - a.reviews]
+};
+
+/* ---------- State, kept in the address so refresh and sharing work ---------- */
+let S;
+function load() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const list = (k, ok) => (q.get(k) || '').split(',').filter(v => ok.includes(v));
+  const ids = cabins.map(c => c.id);
+  const max = Number(q.get('max'));
+  S = {
+    place: list('place', places), has: list('has', features),
+    max: max >= priceMin && max < priceMax ? max : priceMax,
+    sort: Object.hasOwn(sorts, q.get('sort')) ? q.get('sort') : 'fit',
+    cmp: [...new Set(list('compare', ids))].slice(0, MAX_COMPARE),
+    pick: list('pick', ids)[0] || null
+  };
+}
+function save() {
+  const q = new URLSearchParams();
+  if (S.place.length) q.set('place', S.place.join());
+  if (S.has.length) q.set('has', S.has.join());
+  if (S.max < priceMax) q.set('max', S.max);
+  if (S.sort !== 'fit') q.set('sort', S.sort);
+  if (S.cmp.length) q.set('compare', S.cmp.join());
+  if (S.pick) q.set('pick', S.pick);
+  try { history.replaceState(null, '', '#' + q); } catch {}
+}
+
+const match = f => cabins.filter(c =>
+  (!f.place.length || f.place.includes(c.place)) && f.has.every(h => c.has.includes(h)) && (f.max >= priceMax || c.total <= f.max));
+const count = change => match({ ...S, ...change }).length;
+
+/* ---------- Filters ---------- */
+function buildFilters() {
+  const opts = (key, title, list) => `<fieldset><legend>${title}</legend>${list.map(v =>
+    `<label class="opt"><input type="checkbox" name="${key}" value="${esc(v)}"><span>${esc(v)}</span><span class="n num"></span></label>`).join('')}</fieldset>`;
+  $('filters').innerHTML = `
+    <div>
+      <label class="legend" for="max" style="display:block">Total ${forNights}</label>
+      <div class="price-now"><output id="maxOut" for="max"></output></div>
+      <div class="dots" aria-hidden="true">${cabins.map(c => {
+        const f = Math.max(0, Math.min(1, (c.total - priceMin) / (priceMax - priceMin)));
+        return `<i data-t="${c.total}" style="left:calc(13px + (100% - 26px) * ${f.toFixed(4)})"></i>`;
+      }).join('')}</div>
+      <input type="range" id="max" min="${priceMin}" max="${priceMax}" step="${STEP}">
+    </div>
+    ${opts('place', 'Place', places)}${opts('has', 'Must have', features)}`;
+}
+function syncFilters() {
+  const text = S.max >= priceMax ? 'Any price' : `Up to ${money(S.max)}`;
+  $('max').value = S.max;
+  $('max').setAttribute('aria-valuetext', text);
+  $('maxOut').textContent = text;
+  document.querySelectorAll('.dots i').forEach(i => i.classList.toggle('in', S.max >= priceMax || +i.dataset.t <= S.max));
+  document.querySelectorAll('#filters input[type=checkbox]').forEach(b => {
+    const on = S[b.name].includes(b.value);
+    const n = b.name === 'place' ? count({ place: [b.value] }) : count({ has: [...new Set([...S.has, b.value])] });
+    b.checked = on;
+    b.disabled = !n && !on;
+    b.closest('label').querySelector('.n').innerHTML = `${n}<span class="sr"> cabins</span>`;
+  });
+}
+const clearFilters = () => { S.place = []; S.has = []; S.max = priceMax; };
+
+/* ---------- List ---------- */
+const star = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.7 5 .6-3.7 3.5 1 5.1L8 12.2l-4.5 2.5 1-5.1L.8 6.1l5-.6z" fill="currentColor"/></svg>';
+function row(c) {
+  const picked = S.pick === c.id;
+  const has = c.has.map((h, i) => { const t = i ? h.toLowerCase() : h; return S.has.includes(h) ? `<b>${esc(t)}</b>` : esc(t); }).join(', ');
+  return `<li class="cabin">
+    <div class="pic">${art(c.name)}</div>
+    <div class="main">
+      <h2>${esc(c.name)}</h2>
+      <p class="where">${esc(c.place)}, sleeps ${c.sleeps}</p>
+      <p class="rate num">${star} <b>${c.rating.toFixed(1)}</b> <span>from ${plural(c.reviews, 'review')}</span></p>
+      <p class="has">${has}</p>
+    </div>
+    <p class="cost num"><b>${money(c.total)}</b><span>${forNights}</span><span>${money(c.pricePerNight)} a night</span></p>
+    <div class="act">
+      <label class="cmp"><input type="checkbox" data-cmp="${c.id}" ${S.cmp.includes(c.id) ? 'checked' : ''}>Compare<span class="sr"> ${esc(c.name)}</span></label>
+      <button class="btn ${picked ? 'is-pick' : 'go'}" type="button" data-pick="${c.id}">${picked ? 'Your pick' : 'Choose'}<span class="sr">: ${esc(c.name)}</span></button>
+    </div>
+  </li>`;
+}
+function renderList() {
+  const found = match(S).sort(sorts[S.sort][1]);
+  const n = found.length, active = S.place.length + S.has.length + (S.max < priceMax);
+  $('list').innerHTML = found.map(row).join('');
+  $('count').textContent = n === cabins.length ? plural(n, 'cabin') : `${n} of ${cabins.length} cabins`;
+  $('openFilters').textContent = active ? `Filters (${active})` : 'Filters';
+  $('sheetShow').textContent = n ? `Show ${plural(n, 'cabin')}` : 'No cabins match';
+  $('sheetClear').hidden = !active;
+  $('sort').value = S.sort;
+
+  const chip = (label, k, v) => `<button class="chip" type="button" data-drop="${k}" data-v="${esc(v)}" aria-label="Remove filter: ${esc(label)}"><span>${esc(label)} <span aria-hidden="true" style="padding:0">×</span></span></button>`;
+  $('chips').innerHTML = active ? (S.max < priceMax ? chip(`Up to ${money(S.max)}`, 'max', '') : '') +
+    S.place.map(v => chip(v, 'place', v)).join('') + S.has.map(v => chip(v, 'has', v)).join('') +
+    '<button class="link" type="button" data-drop="all">Clear all</button>' : '';
+
+  $('empty').hidden = n > 0;
+  if (!n) {
+    // Offer the single changes that would bring cabins back
+    const fixes = [];
+    const cheapest = match({ ...S, max: priceMax }).sort((a, b) => a.total - b.total)[0];
+    if (S.max < priceMax && cheapest) {
+      const to = Math.ceil(cheapest.total / STEP) * STEP;
+      fixes.push([to >= priceMax ? 'Allow any price' : `Raise the price to ${money(to)}`, 'max', to]);
+    }
+    if (S.place.length && count({ place: [] })) fixes.push(['Look in every place', 'places', '']);
+    S.has.forEach(h => { if (count({ has: S.has.filter(x => x !== h) })) fixes.push([`Drop “${h}”`, 'has', h]); });
+    $('empty').innerHTML = `<h2>No cabins match all of that</h2><p>${fixes.length ? 'Any one of these changes will bring some back.' : 'Clear the filters to see every cabin again.'}</p>
+      <div>${fixes.map(([t, k, v]) => `<button class="btn" type="button" data-drop="${k}" data-v="${esc(v)}">${esc(t)}</button>`).join('')}<button class="link" type="button" data-drop="all">Clear all</button></div>`;
+  }
+}
+
+/* ---------- Compare ---------- */
+function syncTray(msg = '') {
+  const sel = S.cmp.map(byId);
+  $('tray').hidden = !sel.length;
+  document.body.classList.toggle('has-tray', !!sel.length);
+  document.querySelectorAll('[data-cmp]').forEach(b => b.checked = S.cmp.includes(b.dataset.cmp));
+  $('trayMsg').textContent = msg;
+  $('trayMsg').hidden = !msg;
+  $('trayNames').textContent = sel.map(c => c.name).join(', ') + (sel.length === 1 ? '. Add another to compare.' : '');
+  $('trayItems').innerHTML = sel.map(c => `<li>${art(c.name)}<span>${esc(c.name)}</span><button type="button" data-remove="${c.id}" aria-label="Remove ${esc(c.name)} from compare">×</button></li>`).join('') +
+    (sel.length === 1 ? '<li style="background:none"><span>Add another to compare</span></li>' : '');
+  $('openCompare').hidden = sel.length < 2;
+  $('openCompare').textContent = `Compare ${sel.length}`;
+}
+function setCompare(id, on) {
+  let msg = '';
+  if (!on) S.cmp = S.cmp.filter(x => x !== id);
+  else if (S.cmp.length >= MAX_COMPARE) msg = `You can compare ${MAX_COMPARE} at a time. Remove one to add ${byId(id).name}.`;
+  else S.cmp = [...S.cmp, id];
+  save(); syncTray(msg);
+}
+function renderCompare() {
+  const sel = S.cmp.map(byId);
+  const low = Math.min(...sel.map(c => c.total)), top = Math.max(...sel.map(c => c.rating));
+  const some = (k, v) => sel.some(c => c[k] !== v); // only mark a winner when they differ
+  const tr = (label, cell) => `<tr role="row"><th scope="row" role="rowheader">${label}</th>${sel.map(c => `<td role="cell">${cell(c)}</td>`).join('')}</tr>`;
+  $('compareTitle').textContent = `Compare ${plural(sel.length, 'cabin')}`;
+  $('compareBody').innerHTML = `<table class="num" role="table" style="--n:${sel.length}">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td>${sel.map(c => `<th scope="col" role="columnheader">${art(c.name)}<b>${esc(c.name)}</b></th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">
+      ${tr(`Total ${forNights}`, c => `<span class="big">${money(c.total)}</span><small>${money(c.pricePerNight)} a night</small>${c.total === low && some('total', low) ? '<span class="best">Lowest</span>' : ''}`)}
+      ${tr('Guest rating', c => `<span class="big">${c.rating.toFixed(1)}</span><small>${plural(c.reviews, 'review')}</small>${c.rating === top && some('rating', top) ? '<span class="best">Highest</span>' : ''}`)}
+      ${tr('Place', c => esc(c.place))}
+      ${tr('Sleeps', c => c.sleeps)}
+      ${features.filter(f => sel.some(c => c.has.includes(f))).map(f => tr(esc(f), c => c.has.includes(f) ? '<span class="yes">Yes</span>' : '<span class="no">Not listed</span>')).join('')}
+    </tbody>
+    <tfoot role="rowgroup"><tr role="row"><td role="cell"></td>${sel.map(c => `<td role="cell"><div class="acts"><button class="btn ${S.pick === c.id ? 'is-pick' : 'go'}" type="button" data-pick="${c.id}">${S.pick === c.id ? 'Your pick' : 'Choose'}<span class="sr">: ${esc(c.name)}</span></button><button class="link" type="button" data-remove="${c.id}">Remove<span class="sr"> ${esc(c.name)}</span></button></div></td>`).join('')}</tr></tfoot>
+  </table>`;
+}
+
+/* ---------- Pick ---------- */
+const range = `${fmt(from, { weekday: 'short', day: 'numeric', month: 'short' })} to ${fmt(to, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}`;
+function syncPick() {
+  const c = S.pick && byId(S.pick);
+  $('picked').hidden = !c;
+  $('picked').innerHTML = c ? `<span>Your pick: <b>${esc(c.name)}</b>, ${money(c.total)} ${forNights}</span><button class="link" type="button" data-pick="${c.id}">See details</button>` : '';
+  document.querySelectorAll('#list [data-pick]').forEach(b => {
+    const on = b.dataset.pick === S.pick;
+    b.classList.toggle('go', !on); b.classList.toggle('is-pick', on);
+    b.firstChild.data = on ? 'Your pick' : 'Choose';
+  });
+}
+function choose(id) {
+  const c = byId(id);
+  S.pick = id; save(); syncPick();
+  if ($('compare').open) $('compare').close();
+  const next = BOOKING_URL && `${BOOKING_URL}?${new URLSearchParams({ cabin: c.id, from, to, guests })}`;
+  $('pick').innerHTML = `<div class="art">${art(c.name)}</div><div class="in">
+    <h2 id="pickTitle" tabindex="-1">You picked ${esc(c.name)}</h2>
+    <dl class="num">
+      <div><dt>Dates</dt><dd>${range}</dd></div>
+      <div><dt>Guests</dt><dd>${guests} (sleeps ${c.sleeps})</dd></div>
+      <div><dt>Place</dt><dd>${esc(c.place)}</dd></div>
+      <div><dt>Has</dt><dd>${esc(c.has.join(', '))}</dd></div>
+      <div><dt>${money(c.pricePerNight)} × ${plural(nights, 'night')}</dt><dd class="sum">${money(c.total)}</dd></div>
+    </dl>
+    <p>Nothing is booked or paid yet.</p>
+    <div class="btns">${next ? `<a class="btn go" href="${esc(next)}">Continue to booking</a>` : ''}<button class="btn" type="button" data-close>Back to results</button><button class="btn" type="button" data-unpick>Remove pick</button></div>
+  </div>`;
+  if (!$('pick').open) $('pick').showModal();
+  $('pick').scrollTop = 0;
+  $('pickTitle').focus({ preventScroll: true });
+}
+
+/* ---------- Wiring ---------- */
+function update() { save(); syncFilters(); renderList(); }
+function all() { syncFilters(); renderList(); syncTray(); syncPick(); }
+
+$('filters').addEventListener('submit', e => e.preventDefault());
+$('filters').addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'max') S.max = +t.value;
+  else S[t.name] = t.checked ? [...S[t.name], t.value] : S[t.name].filter(v => v !== t.value);
+  update();
+});
+$('sort').innerHTML = Object.entries(sorts).map(([k, [label]]) => `<option value="${k}">${label}</option>`).join('');
+$('sort').addEventListener('change', e => { S.sort = e.target.value; update(); });
+$('openFilters').addEventListener('click', () => $('sheet').showModal());
+$('sheetClear').addEventListener('click', () => { clearFilters(); update(); $('sheetShow').focus(); });
+$('openCompare').addEventListener('click', () => { renderCompare(); $('compare').showModal(); $('compare').scrollTop = 0; $('compareTitle').focus({ preventScroll: true }); });
+$('clearCompare').addEventListener('click', () => { S.cmp = []; save(); syncTray(); $('count').focus({ preventScroll: true }); });
+
+document.addEventListener('change', e => {
+  const id = e.target.dataset.cmp;
+  if (id) setCompare(id, e.target.checked);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) { if (e.target.tagName === 'DIALOG') e.target.close(); return; }
+  if ('close' in b.dataset) b.closest('dialog').close();
+  if (b.dataset.pick) choose(b.dataset.pick);
+  if ('unpick' in b.dataset) { S.pick = null; save(); syncPick(); $('pick').close(); }
+  if (b.dataset.remove) {
+    const inDialog = $('compare').open;
+    setCompare(b.dataset.remove, false);
+    if (inDialog && S.cmp.length > 1) { renderCompare(); $('compareTitle').focus({ preventScroll: true }); }
+    else if (inDialog) $('compare').close();
+    else if (S.cmp.length) $('trayItems').querySelector('button').focus();
+    else $('count').focus({ preventScroll: true });
+  }
+  if (b.dataset.drop) {
+    const { drop, v } = b.dataset;
+    if (drop === 'all') clearFilters();
+    else if (drop === 'max') S.max = v ? +v : priceMax;
+    else if (drop === 'places') S.place = [];
+    else S[drop] = S[drop].filter(x => x !== v);
+    update();
+    $('count').focus({ preventScroll: true });
+  }
+});
+
+// The same filter form sits beside the list on wide screens and in a sheet on narrow ones
+const wide = matchMedia('(min-width: 960px)');
+function placeFilters() {
+  (wide.matches ? $('side') : $('slot')).append($('filters'));
+  if (wide.matches && $('sheet').open) $('sheet').close();
+}
+wide.addEventListener('change', placeFilters);
+window.addEventListener('hashchange', () => { load(); all(); });
+
+const sameMonth = from.slice(0, 7) === to.slice(0, 7);
+$('title').textContent = `Cabins for ${guests}, ${fmt(from, sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'long' })}–${fmt(to, { day: 'numeric', month: 'long' })}`;
+$('dates').textContent = `${range}, ${plural(nights, 'night')}`;
+load();
+buildFilters();
+placeFilters();
+all();
+</script>
+</body>
+</html>

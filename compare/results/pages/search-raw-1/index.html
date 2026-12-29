@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabins for your stay | Hollow & Pine</title>
+<meta name="theme-color" content="#17352e">
+<style>
+:root {
+  --ink: #16261f;
+  --muted: #53635c;
+  --line: #d6deda;
+  --tint: #edf4f0;
+  --pine: #1c5243;
+  --night: #17352e;
+  --gold: #f4bd3f;
+  --page: #fff;
+  --tray: 0px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-block: 80px calc(var(--tray) + 16px); -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.45 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  padding-bottom: var(--tray);
+}
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 3px solid #1769c2; outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: 16px; }
+
+/* Header */
+.top { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+.top .wrap { position: relative; padding-block: 16px 22px; }
+.ridge { position: absolute; right: 0; bottom: 0; width: 760px; height: 100%; }
+.brand { font-weight: 700; color: var(--gold); }
+h1 { font-size: 1.6rem; line-height: 1.15; font-weight: 700; margin-top: 10px; letter-spacing: -.01em; text-wrap: balance; }
+.stay { margin-top: 5px; color: #dbe7e2; }
+
+/* Buttons */
+.btn {
+  min-height: 44px; padding: 8px 16px; border-radius: 8px; font-weight: 600;
+  border: 1.5px solid var(--pine); background: #fff; color: var(--pine);
+}
+.btn.main { background: var(--pine); color: #fff; }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn:disabled { background: transparent; border-color: #6d857c; color: #c3d1cb; cursor: default; }
+.link { background: none; border: 0; padding: 10px 4px; color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) {
+  .btn:not(:disabled):hover { background: var(--tint); }
+  .btn.main:not(:disabled):hover { background: #123b30; }
+  .btn.gold:not(:disabled):hover { background: #ffd066; }
+  .link:hover { text-decoration-thickness: 2px; }
+}
+
+/* Toolbar */
+.bar {
+  position: sticky; top: 0; z-index: 3; background: var(--page);
+  display: flex; align-items: center; gap: 10px; padding-block: 10px;
+}
+.bar .count { font-weight: 700; margin-right: auto; }
+.sort { display: flex; align-items: center; gap: 8px; }
+.sort span { color: var(--muted); }
+select {
+  min-height: 44px; border: 1.5px solid #8b9c95; border-radius: 8px; background: #fff; padding: 0 8px; max-width: 100%;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px;
+  background: var(--tint); border: 1px solid #b4c9bf; border-radius: 8px;
+}
+
+/* Filters */
+.filters fieldset { padding-block: 14px; border-top: 1px solid var(--line); min-width: 0; }
+.filters .head { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.filters h2 { font-size: 1.1rem; }
+legend { font-weight: 700; padding: 0; float: left; width: 100%; margin-bottom: 4px; }
+legend + * { clear: both; }
+.opt { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.opt i { font-style: normal; margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opt:has(:disabled) { color: #6b7872; cursor: default; }
+input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--pine); flex: none; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--pine); cursor: pointer; }
+.ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; margin-top: -6px; }
+
+/* Your pick */
+.pick {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: #fdf1cf;
+  border-radius: 8px; padding: 8px 14px; margin-bottom: 12px;
+}
+.pick p { margin-right: auto; }
+
+/* Results */
+.list { container-type: inline-size; padding-bottom: 28px; }
+.cabin {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px;
+  grid-template-areas: "pic id" "pic rate" "pic has" "price acts";
+  grid-template-rows: auto auto 1fr auto;
+  border-top: 1px solid var(--line); padding-block: 16px;
+}
+.cabin.on { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -16px); }
+.pic { grid-area: pic; border-radius: 8px; overflow: hidden; height: 112px; }
+.pic svg { width: 100%; height: 100%; }
+.id { grid-area: id; }
+.id h2 { font-size: 1.14rem; line-height: 1.25; }
+.id p, .rate span, .per { color: var(--muted); }
+.rate { grid-area: rate; display: flex; flex-wrap: wrap; column-gap: 12px; }
+.rate b { font-variant-numeric: tabular-nums; }
+.star { display: inline-block; width: 15px; height: 15px; fill: #c98a00; vertical-align: -1px; margin-right: 4px; }
+.revs::before { content: "("; }
+.revs::after { content: ")"; }
+.has { grid-area: has; }
+.has mark { background: none; color: inherit; font-weight: 700; }
+.price { grid-area: price; padding-top: 10px; font-variant-numeric: tabular-nums; font-size: .9rem; line-height: 1.35; }
+.price b { display: block; font-size: 1.4rem; line-height: 1.15; }
+.per { display: block; }
+.acts { grid-area: acts; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 14px; padding-top: 10px; }
+.cmp { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.cabin.picked .btn { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.note { color: var(--muted); font-size: .9rem; padding-block: 16px; border-top: 1px solid var(--line); }
+
+@container (min-width: 620px) {
+  .cabin {
+    grid-template-columns: 200px minmax(0, 1fr) 124px 118px 124px; column-gap: 20px;
+    grid-template-areas: "pic id rate price acts" "pic has rate price acts";
+    grid-template-rows: auto 1fr;
+  }
+  .pic { height: 126px; }
+  .id h2 { font-size: 1.25rem; }
+  .has { padding-top: 8px; }
+  .rate { display: block; padding-top: 3px; }
+  .rate > *, .revs { display: block; }
+  .revs::before, .revs::after { content: none; }
+  .price, .acts { padding-top: 0; }
+  .acts { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+}
+@container (min-width: 620px) and (max-width: 760px) {
+  .cabin { grid-template-columns: 150px minmax(0, 1fr) 112px 104px 116px; column-gap: 16px; }
+}
+
+.empty { border-top: 1px solid var(--line); padding-block: 28px; max-width: 34rem; }
+.empty h2 { font-size: 1.3rem; }
+.empty div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* Compare tray */
+.tray {
+  position: fixed; inset: auto 0 0; z-index: 5; background: var(--night); color: #fff;
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+}
+.tray .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tray p { flex: 1 0 100%; font-size: .95rem; }
+.slots { display: flex; gap: 8px; margin-right: auto; }
+.slot { width: 52px; height: 46px; border-radius: 8px; border: 1.5px dashed #7d978d; }
+button.slot { border: 0; padding: 0; background: none; color: #fff; position: relative; display: flex; align-items: center; gap: 10px; text-align: left; }
+.slot svg.scene { width: 52px; height: 46px; border-radius: 8px; flex: none; }
+.slot .x { position: absolute; left: 33px; top: -5px; width: 23px; height: 23px; padding: 6px; background: #fff; stroke: var(--ink); border-radius: 50%; }
+.slot .nm { display: none; }
+.tray .link { color: #fff; }
+.tray :focus-visible { outline-color: var(--gold); }
+
+/* Dialogs */
+dialog {
+  border: 0; padding: 0; color: var(--ink); background: #fff; margin: auto 0 0; width: 100%; max-width: none;
+  max-height: 94dvh; border-radius: 14px 14px 0 0; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(12 28 23 / .6); }
+.dhead {
+  position: sticky; top: 0; z-index: 2; background: #fff; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line);
+}
+.dhead h2 { font-size: 1.2rem; }
+.close { width: 44px; height: 44px; border: 0; background: none; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.close svg, .x { stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.close svg { width: 18px; stroke: var(--ink); }
+.dfoot { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+.dfoot { display: flex; gap: 10px; }
+.dfoot .main { flex: 1; }
+.dfoot .btn:disabled { border-color: var(--line); color: #6b7872; }
+#sheet .filters { padding-inline: 16px; }
+#sheet .filters fieldset:first-of-type { border-top: 0; }
+#sheet .filters .head { display: none; }
+
+/* Compare table: labels sit above the values on a phone, beside them on a desktop */
+.table { width: 100%; font-variant-numeric: tabular-nums; }
+.table, .table thead, .table tbody, .table tfoot { display: block; }
+.table tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 12px; padding: 8px 16px 10px; border-bottom: 1px solid var(--line); }
+.table th, .table td { text-align: left; padding: 0; font-weight: 400; vertical-align: top; min-width: 0; }
+.table tbody th { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+.table thead td, .table tfoot td:first-child { display: none; }
+.table thead th { font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.table thead svg.scene { width: 100%; height: 76px; border-radius: 8px; margin-bottom: 8px; }
+.table thead .link { font-size: .9rem; padding: 12px 0; min-height: 44px; }
+.table b { font-size: 1.15rem; }
+.table small { display: block; font-size: .875rem; color: var(--muted); }
+.table small.best { color: var(--pine); font-weight: 700; }
+.table .off { color: var(--muted); }
+.tick { width: 20px; height: 24px; stroke: var(--pine); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.table tfoot { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); }
+.table tfoot tr { border: 0; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); }
+.table tfoot .btn { width: 100%; padding-inline: 4px; }
+.table + p { color: var(--muted); padding: 12px 16px; }
+
+/* Pick dialog */
+.chosen > svg.scene { width: 100%; aspect-ratio: 8 / 5; }
+.chosen .body { padding: 16px; }
+.chosen .body > p { color: var(--muted); }
+.chosen dl { margin: 14px 0; }
+.chosen dl div { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; border-top: 1px solid var(--line); }
+.chosen dt { color: var(--muted); }
+.chosen dd { margin: 0; text-align: right; }
+.chosen .total { font-weight: 700; font-size: 1.15rem; }
+.chosen .total dt { color: inherit; }
+.chosen .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.chosen .go .btn { flex: 1; }
+
+@media (max-width: 639px) {
+  .ridge .home { display: none; }
+  .tray .wrap { gap: 8px; }
+  .tray .slots { gap: 6px; }
+  .tray p { order: -1; }
+  .tray .slot, .tray .slot svg.scene { width: 46px; }
+  .slot .x { left: 28px; }
+  .tray .btn { padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .tray .link { display: none; }
+}
+@media (max-width: 899px) {
+  .side { display: none; }
+  .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar { flex-wrap: wrap; }
+  .bar .count { flex: 1 0 100%; margin: 0; }
+  .bar > .btn { flex: 1; }
+  .sort { flex: 1.4; }
+  .sort select { width: 100%; }
+}
+@media (min-width: 640px) {
+  .wrap { padding-inline: 24px; }
+  dialog { margin: auto; border-radius: 14px; max-height: min(94dvh, 880px); }
+  #sheet { width: 440px; }
+  #pickd { width: 460px; }
+  #compare { width: min(940px, calc(100% - 48px)); }
+  .table tr { grid-template-columns: 132px repeat(var(--n), minmax(0, 1fr)); column-gap: 20px; padding: 10px 24px; }
+  .table tbody th { grid-column: auto; font-size: 1rem; }
+  .table thead td, .table tfoot td:first-child { display: block; }
+  .table thead svg.scene { height: 108px; }
+  .table + p { padding-inline: 24px; }
+  .dhead { padding-left: 24px; }
+  .tray p { flex: 0 1 auto; }
+  .chosen .body { padding: 20px 24px 24px; }
+}
+@media (min-width: 900px) {
+  .top .wrap { padding-block: 20px 28px; }
+  h1 { font-size: 2.1rem; }
+  .layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; }
+  .side { position: sticky; top: 0; align-self: start; max-height: calc(100dvh - var(--tray)); overflow-y: auto; padding: 8px 6px 16px; margin-left: -6px; }
+  .opt { min-height: 34px; }
+  .openf, .chips { display: none !important; }
+  .bar { padding-block: 12px; }
+  .bar .count { font-size: 1.1rem; }
+  .slots { gap: 24px; }
+  button.slot { width: auto; }
+  .slot .nm { display: block; font-weight: 600; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <svg class="ridge" viewBox="0 0 760 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <path fill="#1f463c" d="M60 130 210 62l70 32L420 22l96 58 70-34 174 70v14z"/>
+    <path fill="#28574a" d="M230 130q150-52 290-22t240-34v56z"/>
+    <path class="home" fill="#f4bd3f" d="M596 91h26v17h-26z"/>
+    <path class="home" fill="#0f2620" d="m588 92 21-19 21 19zM660 104l12-40 12 40zM690 100l9-32 9 32zM552 110l10-34 10 34z"/>
+  </svg>
+  <div class="wrap">
+    <p class="brand" id="brand"></p>
+    <h1 id="title"></h1>
+    <p class="stay" id="stay"></p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <aside class="side" id="side" aria-label="Filters">
+    <form class="filters" id="filters">
+      <div class="head"><h2>Narrow the list</h2><button class="link" type="button" data-do="clear" id="clear" hidden>Clear all</button></div>
+      <fieldset><legend>Place</legend><div id="f-place"></div></fieldset>
+      <fieldset><legend>Must have</legend><div id="f-has"></div></fieldset>
+      <fieldset>
+        <legend id="maxlabel"></legend>
+        <div><input type="range" id="max" aria-labelledby="maxlabel"></div>
+        <div class="ends" id="ends" aria-hidden="true"></div>
+      </fieldset>
+    </form>
+  </aside>
+
+  <section aria-label="Cabins">
+    <div class="bar">
+      <p class="count" id="count" role="status"></p>
+      <button class="btn openf" type="button" data-do="filters" id="openf">Filters</button>
+      <label class="sort"><span>Sort by</span>
+        <select id="sort">
+          <option value="price">Lowest price</option>
+          <option value="rating">Highest rated</option>
+          <option value="reviews">Most reviewed</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+    <div class="pick" id="pickbar" hidden></div>
+    <div class="list">
+      <ul id="list"></ul>
+      <div class="empty" id="empty" hidden></div>
+      <p class="note">The pictures are drawings that show the setting and what each cabin offers. They are not exact likenesses.</p>
+    </div>
+  </section>
+</main>
+
+<section class="tray" id="tray" aria-label="Cabins to compare" hidden>
+  <div class="wrap">
+    <div class="slots" id="slots"></div>
+    <p id="traymsg" role="status"></p>
+    <button class="link" type="button" data-do="uncompare">Clear</button>
+    <button class="btn gold" type="button" data-do="compare" id="gocompare">Compare</button>
+  </div>
+</section>
+
+<dialog id="sheet" aria-labelledby="sheet-h">
+  <div class="dhead"><h2 id="sheet-h">Filters</h2><button class="close" type="button" data-do="close" aria-label="Close filters"><svg viewBox="0 0 18 18"><path d="m2 2 14 14M16 2 2 16"/></svg></button></div>
+  <div id="sheetbody"></div>
+  <div class="dfoot"><button class="btn" type="button" data-do="clear" id="clear2">Clear all</button><button class="btn main" type="button" data-do="close" id="show"></button></div>
+</dialog>
+
+<dialog id="compare" aria-labelledby="compare-h">
+  <div class="dhead"><h2 id="compare-h">Compare cabins</h2><button class="close" type="button" data-do="close" aria-label="Close comparison"><svg viewBox="0 0 18 18"><path d="m2 2 14 14M16 2 2 16"/></svg></button></div>
+  <div id="comparebody"></div>
+</dialog>
+
+<dialog id="pickd" aria-labelledby="pick-h"><div class="chosen" id="pickbody"></div></dialog>
+
+<!-- The contents of cabins.json. Replace this block to change the results. -->
+<script type="application/json" id="data">
+{ "site": "Hollow & Pine",
+ "search": { "from": "2026-05-08", "to": "2026-05-10", "nights": 2, "guests": 2 },
+ "currency": "USD",
+ "cabins": [
+  { "name": "Otter Bend", "place": "Lake Arrel", "pricePerNight": 142, "sleeps": 2, "rating": 4.8, "reviews": 96, "has": ["Sauna", "Boat"] },
+  { "name": "The Long Barn", "place": "Mill Valley", "pricePerNight": 210, "sleeps": 8, "rating": 4.6, "reviews": 41, "has": ["Dogs welcome", "Wifi", "Fireplace"] },
+  { "name": "Pine Nook", "place": "Lake Arrel", "pricePerNight": 88, "sleeps": 2, "rating": 4.4, "reviews": 173, "has": ["Fireplace"] },
+  { "name": "Signal House", "place": "Cape Morrow", "pricePerNight": 265, "sleeps": 6, "rating": 4.9, "reviews": 58, "has": ["Sea view", "Wifi"] },
+  { "name": "Stone Hut", "place": "High Fell", "pricePerNight": 64, "sleeps": 4, "rating": 4.1, "reviews": 212, "has": ["Dogs welcome"] },
+  { "name": "Ferryman's Rest", "place": "Cape Morrow", "pricePerNight": 119, "sleeps": 3, "rating": 4.5, "reviews": 87, "has": ["Sea view", "Dogs welcome"] },
+  { "name": "Birch Loft", "place": "Mill Valley", "pricePerNight": 97, "sleeps": 2, "rating": 4.7, "reviews": 134, "has": ["Wifi"] },
+  { "name": "The Glasshouse", "place": "High Fell", "pricePerNight": 298, "sleeps": 4, "rating": 4.9, "reviews": 29, "has": ["Sauna", "Wifi", "Fireplace"] },
+  { "name": "Heron Cabin", "place": "Lake Arrel", "pricePerNight": 156, "sleeps": 5, "rating": 4.3, "reviews": 66, "has": ["Boat", "Dogs welcome"] },
+  { "name": "Orchard Room", "place": "Mill Valley", "pricePerNight": 74, "sleeps": 2, "rating": 4.2, "reviews": 148, "has": ["Wifi"] },
+  { "name": "Keeper's Lodge", "place": "High Fell", "pricePerNight": 184, "sleeps": 6, "rating": 4.6, "reviews": 73, "has": ["Dogs welcome", "Fireplace", "Wifi"] },
+  { "name": "Tide Cottage", "place": "Cape Morrow", "pricePerNight": 131, "sleeps": 4, "rating": 4.4, "reviews": 105, "has": ["Sea view", "Fireplace"] }
+ ]
+}
+</script>
+
+<script>
+/* ---------- Drawings: a landscape per place, a building per cabin, and
+   smoke, boat, sauna and dog only where the cabin really lists them ---------- */
+const draw = (() => {
+  const G = 152; // ground line
+  const r = (x, y, w, h, f, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${rx}"/>`;
+  const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+  const line = (d, c, w = 2) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const c = (x, y, rad, f) => `<circle cx="${x}" cy="${y}" r="${rad}" fill="${f}"/>`;
+  const LIT = '#ffd978', DARK = '#22312f';
+  const win = (x, y, w = 14, h = 14) => r(x, y, w, h, LIT) + line(`M${x + w / 2} ${y}v${h}`, DARK, 1.5);
+  const door = (x, h = 26, f = DARK, w = 15) => r(x, G - h, w, h, f);
+  const side = (x, w, h, rh, wall, roof) => r(x, G - h, w, h, wall) + p(`M${x - 8} ${G - h}l14-${rh}h${w - 12}l14 ${rh}z`, roof);
+  const front = (x, w, h, rh, wall, roof) => p(`M${x} ${G}v-${h}l${w / 2}-${rh}l${w / 2} ${rh}v${h}z`, wall) +
+    `<path d="M${x - 7} ${G - h + 5}l${w / 2 + 7}-${rh + 5}l${w / 2 + 7} ${rh + 5}" fill="none" stroke="${roof}" stroke-width="8"/>`;
+  const chimney = (x, y, f = '#7b4a3c') => r(x, y, 11, 24, f);
+  const smoke = (x, y) => `<g fill="#fff" opacity=".85">${c(x, y - 8, 5, '#fff')}${c(x + 7, y - 19, 7, '#fff')}${c(x + 18, y - 32, 9, '#fff')}</g>`;
+  const pine = (x, y, s, f) => p(`M${x} ${y - 62 * s}l${15 * s} ${30 * s}h-${7 * s}l${12 * s} ${26 * s}h-${40 * s}l${12 * s}-${26 * s}h-${7 * s}z`, f) + r(x - 2 * s, y - 7 * s, 4 * s, 8 * s, '#4a3a30');
+  const birch = (x, h) => r(x, G - h, 6, h + 4, '#f7f4ec') + [18, 37, 60, 78].filter(k => k < h).map(k => line(`M${x + 1} ${G - k}h3`, DARK, 2)).join('') + `<ellipse cx="${x + 3}" cy="${G - h}" rx="19" ry="25" fill="#e0ad2f"/>`;
+  const apple = x => r(x - 3, G - 22, 6, 26, '#6b4a36') + c(x, G - 38, 22, '#4c7a3d') + [[-9, -44], [6, -50], [10, -33], [-4, -30]].map(([a, b]) => c(x + a, G + b, 3.4, '#d8432f')).join('');
+  const dog = (x, y) => `<g fill="#2b211c"><rect x="${x}" y="${y - 15}" width="21" height="9" rx="4"/><path d="M${x + 1} ${y - 9}h4v9h-4zM${x + 15} ${y - 9}h4v9h-4zM${x + 16} ${y - 22}l3-4 3 4h7v6h-6l-3 5h-6z"/></g>` + line(`M${x + 2} ${y - 13}l-6-7`, '#2b211c', 3);
+  const boat = (x, y) => p(`M${x} ${y}h52l-9 12h-34z`, '#c8452f') + line(`M${x + 14} ${y - 5}l27 13`, '#f4e6c8', 3);
+  const sauna = x => p(`M${x} ${G}v-13a17 17 0 0 1 34 0v13z`, '#a9683f') + r(x + 11, G - 20, 12, 20, '#5a3322') + line(`M${x + 25} ${G - 27}v-13`, DARK, 4) + line(`M${x + 23} ${G - 46}q-5-6 0-11t0-11M${x + 31} ${G - 46}q-5-6 0-11t0-11`, '#fff', 2.5);
+
+  const land = {
+    'Lake Arrel': (sun) => r(0, 0, 320, 200, '#cde7e6') + c(sun, 44, 15, '#fff5d0') +
+      p('M0 112 50 76l46 28 54-40 64 44 48-28 58 30v90H0z', '#92bfbd') + p('M0 130q60-24 130-6t190-8v84H0z', '#4f8c84') +
+      r(0, 156, 320, 44, '#3f8fa6') + line('M24 184h40M150 190h34M268 182h30M96 176h14', '#9fd3dc') + p('M0 148q90-10 200-4t120-2v24q-70-10-150-2T0 166z', '#2d6453'),
+    'Mill Valley': (sun) => r(0, 0, 320, 200, '#fbe9b5') + c(sun, 46, 17, '#f2a53a') +
+      p('M0 104q70-50 150-14t170-22v132H0z', '#cdd087') + p('M0 134q90-42 180-12t140-16v94H0z', '#98b159') +
+      p('M0 150q160-10 320-2v52H0z', '#5e8745') + line('M20 176q130-12 280 0M0 191q150-10 320 0', '#7ba357'),
+    'Cape Morrow': (sun) => r(0, 0, 320, 200, '#dbe4f5') + c(sun, 50, 15, '#fff') + r(0, 104, 320, 96, '#3e6fa3') +
+      line('M14 118h34M270 116h36M28 134h22M282 134h26M6 152h20M196 112h20', '#a9c8e6') +
+      p('M0 200v-20q36-4 60-28q110-10 260-4v52z', '#7f9c62') + p('M0 200v-20q36-4 60-28q-8 28-24 48z', '#d8c394'),
+    'High Fell': (sun) => r(0, 0, 320, 200, '#f1dbe0') + c(sun, 40, 14, '#fbf1e6') +
+      p('M0 120 58 48l56 54 50-26 34 26 54-66 68 84v80H0z', '#b094ae') + p('M46 63 58 48l15.500 15-8 5-7-5-6 6zM236.500 55 252 36l15.400 19-9 6-8-6-7 7z', '#fff') +
+      p('M0 134q80-28 170-6t150-12v84H0z', '#7f6489') + p('M0 151q160-8 320-3v52H0z', '#4c5a58') +
+      p('M22 186l8-9 13 2 6 7zM262 190l9-11 15 3 5 8z', '#75827f')
+  };
+  const any = () => r(0, 0, 320, 200, '#d9e8e2') + p('M0 130q80-40 160-10t160-10v90H0z', '#8fb3a3') + p('M0 150h320v50H0z', '#3f6b5b');
+
+  const build = {
+    'Otter Bend': () => pine(66, 152, .9, '#1d4a3f') + side(98, 82, 40, 30, '#c98a4c', '#6e3b2a') + door(111) + win(138, 121, 28, 16) + sauna(202) + pine(258, 152, 1.1, '#1d4a3f') + boat(116, 172),
+    'The Long Barn': () => chimney(206, 78) + smoke(212, 76) + side(68, 184, 42, 34, '#a63d2f', '#4a3834') + r(143, G - 36, 32, 36, '#f6e7cf') + line('M145 118l28 32M173 118l-28 32', '#a63d2f', 3) + [82, 112, 190, 220].map(x => win(x, 122, 17, 14)).join('') + dog(196, 170),
+    'Pine Nook': () => [[88, 1.35], [226, 1.5], [252, 1.1], [62, 1]].map(([x, s]) => pine(x, 154, s, '#1b473c')).join('') + chimney(171, 84) + smoke(177, 82) + p(`M112 ${G} 156 68l44 84z`, '#6e3b2a') + p(`M124 ${G} 156 88l32 64z`, '#dfa764') + door(149, 28) + win(149, 104, 14, 13) + pine(122, 166, .6, '#143a31'),
+    'Signal House': () => side(154, 88, 42, 26, '#fff', '#2d4a6b') + win(172, 122, 20, 15) + win(206, 122, 20, 15) + p(`M106 ${G}l6-92h34l6 92z`, '#fff') + p('M109.500 100h39l1.300 18h-41.600z', '#d2452f') + door(122, 24) + r(107, 56, 44, 6, DARK) + r(116, 38, 26, 18, LIT) + p('M112 38l17-14 17 14z', '#d2452f') + p('M116 42 40 30v26l76-4z', '#fff3b8'),
+    'Stone Hut': () => side(108, 98, 42, 28, '#9aa3a0', '#5d4a4c') + [[114, 116], [136, 113], [186, 118], [112, 131], [190, 134], [180, 146], [118, 145]].map(([x, y]) => r(x, y, 14, 7, '#7d8885', 3)).join('') + door(150, 29, '#7a3b2e', 17) + win(172, 122, 13, 12) + win(130, 122, 13, 12) + dog(212, 170),
+    "Ferryman's Rest": () => side(120, 88, 38, 32, '#e9c46a', '#3b4f63') + door(133, 26, '#28557e') + win(158, 122, 15, 14) + win(182, 122, 15, 14) + line('M240 152v-46', '#6b4a36', 4) + r(224, 104, 32, 13, '#28557e', 2) + c(240, 128, 8, '#d2452f') + c(240, 128, 3.600, '#fff') + [22, 44, 66].map(x => r(x, 166, 5, 26, '#4a3a30')).join('') + r(12, 162, 76, 6, '#8a6244') + dog(98, 176),
+    'Birch Loft': () => birch(88, 94) + birch(236, 88) + line('M136 152v-34M190 152v-34', '#5b4030', 6) + `<g transform="translate(0 -34)">${front(128, 70, 36, 34, '#d9824a', '#3f4a3c')}${win(144, 118, 38, 18)}${win(156, 94, 14, 14)}</g>` + line('M204 152l-12-33M212 152l-12-33M207 142h-9M203 131h-8', '#5b4030', 2.500) + birch(110, 58) + birch(218, 50),
+    'The Glasshouse': () => chimney(186, 78, '#3d3a45') + smoke(192, 76) + r(84, 100, 124, 52, '#bfe3e6') + r(84, 122, 124, 30, '#ffe39a') + p('M84 140l40-40h16l-52 52h-4z', '#e8f7f7') + line('M84 100v52M115 100v52M146 100v52M177 100v52M208 100v52', '#2c2b36', 3) + r(74, 92, 144, 9, '#2c2b36') + r(76, 151, 140, 5, '#8d6f56') + sauna(222),
+    'Heron Cabin': () => pine(250, 154, 1.25, '#1d4a3f') + line('M104 158v-20M142 158v-20M180 158v-20M214 158v-20', '#4a3a30', 5) + `<g transform="translate(0 -14)">${side(100, 118, 38, 30, '#58788a', '#273c48')}${door(114, 26, '#f1d9a8')}${win(142, 121, 22, 15)}${win(180, 121, 22, 15)}</g>` + r(92, 137, 134, 5, '#8a6244') + boat(128, 176) + line('M82 184v-22', '#33454c', 2) + p('M68 160q8-12 20-9l2-16-9 3 10-8q6 0 5 7l-3 21q-10 8-25 2z', '#e6eef0') + dog(212, 172),
+    'Orchard Room': () => apple(92) + apple(236) + front(130, 64, 36, 30, '#f7f1e3', '#b5533a') + door(155, 27, '#4c7a3d') + win(136, 126, 13, 13) + win(176, 126, 13, 13) + c(162, 104, 5, LIT) + `<g transform="translate(24 30) scale(.9)">${apple(76)}${apple(208)}</g>`,
+    "Keeper's Lodge": () => pine(64, 154, 1.2, '#38454a') + chimney(152, 70) + smoke(158, 68) + side(92, 150, 48, 34, '#8a5a3c', '#33302f') + front(96, 56, 48, 34, '#a06c48', '#33302f') + win(108, 112, 32, 15) + door(116, 22) + win(164, 116, 16, 15) + door(188, 28) + win(212, 116, 16, 15) + pine(262, 156, 1, '#38454a') + dog(160, 172),
+    'Tide Cottage': () => chimney(184, 78) + smoke(190, 76) + side(98, 116, 36, 38, '#fff', '#c8a65a') + door(148, 27, '#2f7f8c') + win(112, 122, 20, 15) + win(180, 122, 20, 15) + p('M112 108v-9l9-7 9 7v9z', '#fff') + r(117, 99, 8, 8, LIT) + line('M66 160h30M224 160h34', '#fff', 3) + [70, 80, 90, 230, 240, 250].map(x => line(`M${x} 154v14`, '#fff', 3)).join('')
+  };
+  const plain = () => side(110, 100, 42, 32, '#b9794a', '#4a3834') + door(126) + win(160, 120, 26, 16);
+  const suns = [270, 52, 226, 220, 160, 250, 48, 140, 60, 250, 118, 262];
+  return (cabin, i) => `<svg class="scene" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${(land[cabin.place] || any)(suns[i % suns.length])}${(build[cabin.name] || plain)()}</svg>`;
+})();
+
+/* ---------- Data ---------- */
+const $ = id => document.getElementById(id);
+const DATA = JSON.parse($('data').textContent);
+const { nights, guests } = DATA.search;
+const LIMIT = 3;
+const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
+const slug = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-');
+const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: DATA.currency, maximumFractionDigits: 0 }).format(n);
+const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const forStay = `for ${many(nights, 'night')}`;
+const cabins = DATA.cabins.map((c, i) => ({ ...c, id: slug(c.name), total: c.pricePerNight * nights, art: draw(c, i) }));
+const byId = new Map(cabins.map(c => [c.id, c]));
+const places = [...new Set(cabins.map(c => c.place))].sort();
+const extras = [...new Set(cabins.flatMap(c => c.has))].sort();
+const totals = cabins.map(c => c.total);
+const LOW = Math.ceil(Math.min(...totals) / 10) * 10, HIGH = Math.ceil(Math.max(...totals) / 10) * 10;
+const day = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');
+const dates = `${day(DATA.search.from)} to ${day(DATA.search.to)}`;
+const STAR = '<svg class="star" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.700 6 6.500.6-4.900 4.300 1.500 6.400L10 14.900l-5.800 3.400 1.500-6.400L.8 7.600 7.300 7z"/></svg>';
+
+/* ---------- State, kept in the address so reload, back and sharing work ---------- */
+const state = { place: new Set(), has: new Set(), max: HIGH, sort: 'price', compare: [], pick: null, view: null };
+const SORTS = {
+  price: (a, b) => a.total - b.total || b.rating - a.rating,
+  rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews,
+  reviews: (a, b) => b.reviews - a.reviews
+};
+
+function readURL() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const items = k => (q.get(k) || '').split(',').filter(Boolean);
+  state.place = new Set(places.filter(x => items('place').includes(slug(x))));
+  state.has = new Set(extras.filter(x => items('has').includes(slug(x))));
+  const m = parseInt(q.get('max'), 10);
+  state.max = m >= LOW && m < HIGH ? Math.round(m / 10) * 10 : HIGH;
+  state.sort = Object.hasOwn(SORTS, q.get('sort')) ? q.get('sort') : 'price';
+  state.compare = [...new Set(items('compare'))].filter(x => byId.has(x)).slice(0, LIMIT);
+  state.pick = byId.has(q.get('pick')) ? q.get('pick') : null;
+  state.view = okView(q.get('view'));
+}
+const okView = v => v === 'filters' && !wide.matches || v === 'compare' && state.compare.length > 1 || v === 'pick' && state.pick ? v : null;
+
+function toURL() {
+  const q = [];
+  const add = (k, v) => v && q.push(`${k}=${v}`);
+  add('place', [...state.place].map(slug).join(','));
+  add('has', [...state.has].map(slug).join(','));
+  add('max', state.max < HIGH && state.max);
+  add('sort', state.sort !== 'price' && state.sort);
+  add('compare', state.compare.join(','));
+  add('pick', state.pick);
+  add('view', state.view);
+  return location.pathname + location.search + (q.length ? '#' + q.join('&') : '');
+}
+let saveTimer;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => history.replaceState(history.state || { own: 1 }, '', toURL()), 150);
+}
+function openView(v) {
+  clearTimeout(saveTimer);
+  const inside = state.view;
+  if (!inside) history.replaceState({ own: 1 }, '', toURL());
+  state.view = v;
+  if (inside) history.replaceState(history.state, '', toURL());
+  else history.pushState({ own: 1, pushed: 1 }, '', toURL());
+  render();
+}
+function closeView() {
+  if (!state.view) return;
+  state.view = null;
+  render();
+  if (history.state && history.state.pushed) { clearTimeout(saveTimer); history.back(); }
+}
+addEventListener('popstate', e => {
+  if (e.state && e.state.own) state.view = okView(new URLSearchParams(location.hash.slice(1)).get('view'));
+  else readURL();
+  render();
+  save(); // the entry we return to may hold older choices
+});
+
+/* ---------- Filtering ---------- */
+const fits = (c, f) => (!f.place.size || f.place.has(c.place)) && [...f.has].every(h => c.has.includes(h)) && c.total <= f.max;
+const countWith = change => cabins.filter(c => fits(c, { place: state.place, has: state.has, max: state.max, ...change })).length;
+const without = (set, v) => new Set([...set].filter(x => x !== v));
+function activeFilters() {
+  return [
+    ...[...state.place].map(v => ({ kind: 'place', v, label: v, left: countWith({ place: without(state.place, v) }) })),
+    ...[...state.has].map(v => ({ kind: 'has', v, label: v, left: countWith({ has: without(state.has, v) }) })),
+    ...(state.max < HIGH ? [{ kind: 'max', v: '', label: `Up to ${money(state.max)}`, left: countWith({ max: HIGH }) }] : [])
+  ];
+}
+
+/* ---------- Things drawn once ---------- */
+$('brand').textContent = DATA.site;
+$('title').textContent = `${many(cabins.length, 'cabin')} for ${many(guests, 'guest')}`;
+$('stay').textContent = `${dates}, ${many(nights, 'night')}`;
+const option = kind => v => `<label class="opt"><input type="checkbox" name="${kind}" value="${esc(v)}"><span>${esc(v)}</span><i></i></label>`;
+$('f-place').innerHTML = places.map(option('place')).join('');
+$('f-has').innerHTML = extras.map(option('has')).join('');
+Object.assign($('max'), { min: LOW, max: HIGH, step: 10 });
+$('ends').innerHTML = `<span>${money(LOW)}</span><span>${money(HIGH)}</span>`;
+
+const rows = new Map(cabins.map(c => {
+  const li = document.createElement('li');
+  li.innerHTML = `<article class="cabin" aria-labelledby="n-${c.id}">
+    <div class="pic">${c.art}</div>
+    <div class="id"><h2 id="n-${c.id}">${esc(c.name)}</h2><p>${esc(c.place)}</p></div>
+    <div class="rate"><div>${STAR}<b>${c.rating.toFixed(1)}</b> <span class="revs">${many(c.reviews, 'review')}</span></div><span>Sleeps ${c.sleeps}</span></div>
+    <p class="has"></p>
+    <p class="price"><b>${money(c.total)}</b> ${forStay} <span class="per">${money(c.pricePerNight)} a night</span></p>
+    <div class="acts">
+      <label class="cmp"><input type="checkbox" data-cmp="${c.id}"><span>Compare<span class="sr"> ${esc(c.name)}</span></span></label>
+      <button class="btn" type="button" data-do="pick" data-id="${c.id}"></button>
+    </div></article>`;
+  return [c.id, li];
+}));
+
+/* ---------- Render ---------- */
+let trayNote = '';
+function render() {
+  const shown = cabins.filter(c => fits(c, state)).sort(SORTS[state.sort]);
+  const active = activeFilters();
+
+  // Results. Rows are moved, never rebuilt, so focus and checkboxes survive.
+  const list = $('list'), want = shown.map(c => rows.get(c.id));
+  if (want.length !== list.children.length || want.some((li, i) => list.children[i] !== li)) list.replaceChildren(...want);
+  for (const c of cabins) {
+    const li = rows.get(c.id), art = li.firstElementChild, btn = li.querySelector('.btn');
+    const on = state.compare.includes(c.id), picked = state.pick === c.id;
+    art.classList.toggle('on', on);
+    art.classList.toggle('picked', picked);
+    li.querySelector('input').checked = on;
+    btn.innerHTML = `${picked ? 'Your pick' : 'Choose'}<span class="sr">${picked ? ': ' : ' '}${esc(c.name)}</span>`;
+    li.querySelector('.has').innerHTML = c.has.map(h => state.has.has(h) ? `<mark>${esc(h)}</mark>` : esc(h)).join(', ');
+  }
+  const countText = shown.length === cabins.length ? `All ${many(cabins.length, 'cabin')}` : `${shown.length} of ${many(cabins.length, 'cabin')}`;
+  if ($('count').textContent !== countText) $('count').textContent = countText;
+
+  // Filters
+  for (const box of $('filters').querySelectorAll('input[type=checkbox]')) {
+    const { name, value } = box;
+    const n = name === 'place' ? countWith({ place: new Set([value]) }) : countWith({ has: new Set([...state.has, value]) });
+    box.checked = state[name].has(value);
+    box.disabled = !n && !box.checked;
+    box.parentElement.lastElementChild.innerHTML = `${n}<span class="sr"> ${n === 1 ? 'cabin' : 'cabins'}</span>`;
+  }
+  $('max').value = state.max;
+  const cap = state.max < HIGH ? `up to ${money(state.max)}` : 'any price';
+  $('maxlabel').textContent = `Total ${forStay}: ${cap}`;
+  $('max').setAttribute('aria-valuetext', cap);
+  $('sort').value = state.sort;
+  $('clear').hidden = !active.length;
+  $('clear2').disabled = !active.length;
+  $('openf').textContent = active.length ? `Filters (${active.length})` : 'Filters';
+  $('show').textContent = shown.length ? `Show ${many(shown.length, 'cabin')}` : 'No cabins match';
+  $('chips').hidden = !active.length;
+  $('chips').innerHTML = active.map(f => `<button class="chip" type="button" data-do="drop" data-kind="${f.kind}" data-v="${esc(f.v)}"><span class="sr">Remove filter: </span>${esc(f.label)}<span aria-hidden="true">×</span></button>`).join('');
+
+  $('empty').hidden = shown.length > 0;
+  if (!shown.length) {
+    const ways = active.filter(f => f.left);
+    $('empty').innerHTML = `<h2>No cabin fits all of that</h2><p>${ways.length ? 'Take one thing off the list to see some again.' : 'Clear the filters to see every cabin again.'}</p><div>${
+      ways.map(f => `<button class="btn" type="button" data-do="drop" data-kind="${f.kind}" data-v="${esc(f.v)}">${f.kind === 'max' ? 'Any price' : `Without “${esc(f.label)}”`} (${f.left})</button>`).join('')
+    }<button class="btn" type="button" data-do="clear">Clear all filters</button></div>`;
+  }
+
+  // Pick reminder
+  const pick = byId.get(state.pick);
+  $('pickbar').hidden = !pick;
+  if (pick) $('pickbar').innerHTML = `<p><b>Your pick: ${esc(pick.name)}</b>, ${money(pick.total)} ${forStay}</p><button class="link" type="button" data-do="pick" data-id="${pick.id}">View</button><button class="link" type="button" data-do="unpick">Remove</button>`;
+
+  // Tray
+  const n = state.compare.length;
+  $('tray').hidden = !n;
+  $('slots').innerHTML = Array.from({ length: LIMIT }, (_, i) => {
+    const c = byId.get(state.compare[i]);
+    return c ? `<button class="slot" type="button" data-do="remove" data-id="${c.id}" aria-label="Remove ${esc(c.name)} from comparison">${c.art}<span class="nm">${esc(c.name)}</span><svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="m2 2 14 14M16 2 2 16"/></svg></button>` : '<span class="slot"></span>';
+  }).join('');
+  $('traymsg').textContent = trayNote || (n === 1 ? 'Tick another cabin to compare.' : '');
+  $('traymsg').hidden = !$('traymsg').textContent;
+  $('gocompare').textContent = n > 1 ? `Compare ${n}` : 'Compare';
+  $('gocompare').disabled = n < 2;
+  document.documentElement.style.setProperty('--tray', n ? $('tray').offsetHeight + 'px' : '0px');
+
+  // Dialogs
+  if (state.view === 'compare') renderCompare();
+  if (state.view === 'pick') renderPick(pick);
+  for (const [v, id] of [['filters', 'sheet'], ['compare', 'compare'], ['pick', 'pickd']]) if (state.view !== v && $(id).open) $(id).close();
+  const d = { filters: 'sheet', compare: 'compare', pick: 'pickd' }[state.view];
+  if (d && !$(d).open) { $(d).showModal(); $(d).scrollTop = 0; }
+}
+
+function renderCompare() {
+  const set = state.compare.map(id => byId.get(id));
+  const low = Math.min(...set.map(c => c.total)), top = Math.max(...set.map(c => c.rating));
+  const priceVaries = set.some(c => c.total !== low), rateVaries = set.some(c => c.rating !== top);
+  const row = (label, cell) => `<tr role="row"><th role="rowheader" scope="row">${esc(label)}</th>${set.map(c => `<td role="cell">${cell(c)}</td>`).join('')}</tr>`;
+  const offered = extras.filter(h => set.some(c => c.has.includes(h))), missing = extras.filter(h => !offered.includes(h));
+  $('comparebody').innerHTML = `<table class="table" role="table" aria-labelledby="compare-h" style="--n:${set.length}">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td>${set.map(c => `<th role="columnheader" scope="col">${c.art}${esc(c.name)}<br><button class="link" type="button" data-do="remove" data-id="${c.id}">Remove<span class="sr"> ${esc(c.name)}</span></button></th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">
+    ${row(`Total ${forStay}`, c => `<b>${money(c.total)}</b>${!priceVaries ? '' : c.total === low ? '<small class="best">Lowest price</small>' : `<small>${money(c.total - low)} more</small>`}`)}
+    ${row('Per night', c => money(c.pricePerNight))}
+    ${row('Guest rating', c => `${STAR}<b>${c.rating.toFixed(1)}</b><small>${many(c.reviews, 'review')}</small>${rateVaries && c.rating === top ? '<small class="best">Highest rated</small>' : ''}`)}
+    ${row('Place', c => esc(c.place))}
+    ${row('Sleeps', c => c.sleeps)}
+    ${offered.map(h => row(h, c => c.has.includes(h) ? '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="m3 11 5 5L17 5"/></svg><span class="sr">Yes</span>' : '<span class="off" aria-hidden="true">–</span><span class="sr">Not listed</span>')).join('')}
+    </tbody>
+    <tfoot role="rowgroup"><tr role="row"><td role="cell"></td>${set.map(c => `<td role="cell"><button class="btn main" type="button" data-do="pick" data-id="${c.id}">Choose<span class="sr"> ${esc(c.name)}</span></button></td>`).join('')}</tr></tfoot>
+  </table>${missing.length ? `<p>Not listed for any of these: ${esc(missing.join(', ').toLowerCase())}.</p>` : ''}`;
+}
+
+function renderPick(c) {
+  $('pickbody').innerHTML = `${c.art}<div class="body"><h2 id="pick-h">You picked ${esc(c.name)}</h2>
+    <p>${esc(c.place)}. ${esc(c.has.join(', '))}.</p>
+    <dl><div><dt>Dates</dt><dd>${dates}</dd></div><div><dt>Guests</dt><dd>${guests} (sleeps ${c.sleeps})</dd></div>
+    <div><dt>${money(c.pricePerNight)} × ${many(nights, 'night')}</dt><dd>${money(c.total)}</dd></div>
+    <div class="total"><dt>Total</dt><dd>${money(c.total)}</dd></div></dl>
+    <p>Nothing is booked yet. Your pick stays marked in the list.</p>
+    <div class="go"><button class="btn" type="button" data-do="unpick">Undo</button><button class="btn main" type="button" data-do="close" autofocus>Back to results</button></div></div>`;
+}
+
+/* ---------- Events ---------- */
+const actions = {
+  filters: () => openView('filters'),
+  compare: () => openView('compare'),
+  close: closeView,
+  clear() { state.place.clear(); state.has.clear(); state.max = HIGH; update(); refocus(wide.matches ? $('f-place').querySelector('input') : state.view ? $('sheet').querySelector('.close') : $('openf')); },
+  drop({ kind, v }) { kind === 'max' ? state.max = HIGH : state[kind].delete(v); update(); refocus($('chips').querySelector('button') || $('openf')); },
+  remove({ id }) {
+    state.compare = state.compare.filter(x => x !== id);
+    trayNote = '';
+    if (state.view === 'compare' && state.compare.length < 2) return closeView();
+    update();
+    refocus(state.view ? $('compare').querySelector('.close') : $('slots').querySelector('button'));
+  },
+  uncompare() { state.compare = []; trayNote = ''; update(); refocus($('sort')); },
+  // Picking also sends a "cabinpicked" event, the place to connect the booking step.
+  pick({ id }) {
+    const isNew = state.pick !== id;
+    state.pick = id;
+    openView('pick');
+    if (isNew) document.dispatchEvent(new CustomEvent('cabinpicked', { detail: { ...DATA.search, cabin: byId.get(id).name, total: byId.get(id).total } }));
+  },
+  unpick() { const inside = state.view; state.pick = null; if (inside) closeView(); else { update(); refocus($('sort')); } }
+};
+// Re-rendering can remove the button that was pressed; keep keyboard users in place.
+function refocus(el) { if (el && (document.activeElement === document.body || !document.activeElement)) el.focus({ preventScroll: true }); }
+function update() { render(); save(); }
+
+const wide = matchMedia('(min-width: 900px)');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]');
+  if (b) actions[b.dataset.do](b.dataset);
+  else if (e.target.matches('dialog')) closeView();
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.cmp) {
+    const id = t.dataset.cmp;
+    trayNote = '';
+    if (!t.checked) state.compare = state.compare.filter(x => x !== id);
+    else if (state.compare.length < LIMIT) state.compare.push(id);
+    else trayNote = `You can compare ${LIMIT} at a time. Remove one to add ${byId.get(id).name}.`;
+    update();
+  } else if (t.name === 'place' || t.name === 'has') {
+    t.checked ? state[t.name].add(t.value) : state[t.name].delete(t.value);
+    update();
+  } else if (t.id === 'sort') { state.sort = t.value; update(); }
+});
+$('max').addEventListener('input', e => { state.max = +e.target.value; update(); });
+$('filters').addEventListener('submit', e => e.preventDefault());
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('cancel', e => { e.preventDefault(); closeView(); });
+  d.addEventListener('close', () => { if (state.view && { filters: 'sheet', compare: 'compare', pick: 'pickd' }[state.view] === d.id && !d.open) closeView(); });
+}
+// One set of filters: beside the list on a wide screen, in a sheet on a phone.
+function placeFilters() {
+  $(wide.matches ? 'side' : 'sheetbody').append($('filters'));
+  if (wide.matches && state.view === 'filters') closeView();
+}
+wide.addEventListener('change', placeFilters);
+addEventListener('resize', () => document.documentElement.style.setProperty('--tray', state.compare.length ? $('tray').offsetHeight + 'px' : '0px'));
+
+readURL();
+placeFilters();
+render();
+</script>
+</body>
+</html>

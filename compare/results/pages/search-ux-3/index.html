@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabins for two, May 8–10 | Hollow &amp; Pine</title>
+<meta name="theme-color" content="#16292c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316292c'/%3E%3Cpath d='M16 5 6 26h20z' fill='%23f6c445'/%3E%3Cpath d='M16 17l-4 9h8z' fill='%2316292c'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #16292c; --soft: #50625f; --page: #eaf0ef; --card: #fff; --line: #c5d1cf;
+  --field: #7a8c89; --mark: #f6c445; --mark-pale: #fdeebb; --focus: #1769a5;
+  --r: 10px; --bar: 0px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; }
+html.locked { overflow: hidden; }
+body {
+  margin: 0; color: var(--ink); padding-bottom: var(--bar);
+  font: 16px/1.4 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
+}
+h1, h2, h3, p, ul, fieldset, legend { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+button, select, input { font: inherit; color: inherit; }
+button, select, label { touch-action: manipulation; }
+button { cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1.5px solid var(--ink); border-radius: 8px; background: transparent; font-weight: 600; text-decoration: none;
+  white-space: nowrap; transition: background-color .15s, color .15s;
+}
+.btn.solid { background: var(--ink); color: #fff; }
+.btn.mark { background: var(--mark); border-color: var(--mark); color: var(--ink); }
+.btn:active { background: var(--mark-pale); color: var(--ink); }
+.text-btn { min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.x { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; display: grid; place-items: center; }
+.x svg { width: 20px; height: 20px; }
+
+/* Header */
+.top { background: var(--ink); color: #fff; }
+.top > div, .wrap { max-width: 1720px; margin: 0 auto; padding-inline: 16px; }
+.top > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; white-space: nowrap; }
+.brand svg { width: 20px; height: 20px; }
+.trip { text-align: right; }
+.trip .long { display: none; }
+
+/* Toolbar */
+.tools {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  margin-inline: -16px; padding: 6px 16px; background: var(--page);
+}
+h1 { font-size: 20px; line-height: 1.2; letter-spacing: -.01em; margin-right: auto; white-space: nowrap; }
+h1:focus { outline: none; }
+.of { display: none; }
+.tools .btn { padding: 0 12px; background: var(--card); border: 1px solid var(--field); }
+.tools .n { min-width: 22px; padding: 0 6px; border-radius: 11px; background: var(--mark); font-size: 14px; line-height: 22px; text-align: center; }
+select { appearance: none; height: 44px; min-width: 0; padding: 0 32px 0 12px; text-overflow: ellipsis; border: 1px solid var(--field); border-radius: 8px; font-weight: 600; cursor: pointer;
+  background: var(--card) right 11px center / 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2316292c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 4 4.500 4.500L10.500 4'/%3E%3C/svg%3E"); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: var(--mark-pale); font-size: 15px; font-weight: 600; }
+.chip svg { width: 14px; height: 14px; }
+
+/* Cards: rows on a phone */
+.cards { display: grid; gap: 12px; }
+.card {
+  position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; padding: 12px;
+  grid-template-areas: "art info" "has has" "act act"; background: var(--card); border-radius: var(--r);
+}
+.card.on { box-shadow: 0 0 0 3px var(--mark); }
+.art { grid-area: art; border-radius: 6px; overflow: hidden; height: 88px; }
+.art svg { width: 100%; height: 100%; }
+.info { grid-area: info; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: center; }
+.info h2 { font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
+.price { font-size: 20px; line-height: 1.15; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.where, .per { color: var(--soft); font-size: 15px; }
+.per { text-align: right; }
+.rate { grid-column: 1 / -1; font-size: 15px; display: flex; align-items: center; gap: 4px; }
+.rate b { font-variant-numeric: tabular-nums; }
+.rate svg { width: 15px; height: 15px; }
+.rate span { color: var(--soft); margin-left: 4px; }
+.has { grid-area: has; display: flex; flex-wrap: wrap; column-gap: 5px; font-size: 15px; }
+.act { grid-area: act; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.act .btn { min-width: 128px; }
+.act .btn.picked { background: var(--mark); border-color: var(--mark); }
+
+/* Ticks */
+.tick { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.tick input {
+  appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 1.5px solid var(--field); border-radius: 5px;
+  background: #fff center / 16px no-repeat; cursor: pointer;
+}
+.tick input[type=radio] { border-radius: 50%; }
+.tick input:checked { background-color: var(--ink); border-color: var(--ink); }
+.tick input[type=checkbox]:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f6c445' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3.2L13 4.8'/%3E%3C/svg%3E"); }
+.tick input[type=radio]:checked { box-shadow: inset 0 0 0 5px var(--ink); background-color: var(--mark); }
+.card .tick { padding-right: 12px; font-weight: 600; }
+
+.tick:active { background: var(--mark-pale); border-radius: 6px; }
+.tick:active input:enabled { background-color: var(--mark); }
+
+/* Filters */
+.filters fieldset { margin-top: 16px; }
+.filters legend { font-weight: 700; margin-bottom: 2px; }
+.filters .opts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.filters .c { margin-left: auto; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.tick:has(input:disabled) { color: #6b7a77; cursor: default; }
+.tick input:disabled { border-color: var(--line); background-color: var(--page); cursor: default; }
+.rail { display: none; }
+.rail-head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.rail-head h2 { font-size: 18px; }
+
+.empty { padding: 24px 16px; background: var(--card); border-radius: var(--r); }
+.empty h2 { font-size: 20px; }
+.empty p { margin: 4px 0 14px; }
+.empty div { display: flex; flex-wrap: wrap; gap: 8px; }
+.note { padding: 20px 0 28px; color: var(--soft); font-size: 15px; }
+
+/* Docked bar */
+.bar {
+  position: fixed; inset: auto 0 0; z-index: 3; background: var(--ink); color: #fff; padding-bottom: env(safe-area-inset-bottom);
+}
+.bar :focus-visible { outline-color: var(--mark); }
+.bar .row { max-width: 1720px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+.bar .row + .row { border-top: 1px solid #47595b; }
+.bar .txt { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
+.bar .txt.msg { order: -1; flex-basis: 100%; }
+.bar .row:has(.msg) { flex-wrap: wrap; justify-content: space-between; }
+.bar .txt b { display: block; font-size: 16px; }
+.thumbs { display: flex; gap: 8px; }
+.thumb { position: relative; display: flex; align-items: center; padding: 0; border: 0; background: none; color: #fff; }
+.thumb .art { width: 48px; height: 44px; }
+.thumb .nm { display: none; }
+.thumb i { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; }
+.thumb i svg { width: 11px; height: 11px; }
+.bar .art { flex: none; width: 48px; height: 44px; }
+.bar .undo { border-color: #fff; }
+.bar .btn { padding: 0 16px; }
+
+/* Dialogs: sheets on a phone */
+dialog {
+  width: 100%; max-width: none; max-height: 96dvh; margin: auto 0 0; padding: 0; border: 0; color: var(--ink);
+  border-radius: 14px 14px 0 0; background: var(--card); overflow: hidden; overscroll-behavior: contain;
+}
+dialog[open] { display: flex; flex-direction: column; animation: up .2s ease-out; }
+dialog::backdrop { background: rgb(12 26 28 / .6); }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } }
+.d-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 16px; border-bottom: 1px solid var(--line); }
+.d-head h2 { font-size: 20px; }
+.d-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; }
+.d-foot { display: flex; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.d-foot .solid { flex: 1; }
+
+/* Comparison: label above its values on a phone, beside them on a desktop */
+.cmp { display: block; }
+.cmp thead, .cmp tbody, .cmp tfoot { display: block; }
+.cmp tr { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cmp th, .cmp td { padding: 0; text-align: left; font-weight: 400; overflow-wrap: anywhere; }
+.cmp tbody th { grid-column: 1 / -1; color: var(--soft); font-size: 14px; }
+.cmp thead td:first-child, .cmp tfoot td:first-child { display: none; }
+.cmp thead tr { padding-top: 12px; }
+.cmp .feat .plain { font-weight: 400 !important; }
+.cmp thead .art { height: 60px; margin-bottom: 6px; }
+.cmp thead b { display: block; font-size: 16px; line-height: 1.2; overflow-wrap: normal; }
+.cmp thead th { position: relative; }
+.cmp thead .x { position: absolute; top: 0; right: 0; place-items: start end; padding: 5px; background: none; }
+.cmp thead i { width: 24px; height: 24px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.cmp thead i svg { width: 12px; height: 12px; }
+.cmp .big { font-size: 20px; font-weight: 700; }
+.cmp .best { background: var(--mark); border-radius: 4px; padding: 1px 6px; margin-left: -6px; }
+.cmp small { display: block; font-size: 14px; }
+.cmp .no { color: var(--soft); }
+.cmp .yes { font-weight: 700; }
+.cmp .feat .p { font-size: 15px; font-weight: 600; overflow-wrap: normal; }
+@media (max-width: 639px) {
+  .cmp .feat { border: 0; padding: 1px 0; }
+  .cmp .feat th, .cmp .feat .w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp tr:not(.feat) + .feat { padding-top: 8px; }
+}
+.cmp tfoot { position: sticky; bottom: -16px; background: var(--card); margin-inline: -16px; padding: 0 16px 6px; border-top: 1px solid var(--line); }
+.cmp tfoot tr { border: 0; padding: 10px 0; }
+.cmp tfoot .btn { width: 100%; padding: 0 6px; }
+.cmp tbody tr:last-child { border: 0; }
+
+@media (max-width: 359px) {
+  .tools { gap: 6px; }
+  h1 { font-size: 18px; }
+  .tools .btn { padding: 0 9px; }
+  select { padding: 0 24px 0 8px; font-size: 15px; background-position: right 7px center; }
+  .brand { font-size: 16px; }
+  .trip { font-size: 14px; }
+  .card { grid-template-columns: 84px minmax(0, 1fr); }
+}
+
+/* Cards with the drawing on top */
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "art" "info" "has" "act"; padding: 0 16px 12px; row-gap: 6px; }
+  .card .art { height: auto; aspect-ratio: 2 / 1; margin: 0 -16px 6px; border-radius: var(--r) var(--r) 0 0; }
+  .info h2 { font-size: 20px; }
+  .price { font-size: 22px; }
+  .top > div, .wrap { padding-inline: 32px; }
+  .top > div { min-height: 56px; }
+  .brand { font-size: 20px; }
+  .brand svg { width: 24px; height: 24px; }
+  .trip { font-size: 16px; }
+  .trip .long { display: inline; }
+  .trip .short { display: none; }
+  .tools { margin-inline: -32px; padding: 10px 32px; }
+  h1 { font-size: 24px; }
+  .bar .row { padding-inline: 32px; }
+  dialog { width: min(100% - 48px, calc(200px + var(--cols, 2) * 240px)); margin: auto; border-radius: 14px; }
+  .d-head { padding: 10px 12px 10px 24px; }
+  .d-body { padding-inline: 24px; }
+  .cmp tr { grid-template-columns: 136px repeat(var(--cols), minmax(0, 1fr)); column-gap: 24px; align-items: center; padding: 8px 0; }
+  .cmp .feat .p { display: none; }
+  .cmp thead tr { align-items: end; padding-top: 16px; }
+  .cmp tbody th { grid-column: auto; font-size: 16px; }
+  .cmp thead td:first-child, .cmp tfoot td:first-child { display: block; }
+  .cmp thead .art { height: 96px; }
+  .cmp thead b { font-size: 18px; }
+  .cmp tfoot { margin-inline: -24px; padding-inline: 24px; }
+  .thumb { background: #2b4043; border-radius: 6px; padding-right: 10px; gap: 10px; }
+  .thumb .nm { display: block; font-size: 15px; font-weight: 600; }
+  .thumb i { position: static; background: none; color: #fff; }
+  .bar .txt.msg { order: 0; flex-basis: 0; }
+}
+
+/* Filters stay in view beside the list */
+@media (min-width: 960px) {
+  .layout { display: grid; grid-template-columns: 224px minmax(0, 1fr); column-gap: 36px; align-items: start; }
+  .rail { display: block; position: sticky; top: 0; max-height: calc(100dvh - var(--bar)); overflow-y: auto; padding: 10px 4px 16px; margin-inline: -4px; }
+  .tools { position: static; }
+  .of { display: inline; }
+  #openFilters, .chips { display: none !important; }
+  .rail .opts { display: block; }
+  .rail .tick { min-height: 36px; }
+  .rail fieldset:first-of-type { margin-top: 4px; }
+}
+@media (hover: hover) {
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn.solid:hover { background: #2b4a4e; }
+  .btn.mark:hover, .act .btn.picked:hover { background: #ffd769; color: var(--ink); }
+  .bar .undo:hover { background: #fff; color: var(--ink); }
+  .tools .btn:hover { background: var(--mark-pale); color: var(--ink); }
+  .rail .tick:hover input:enabled, .card .tick:hover input { border-color: var(--ink); }
+  .x:hover { background: var(--page); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div>
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 2 23h20z" fill="#f6c445"/><path d="m12 13-4.500 10h9z" fill="#16292c"/></svg><span id="site"></span></div>
+  <p class="trip"><span class="short" id="tripShort"></span><span class="long" id="tripLong"></span></p>
+</div></header>
+
+<main class="wrap layout">
+  <aside class="rail" id="rail" aria-label="Filters">
+    <form class="filters" id="filters">
+      <div class="rail-head" id="railHead"><h2>Filters</h2><button class="text-btn" type="button" data-clear hidden>Clear all</button></div>
+      <fieldset><legend id="priceLegend"></legend><div class="opts" id="fPrice"></div></fieldset>
+      <fieldset><legend>Place</legend><div class="opts" id="fPlace"></div></fieldset>
+      <fieldset><legend>Must have</legend><div class="opts" id="fHas"></div></fieldset>
+    </form>
+  </aside>
+  <div>
+    <div class="tools">
+      <h1 id="count" tabindex="-1"></h1>
+      <button class="btn" type="button" id="openFilters" aria-haspopup="dialog">Filter <span class="n" id="nFilters" hidden></span></button>
+      <label class="sr" for="sort">Sort by</label>
+      <select id="sort">
+        <option value="price">Lowest price</option>
+        <option value="rating">Highest rated</option>
+        <option value="reviews">Most reviews</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+    <ul class="cards" id="cards"></ul>
+    <div class="empty" id="empty" hidden></div>
+    <p class="note">The pictures are drawings, not photos of the cabins.</p>
+  </div>
+</main>
+
+<section class="bar" id="bar" aria-label="Your shortlist" hidden></section>
+
+<dialog id="dFilters" aria-labelledby="dfTitle">
+  <div class="d-head"><h2 id="dfTitle">Filters</h2><button class="x" type="button" data-close aria-label="Close filters"></button></div>
+  <div class="d-body" id="sheetBody"></div>
+  <div class="d-foot"><button class="btn" type="button" data-clear hidden>Clear all</button><button class="btn solid" type="button" data-close id="showN"></button></div>
+</dialog>
+
+<dialog id="dCompare" aria-labelledby="dcTitle">
+  <div class="d-head"><h2 id="dcTitle"></h2><button class="x" type="button" data-close aria-label="Close comparison"></button></div>
+  <div class="d-body" id="cmpBody"></div>
+</dialog>
+
+<div class="sr" role="status" id="say"></div>
+
+<script type="application/json" id="data">
+{ "site": "Hollow & Pine",
+ "search": { "from": "2026-05-08",
+  "to": "2026-05-10",
+  "nights": 2,
+  "guests": 2 },
+ "currency": "USD",
+ "cabins": [
+  { "name": "Otter Bend", "place": "Lake Arrel", "pricePerNight": 142, "sleeps": 2, "rating": 4.8, "reviews": 96, "has": [
+    "Sauna", "Boat"
+   ] },
+  { "name": "The Long Barn", "place": "Mill Valley", "pricePerNight": 210, "sleeps": 8, "rating": 4.6, "reviews": 41, "has": [
+    "Dogs welcome", "Wifi", "Fireplace"
+   ] },
+  { "name": "Pine Nook", "place": "Lake Arrel", "pricePerNight": 88, "sleeps": 2, "rating": 4.4, "reviews": 173, "has": [
+    "Fireplace"
+   ] },
+  { "name": "Signal House", "place": "Cape Morrow", "pricePerNight": 265, "sleeps": 6, "rating": 4.9, "reviews": 58, "has": [
+    "Sea view", "Wifi"
+   ] },
+  { "name": "Stone Hut", "place": "High Fell", "pricePerNight": 64, "sleeps": 4, "rating": 4.1, "reviews": 212, "has": [
+    "Dogs welcome"
+   ] },
+  { "name": "Ferryman's Rest", "place": "Cape Morrow", "pricePerNight": 119, "sleeps": 3, "rating": 4.5, "reviews": 87, "has": [
+    "Sea view", "Dogs welcome"
+   ] },
+  { "name": "Birch Loft", "place": "Mill Valley", "pricePerNight": 97, "sleeps": 2, "rating": 4.7, "reviews": 134, "has": [
+    "Wifi"
+   ] },
+  { "name": "The Glasshouse", "place": "High Fell", "pricePerNight": 298, "sleeps": 4, "rating": 4.9, "reviews": 29, "has": [
+    "Sauna", "Wifi", "Fireplace"
+   ] },
+  { "name": "Heron Cabin", "place": "Lake Arrel", "pricePerNight": 156, "sleeps": 5, "rating": 4.3, "reviews": 66, "has": [
+    "Boat", "Dogs welcome"
+   ] },
+  { "name": "Orchard Room", "place": "Mill Valley", "pricePerNight": 74, "sleeps": 2, "rating": 4.2, "reviews": 148, "has": [
+    "Wifi"
+   ] },
+  { "name": "Keeper's Lodge", "place": "High Fell", "pricePerNight": 184, "sleeps": 6, "rating": 4.6, "reviews": 73, "has": [
+    "Dogs welcome", "Fireplace", "Wifi"
+   ] },
+  { "name": "Tide Cottage", "place": "Cape Morrow", "pricePerNight": 131, "sleeps": 4, "rating": 4.4, "reviews": 105, "has": [
+    "Sea view", "Fireplace"
+   ] }
+ ]
+}
+</script>
+
+<script>
+"use strict";
+// Set this to the booking page's address and a "Book" button appears once a cabin is picked.
+// It receives ?cabin=…&from=…&to=…&guests=…
+const BOOKING_URL = "";
+const MAX_COMPARE = 3;
+
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("data").textContent);
+const { nights, guests, from, to } = data.search;
+const slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: data.currency, maximumFractionDigits: 0 }).format(n);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const dates = opts => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", ...opts })
+  .formatRange(new Date(from), new Date(to)).replace(/[\u2009\u202f]/g, " ");
+const people = guests === 1 ? "1 person" : `${guests} people`;
+const forNights = `for ${plural(nights, "night")}`;
+
+const cabins = data.cabins.filter(c => c.sleeps >= guests).map(c => ({ ...c, id: slug(c.name), total: c.pricePerNight * nights }));
+const byId = Object.fromEntries(cabins.map(c => [c.id, c]));
+const places = [...new Set(cabins.map(c => c.place))].sort();
+const features = [...new Set(cabins.flatMap(c => c.has))]
+  .sort((a, b) => cabins.filter(c => c.has.includes(b)).length - cabins.filter(c => c.has.includes(a)).length || a.localeCompare(b));
+const totals = cabins.map(c => c.total).sort((a, b) => a - b);
+const caps = [...new Set([.25, .5, .75].map(q => Math.ceil(totals[Math.floor(totals.length * q)] / 50) * 50))];
+
+const X = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>';
+const STAR = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.500 2.600 5.500 6 .8-4.400 4.200 1.100 6L10 15.100 4.700 18l1.100-6L1.400 7.800l6-.8z"/></svg>';
+
+/* ---------- Drawings. The place sets the land and light; what a cabin has is drawn in. ---------- */
+const P = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`;
+const R = (x, y, w, h, f, e = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const L = (d, s, w = 2) => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const GLOW = "#f6c445", INK = "#16292c";
+const pine = (x, y, h, f) => R(x - 1.5, y - h * .15, 3, h * .15, INK) + [0, .25, .5].map(k =>
+  P(`M${x} ${y - h + h * k * .9}l${h * (.13 + k * .22)} ${h * .38}h${-h * (.26 + k * .44)}z`, f)).join("");
+const pines = (list, f) => list.map(([x, y, h]) => pine(x, y, h, f)).join("");
+const win = (x, y, w = 11, h = 12) => R(x, y, w, h, GLOW) + L(`M${x + w / 2} ${y}v${h}`, INK, 1.2);
+const smoke = (x, y) => L(`M${x} ${y}c-7-8 8-13 1-22s6-12 2-19`, "#fff", 4);
+const boat = (x, y, f = "#c8452f") => P(`M${x} ${y}h38l-7 10h-24z`, f) + R(x + 9, y - 1, 4, 3, "#fff") + R(x + 23, y - 1, 4, 3, "#fff");
+const sauna = (x, y) => C(x + 13, y - 13, 13, "#8a5a35") + C(x + 13, y - 13, 9.500, "#b67d4d") + R(x + 9, y - 19, 8, 15, "#5d3a21") +
+  R(x + 2, y - 2, 22, 3, INK) + L(`M${x + 9} ${y - 31}c-3-4 3-6 0-10M${x + 18} ${y - 31}c-3-4 3-6 0-10`, "#fff", 2.500);
+const dog = (x, y, f = "#5d3a21") => P(`M${x} ${y}v-9q0-5 5-7l3-7 1-4 3 3 6 1v4l-5 2v17h-4v-6l-4 6z`, f) + L(`M${x} ${y - 1}q-5-1-5-6`, f, 2.500);
+const gable = (x, y, w, h, rh, wall, roof) => R(x, y - h, w, h, wall) + P(`M${x} ${y - h}l${w / 2} ${-rh} ${w / 2} ${rh}z`, wall) +
+  L(`M${x - 6} ${y - h + 5}L${x + w / 2} ${y - h - rh}L${x + w + 6} ${y - h + 5}`, roof, 6);
+
+const land = {
+  "Lake Arrel": (sky, s) => R(0, 0, 360, 180, sky) + C(s, 38, 15, "#fff6d6") + P("M0 92 60 52l50 34 62-46 70 50 48-28 70 34v24H0z", "#93b9c4") +
+    P("M0 100q60-24 130-8t230-6v26H0z", "#4d8078") + R(0, 104, 360, 50, "#69a5b9") +
+    L("M18 118h34M296 116h42M226 112h22M30 132h20M300 136h30", "#b9dbe4", 2) + P("M0 142q110-12 215-2 50 8 145 12v28H0z", "#2f5d4c"),
+  "Mill Valley": (sky, s) => R(0, 0, 360, 180, sky) + C(s, 40, 17, "#fff") + P("M0 96q80-52 170-20t190-26v80H0z", "#c0cc7a") +
+    P("M0 116q110-40 210-10t150-14v60H0z", "#93ad55") + L("M20 122q50-18 90-16M12 132q60-20 104-18M280 112q40-2 76-10M270 124q50-2 88-10", "#7d9945", 2) +
+    P("M0 142q170-12 360 0v38H0z", "#577a3c"),
+  "High Fell": (sky, s) => R(0, 0, 360, 180, sky) + C(s, 34, 13, "#fff") + P("M0 118 70 44l42 40 62-66 74 78 40-34 72 62v40H0z", "#a59ac0") +
+    P("m174 18-22 23 14-3 8 8 9-9 12 3z", "#fff") + P("m70 44-14 15 12-2 9 5 5-7z", "#fff") + P("M0 126q90-26 180-10t180-14v50H0z", "#7a6f9c") +
+    P("M0 142q170-14 360 0v38H0z", "#4d5b52") + [[24, 154], [58, 166], [292, 152], [326, 164], [84, 158], [270, 168]].map(([x, y]) => C(x, y, 5, "#b86a98") + C(x + 7, y + 2, 4, "#d18bb3")).join(""),
+  "Cape Morrow": (sky, s) => R(0, 0, 360, 180, sky) + C(s, 62, 18, "#fff3d1") + R(0, 82, 360, 70, "#3d8a96") + P("M360 60q-44-2-58 24l-8 20h66z", "#c08c6c") + P("M360 60q-40-2-54 18 30-6 54-4z", "#6f9474") +
+    L("M16 98h40M70 110h28M236 96h34M250 114h26M22 124h36", "#a6d5d6", 2) + P("M0 134q60 12 130 6t230 4v36H0z", "#e3bf8f") + P("M0 150q110-14 214-6t146 12v24H0z", "#6f9474")
+};
+
+const draw = {
+  "Otter Bend": () => land["Lake Arrel"]("#d5e8ec", 262) + pines([[78, 148, 72], [98, 150, 54], [330, 156, 60]], "#1f4644") +
+    P("M108 108l86-16v8l-86 16z", INK) + P("M112 114l78-14v46h-78z", "#3b3f3d") + win(120, 121, 26, 15) + R(156, 118, 14, 28, "#c8452f") + R(102, 146, 98, 4, "#b67d4d") + sauna(204, 152) + boat(236, 124),
+  "The Long Barn": () => land["Mill Valley"]("#f9e5a8", 300) + smoke(222, 74) + R(217, 72, 10, 20, "#6e5b50") + P("M84 104l14-26h166l14 26z", "#4a3a36") + R(90, 104, 182, 42, "#b5402c") +
+    R(166, 112, 30, 34, "#fff") + L("M166 112l30 34M196 112l-30 34", "#b5402c", 2.500) + [104, 136, 210, 242].map(x => win(x, 116, 14, 13)).join("") + dog(140, 154, INK),
+  "Pine Nook": () => land["Lake Arrel"]("#f3dfc6", 92) + pines([[104, 150, 104], [126, 148, 78], [252, 152, 112], [230, 149, 82], [278, 154, 72], [70, 150, 64]], "#1f4644") + smoke(196, 70) + R(191, 66, 9, 26, "#6e5b50") +
+    P("M180 58l44 92h-88z", INK) + P("M180 74l35 76h-70z", "#b67d4d") + P("M180 90l13 26h-26z", GLOW) + R(171, 124, 18, 26, "#5d3a21"),
+  "Signal House": () => land["Cape Morrow"]("#f7c9b4", 90) + L("M206 62V20", INK, 3) + P("M206 20l28 8-28 8z", "#c8452f") + R(152, 62, 56, 88, "#fff") + R(146, 56, 68, 8, INK) + R(166, 38, 28, 18, GLOW) + L("M166 38v18M180 38v18M194 38v18", INK, 2) + P("M162 38l18-12 18 12z", INK) +
+    [72, 96].map(y => win(160, y, 14, 14) + win(186, y, 14, 14)).join("") + R(172, 124, 16, 26, "#c8452f") + R(208, 112, 40, 38, "#dfe7e4") + R(206, 108, 46, 6, INK) + win(220, 122, 16, 14),
+  "Stone Hut": () => land["High Fell"]("#dfd9ea", 290) + P("M126 112l18-26h72l18 26z", "#3f4745") + R(132, 112, 96, 38, "#a3a69f") +
+    [[136, 116, 14], [154, 115, 10], [206, 116, 16], [138, 126, 10], [212, 128, 12], [134, 138, 16], [154, 139, 10], [196, 140, 12], [212, 139, 13]].map(([x, y, w]) => R(x, y, w, 8, "#7f837d", 'rx="3"')).join("") +
+    R(170, 120, 18, 30, "#5d3a21") + win(153, 125) + win(196, 122) + dog(240, 154),
+  "Ferryman's Rest": () => land["Cape Morrow"]("#fbe3c8", 256) + R(196, 128, 104, 5, "#8a5a35") + [206, 232, 258, 284].map(x => R(x, 131, 4, 18, "#5d3a21")).join("") + gable(120, 150, 64, 36, 28, "#2f6f8f", "#f4f1ea") +
+    L("M120 122h64M120 130h64M120 138h64", "#25586f", 1.500) + R(144, 124, 16, 26, "#fff") + win(126, 122) + win(167, 122) + C(152, 104, 5, GLOW) + L("M214 128V98h12", INK, 3) + P("M220 100h12l3 11h-18z", GLOW) + dog(240, 128),
+  "Birch Loft": () => land["Mill Valley"]("#dcebd9", 74) + [[96, 44], [116, 30], [250, 36], [268, 52]].map(([x, y]) => C(x + 2, y, 21, "#dcb53c") + C(x - 10, y + 13, 14, "#e8c95e") + R(x, y, 5, 150 - y, "#fff") + [24, 46, 66, 84].map(k => R(x, y + k, 3, 2, INK)).join("")).join("") +
+    L("M146 150v-44M214 150v-44", "#5d3a21", 5) + gable(138, 110, 84, 36, 26, "#d99a5b", "#3f4745") + R(166, 78, 28, 22, GLOW) + L("M180 78v22M166 89h28", INK, 1.500) + L("M192 110l12 40M202 110l12 40M195 120h10M198 130h10M201 140h10", "#5d3a21", 2.500),
+  "The Glasshouse": () => land["High Fell"]("#f0d3dc", 100) + smoke(158, 78) + R(154, 72, 7, 24, INK) + R(118, 94, 104, 54, "#fbe6a4") + R(168, 124, 40, 8, "#c8452f") + R(172, 132, 3, 14, INK) + R(201, 132, 3, 14, INK) + C(157, 140, 6, "#e8743c") + R(151, 146, 12, 3, INK) +
+    P("M122 148l26-54h16l-26 54z", "#fff", 'opacity=".5"') + L("M118 94h104v54H118zM144 94v54M170 94v54M196 94v54", INK, 3) + R(110, 89, 120, 6, INK) + R(108, 147, 126, 5, "#8a5a35") + sauna(238, 153),
+  "Heron Cabin": () => land["Lake Arrel"]("#c9dfe0", 196) + pines([[62, 146, 60], [82, 148, 78]], "#1f4644") + R(108, 128, 100, 5, "#8a5a35") + [116, 142, 168, 196].map(x => R(x, 132, 4, 20, "#5d3a21")).join("") + gable(120, 128, 62, 32, 24, "#e9e2cf", "#7c3b2c") + R(154, 106, 15, 22, "#3f6e5c") + win(130, 104, 14, 13) + dog(188, 128) + boat(212, 114, "#e0a92f") +
+    L("M250 152v-17M255 152v-17", INK, 2) + P("M240 138q8-14 18-10l2-14q1-6 7-5l12 5-11 1-3 16q-6 12-25 7z", "#e8eef0") + L("M264 110l-8-3", INK, 2),
+  "Orchard Room": () => land["Mill Valley"]("#f7d9c4", 270) + [[104, 112, 23], [250, 110, 25], [312, 122, 18], [52, 124, 18]].map(([x, y, r]) => R(x - 3, y, 6, 150 - y, "#5d3a21") + C(x, y, r, "#3f6a35") + [[-9, -6], [7, -10], [11, 5], [-4, 9]].map(([a, b]) => C(x + a * r / 23, y + b * r / 23, 3.500, "#d8442f")).join("")).join("") +
+    P("M138 106l8-16h68l8 16z", "#5b7f86") + R(144, 106, 72, 44, "#f4efe2") + R(154, 116, 18, 34, "#3f6e5c") + win(183, 116, 24, 16) + R(181, 134, 28, 4, "#d8442f"),
+  "Keeper's Lodge": () => land["High Fell"]("#cfdbe8", 60) + pines([[72, 148, 66], [292, 150, 78], [312, 152, 56]], "#2c4a44") + smoke(236, 66) + R(230, 62, 12, 34, "#7f837d") + P("M96 114l12-24h144l12 24z", "#2f4a3f") + R(102, 114, 156, 36, "#8a5a35") + L("M102 122h156M102 131h156M102 140h156", "#744a2a", 1.500) +
+    gable(148, 150, 64, 48, 32, "#a46d42", "#2f4a3f") + R(168, 84, 24, 18, GLOW) + L("M180 84v18", INK, 1.500) + R(170, 120, 20, 30, INK) + win(116, 122) + win(222, 122) + win(242, 122, 9) + dog(200, 156, INK),
+  "Tide Cottage": () => land["Cape Morrow"]("#cfe6e6", 70) + smoke(204, 76) + R(199, 74, 11, 22, "#c08c6c") + P("M126 110l16-26h76l16 26z", "#33566b") + R(132, 110, 96, 40, "#fff") + R(171, 120, 17, 30, "#3d8a96") + win(144, 120, 16, 14) + win(200, 120, 16, 14) +
+    P("M0 162q22-12 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0v18H0z", "#3d8a96") + L("M0 162q22-12 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0", "#fff", 3)
+};
+const fallback = c => (land[c.place] || land["Mill Valley"])("#d5e8ec", 270) + gable(145, 150, 70, 38, 30, "#b67d4d", INK) + win(155, 122) + R(178, 122, 16, 28, INK);
+const art = c => `<svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${draw[c.name] ? draw[c.name]() : fallback(c)}</svg>`;
+
+/* ---------- State, kept in the address so reload, Back and a shared link all work ---------- */
+const S = { place: [], has: [], max: 0, sort: "price", compare: [], pick: "", view: "" };
+let beforePick = [], message = "";
+
+function read() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const list = (k, ok) => (q.get(k) || "").split(",").filter((v, i, a) => ok(v) && a.indexOf(v) === i);
+  S.place = places.filter(p => list("place", Boolean).includes(slug(p)));
+  S.has = features.filter(f => list("has", Boolean).includes(slug(f)));
+  S.max = caps.includes(+q.get("max")) ? +q.get("max") : 0;
+  S.sort = ["price", "rating", "reviews"].includes(q.get("sort")) ? q.get("sort") : "price";
+  S.compare = list("compare", v => byId[v]).slice(0, MAX_COMPARE);
+  S.pick = byId[q.get("pick")] ? q.get("pick") : "";
+  S.view = ["compare", "filters"].includes(q.get("view")) ? q.get("view") : "";
+  fixView();
+}
+function fixView() {
+  if (S.view === "compare" && S.compare.length < 2 || S.view === "filters" && wide.matches) S.view = "";
+}
+function address() {
+  const q = [];
+  const add = (k, v) => v && q.push(`${k}=${v}`);
+  add("place", S.place.map(slug).join()); add("has", S.has.map(slug).join()); add("max", S.max || "");
+  add("sort", S.sort === "price" ? "" : S.sort); add("compare", S.compare.join()); add("pick", S.pick); add("view", S.view);
+  return "#" + q.join("&");
+}
+const save = () => history.replaceState({ ...history.state, ours: true }, "", address());
+
+function openView(v) {
+  S.view = v;
+  history.pushState({ ours: true, pushed: true }, "", address());
+  render();
+}
+function closeView() {
+  if (!S.view) return;
+  S.view = "";
+  const pushed = history.state && history.state.pushed;
+  render(!pushed);
+  if (pushed) history.back();
+}
+addEventListener("popstate", e => {
+  if (e.state && e.state.ours) { // our own entries: only the open view changes, choices made since are kept
+    S.view = new URLSearchParams(location.hash.slice(1)).get("view") || "";
+    fixView();
+  } else read();
+  render();
+});
+
+/* ---------- Filtering ---------- */
+const matches = (c, f) => (!f.place.length || f.place.includes(c.place)) && f.has.every(h => c.has.includes(h)) && (!f.max || c.total <= f.max);
+const countWith = change => cabins.filter(c => matches(c, { ...S, ...change })).length;
+const order = {
+  price: (a, b) => a.total - b.total || b.rating - a.rating,
+  rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews,
+  reviews: (a, b) => b.reviews - a.reviews
+};
+const active = () => [
+  ...(S.max ? [{ label: `Up to ${money(S.max)}`, off: { max: 0 } }] : []),
+  ...S.place.map(p => ({ label: p, off: { place: S.place.filter(x => x !== p) } })),
+  ...S.has.map(h => ({ label: h, off: { has: S.has.filter(x => x !== h) } }))
+];
+
+/* ---------- Building once ---------- */
+const wide = matchMedia("(min-width: 960px)");
+$("site").textContent = data.site;
+$("tripShort").textContent = `${dates()}, ${people}`;
+$("tripLong").textContent = `${dates({ weekday: "short" })}, ${plural(nights, "night")}, ${people}`;
+document.title = `Cabins, ${dates()} | ${data.site}`;
+$("priceLegend").textContent = `Price ${forNights}`;
+document.querySelectorAll(".x").forEach(b => b.innerHTML = X);
+
+const option = (type, name, value, label) => `<label class="tick"><input type="${type}" name="${name}" value="${esc(value)}"><span>${esc(label)}</span><span class="c"></span></label>`;
+$("fPrice").innerHTML = option("radio", "max", 0, "Any price") + caps.map(m => option("radio", "max", m, `Up to ${money(m)}`)).join("");
+$("fPlace").innerHTML = places.map(p => option("checkbox", "place", p, p)).join("");
+$("fHas").innerHTML = features.map(f => option("checkbox", "has", f, f)).join("");
+
+const cards = {};
+for (const c of cabins) {
+  const li = document.createElement("li");
+  li.className = "card";
+  const facts = [`Sleeps ${c.sleeps}`, ...features.filter(f => c.has.includes(f)).map(f => f.toLowerCase())];
+  li.innerHTML = `<div class="art">${art(c)}</div>
+    <div class="info"><h2>${esc(c.name)}</h2><p class="price">${money(c.total)}</p>
+      <p class="where">${esc(c.place)}</p><p class="per">${forNights}</p>
+      <p class="rate">${STAR}<b>${c.rating.toFixed(1)}</b><span>${plural(c.reviews, "review")}</span></p></div>
+    <ul class="has">${facts.map((f, i) => `<li>${esc(f)}${i < facts.length - 1 ? "," : ""}</li>`).join("")}</ul>
+    <div class="act"><label class="tick"><input type="checkbox" data-compare="${c.id}" aria-label="Compare ${esc(c.name)}">Compare</label>
+      <button class="btn" type="button" data-pick="${c.id}"></button></div>`;
+  cards[c.id] = li;
+}
+
+/* ---------- Drawing the current state ---------- */
+let lastCount, lastSort;
+function render(write = true) {
+  fixView();
+  const shown = cabins.filter(c => matches(c, S)).sort(order[S.sort]);
+  const on = active();
+
+  if (lastSort !== S.sort || !$("cards").children.length) {
+    $("cards").append(...[...cabins].sort(order[S.sort]).map(c => cards[c.id]));
+    lastSort = S.sort;
+  }
+  for (const c of cabins) {
+    const li = cards[c.id], picked = S.pick === c.id, inC = S.compare.includes(c.id);
+    li.hidden = !shown.includes(c);
+    li.classList.toggle("on", picked || inC);
+    li.querySelector("[data-compare]").checked = inC;
+    const b = li.querySelector("[data-pick]");
+    b.textContent = picked ? "Your pick" : "Choose";
+    b.classList.toggle("picked", picked);
+    b.setAttribute("aria-label", picked ? `Your pick: ${c.name}. Undo` : `Choose ${c.name}`);
+  }
+  $("cards").hidden = !shown.length;
+  $("count").innerHTML = on.length ? `${shown.length}<span class="of"> of ${cabins.length}</span> ${shown.length === 1 && !wide.matches ? "cabin" : "cabins"}` : plural(cabins.length, "cabin");
+  if (lastCount !== undefined && lastCount !== shown.length) say(plural(shown.length, "cabin"));
+  lastCount = shown.length;
+  $("sort").value = S.sort;
+
+  // Filters: each number is how many cabins you would see with that choice
+  document.querySelectorAll("#filters input").forEach(i => {
+    const v = i.value;
+    let n;
+    if (i.name === "max") { i.checked = S.max === +v; n = countWith({ max: +v }); }
+    else if (i.name === "place") { i.checked = S.place.includes(v); n = countWith({ place: [v] }); }
+    else { i.checked = S.has.includes(v); n = countWith({ has: [...new Set([...S.has, v])] }); }
+    i.disabled = !n && !i.checked;
+    i.closest("label").querySelector(".c").textContent = n;
+  });
+  document.querySelectorAll("[data-clear]").forEach(b => b.hidden = !on.length);
+  $("nFilters").hidden = !on.length;
+  $("nFilters").textContent = on.length;
+  $("showN").textContent = shown.length ? `Show ${plural(shown.length, "cabin")}` : "No cabins match";
+  $("chips").hidden = !on.length || !shown.length;
+  $("chips").innerHTML = on.map((f, i) => `<button class="chip" type="button" data-off="${i}" aria-label="Remove filter: ${esc(f.label)}">${esc(f.label)}${X}</button>`).join("");
+
+  $("empty").hidden = !!shown.length;
+  if (!shown.length) {
+    const ways = on.map((f, i) => ({ ...f, i, n: countWith(f.off) })).filter(f => f.n);
+    $("empty").innerHTML = `<h2>No cabin fits all of that</h2><p>${ways.length ? "Drop one filter to see:" : "Clear the filters to see all the cabins."}</p><div>` +
+      ways.map(f => `<button class="btn" type="button" data-off="${f.i}">${f.n} without “${esc(f.label)}”</button>`).join("") + `<button class="btn solid" type="button" data-clear>Clear all filters</button></div>`;
+  }
+
+  renderBar();
+  if (S.view === "compare") renderCompare();
+  toggleDialog($("dFilters"), S.view === "filters");
+  toggleDialog($("dCompare"), S.view === "compare");
+  document.documentElement.classList.toggle("locked", !!S.view);
+  if (write) save();
+}
+function toggleDialog(d, open) {
+  if (open && !d.open) { d.showModal(); d.querySelector(".d-body").scrollTop = 0; }
+  if (!open && d.open) d.close();
+}
+let sayTimer;
+function say(t) { clearTimeout(sayTimer); sayTimer = setTimeout(() => { $("say").textContent = t; }, 80); }
+
+function renderBar() {
+  const bar = $("bar"), pick = byId[S.pick], n = S.compare.length;
+  let html = "";
+  if (n) {
+    html += `<div class="row"><div class="thumbs">${S.compare.map(id => `<button class="thumb" type="button" data-remove="${id}" aria-label="Remove ${esc(byId[id].name)} from the comparison"><span class="art">${art(byId[id])}</span><span class="nm">${esc(byId[id].name)}</span><i>${X}</i></button>`).join("")}</div>
+      <p class="txt${message ? " msg" : ""}">${message ? esc(message) : n === 1 ? "Add another cabin to compare." : ""}</p>
+      ${n > 1 ? `<button class="btn mark" type="button" id="openCompare" aria-haspopup="dialog">Compare ${n}</button>` : ""}</div>`;
+  }
+  if (pick) {
+    const q = new URLSearchParams({ cabin: pick.id, from, to, guests });
+    html += `<div class="row"><span class="art">${art(pick)}</span><p class="txt"><b>You picked ${esc(pick.name)}</b>${money(pick.total)} ${forNights}, ${dates()}</p>
+      <button class="btn undo" type="button" data-undo>Undo</button>${BOOKING_URL ? `<a class="btn mark" href="${esc(BOOKING_URL)}?${q}">Book</a>` : ""}</div>`;
+  }
+  bar.innerHTML = html;
+  bar.hidden = !html;
+  document.documentElement.style.setProperty("--bar", bar.offsetHeight + "px");
+}
+
+function renderCompare() {
+  const list = S.compare.map(id => byId[id]), n = list.length;
+  const low = Math.min(...list.map(c => c.total)), top = Math.max(...list.map(c => c.rating));
+  const lowOne = list.some(c => c.total !== low), topOne = list.some(c => c.rating !== top);
+  const row = (label, cell) => `<tr role="row"><th role="rowheader" scope="row">${esc(label)}</th>${list.map(c => `<td role="cell">${cell(c)}</td>`).join("")}</tr>`;
+  const some = features.filter(f => list.some(c => c.has.includes(f)));
+  const none = features.filter(f => !some.includes(f)).map(f => f.toLowerCase());
+  $("dcTitle").textContent = `Compare ${n} cabins`;
+  $("dCompare").style.setProperty("--cols", n);
+  $("cmpBody").innerHTML = `<table class="cmp" role="table" aria-labelledby="dcTitle">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td>${list.map(c => `<th role="columnheader" scope="col"><div class="art">${art(c)}</div><b>${esc(c.name)}</b>${n > 2 ? `<button class="x" type="button" data-remove="${c.id}" aria-label="Remove ${esc(c.name)}"><i>${X}</i></button>` : ""}</th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">
+      ${row(`Price ${forNights}`, c => `<span class="big ${lowOne && c.total === low ? "best" : ""}">${money(c.total)}</span>${lowOne && c.total === low ? "<small>Lowest</small>" : lowOne ? `<small>${money(c.total - low)} more</small>` : ""}`)}
+      ${row("Rating", c => `<span class="big ${topOne && c.rating === top ? "best" : ""}">${c.rating.toFixed(1)}</span>${topOne && c.rating === top ? `<span class="sr">Highest</span>` : ""}<small>${plural(c.reviews, "review")}</small>`)}
+      ${row("Place", c => `<span class="w">${esc(c.place)}</span><span class="p plain" aria-hidden="true">${esc(c.place)}</span>`).replace("<tr", '<tr class="feat"')}
+      ${row("Sleeps", c => `<span class="w">${c.sleeps}</span><span class="p plain" aria-hidden="true">Sleeps ${c.sleeps}</span>`).replace("<tr", '<tr class="feat"')}
+      ${some.map(f => row(f, c => c.has.includes(f) ? `<span class="yes"><span class="w">Yes</span><span class="p" aria-hidden="true">${esc(f)}</span></span>` : '<span class="no"><span class="w">No</span><span class="p" aria-hidden="true">–</span></span>').replace("<tr", '<tr class="feat"')).join("")}
+      ${none.length ? row("Not listed for any", () => "").replace(/<td.*<\/td>/, `<td role="cell" style="grid-column:auto/-1">${esc(none.join(", "))}</td>`) : ""}
+    </tbody>
+    <tfoot role="rowgroup"><tr role="row"><td role="cell"></td>${list.map(c => `<td role="cell"><button class="btn solid" type="button" data-pick="${c.id}" aria-label="Choose ${esc(c.name)}">Choose</button></td>`).join("")}</tr></tfoot></table>`;
+}
+
+/* ---------- What people do ---------- */
+const clearAll = () => Object.assign(S, { place: [], has: [], max: 0 });
+function choose(id) {
+  message = "";
+  beforePick = S.compare;
+  S.compare = []; S.pick = id;
+  if (S.view) closeView(); else render();
+  say(`You picked ${byId[id].name}, ${money(byId[id].total)} ${forNights}.`);
+}
+function undoPick() {
+  S.pick = "";
+  if (!S.compare.length) S.compare = beforePick;
+  beforePick = [];
+  render();
+  say("Pick removed.");
+}
+
+$("filters").addEventListener("submit", e => e.preventDefault());
+$("filters").addEventListener("change", e => {
+  const i = e.target;
+  if (i.name === "max") S.max = +i.value;
+  else S[i.name] = [...document.querySelectorAll(`#filters input[name=${i.name}]:checked`)].map(x => x.value);
+  render();
+});
+$("sort").addEventListener("change", e => { S.sort = e.target.value; render(); });
+$("openFilters").addEventListener("click", () => openView("filters"));
+
+$("cards").addEventListener("change", e => {
+  const id = e.target.dataset.compare;
+  if (!id) return;
+  message = "";
+  if (S.compare.includes(id)) S.compare = S.compare.filter(x => x !== id);
+  else if (S.compare.length < MAX_COMPARE) S.compare = [...S.compare, id];
+  else { message = `${MAX_COMPARE} at most. Remove one first.`; say(message); }
+  render();
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.pick) { if (S.pick !== d.pick) choose(d.pick); else if (e.detail < 2) undoPick(); }
+  else if ("undo" in d) { const id = S.pick; undoPick(); cards[id].querySelector("[data-pick]").focus({ preventScroll: true }); }
+  else if ("close" in d) closeView();
+  else if ("clear" in d) { clearAll(); render(); }
+  else if (d.off !== undefined) { Object.assign(S, active()[d.off].off); render(); }
+  else if (d.remove) {
+    message = "";
+    S.compare = S.compare.filter(x => x !== d.remove);
+    render();
+    const next = S.view === "compare" ? $("dCompare").querySelector("[data-close]") : $("bar").querySelector("[data-remove]") || cards[d.remove].querySelector("[data-compare]");
+    next.focus({ preventScroll: true });
+  }
+  else if (b.id === "openCompare") { message = ""; openView("compare"); }
+  // A chip or a Clear button removes itself: hand the focus on instead of losing it
+  if (!b.isConnected || !b.offsetParent) if (document.activeElement === document.body || document.activeElement === b) (S.view === "filters" ? $("showN") : $("count")).focus({ preventScroll: true });
+});
+for (const d of document.querySelectorAll("dialog")) {
+  d.addEventListener("cancel", e => { e.preventDefault(); closeView(); });
+  d.addEventListener("click", e => { if (e.target === d) closeView(); });
+}
+
+// One set of filters: beside the list on a wide screen, in the sheet on a narrow one
+function placeFilters() {
+  (wide.matches ? $("rail") : $("sheetBody")).append($("filters"));
+  $("railHead").hidden = !wide.matches;
+}
+wide.addEventListener("change", () => { placeFilters(); if (S.view === "filters" && wide.matches) closeView(); });
+addEventListener("resize", () => document.documentElement.style.setProperty("--bar", $("bar").offsetHeight + "px"));
+
+placeFilters();
+read();
+render();
+</script>
+</body>
+</html>

@@ -10,12 +10,12 @@ Both sides got the same prompts, model and starting files. Each picture shows th
 
 <picture>
   <source media="(max-width: 700px)" srcset="compare/results/phone-narrow.png">
-  <img src="compare/results/phone.png" alt="First phone screens side by side. Shop page: plain Claude hides part of the returns line behind the buy bar, the plugin's page shows everything. The calculators look much alike. The article starts higher with the plugin.">
+  <img src="compare/results/phone.png" alt="First phone screens of six pages, plain Claude beside the plugin. Shop: plain Claude hides part of the returns line behind the buy bar, the plugin's page shows everything. The calculators look much alike. Article, dashboard, search results and checkout all start higher with the plugin.">
 </picture>
 
-<img src="compare/results/desktop.png" alt="The same pages at 1440 x 900, plain Claude on the left and the plugin on the right">
+<img src="compare/results/desktop.png" alt="The same six pages at 1440 x 900. With the plugin the whole checkout fits on one screen and the search shows six cabins; plain Claude stops at the address and shows four.">
 
-With the plugin, a page took about twice the time and cost. See [every run](compare/results/all-runs.png) and [the numbers](compare/README.md).
+A page with the plugin cost $1.20 at API prices, against $1.04 without. See [every run](compare/results/all-runs.png) and [the numbers](compare/README.md).
 
 ## What it does
 

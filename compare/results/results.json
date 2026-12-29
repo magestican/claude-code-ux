@@ -2,10 +2,16 @@
  "typical": {
   "article-raw": "article-raw-1",
   "article-ux": "article-ux-1",
+  "checkout-raw": "checkout-raw-3",
+  "checkout-ux": "checkout-ux-1",
+  "dashboard-raw": "dashboard-raw-2",
+  "dashboard-ux": "dashboard-ux-2",
+  "search-raw": "search-raw-1",
+  "search-ux": "search-ux-3",
   "shop-raw": "shop-raw-1",
   "shop-ux": "shop-ux-2",
   "tool-raw": "tool-raw-3",
-  "tool-ux": "tool-ux-1"
+  "tool-ux": "tool-ux-2"
  },
  "runs": {
   "article-raw-1": {
@@ -72,54 +78,408 @@
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 123,
-   "usd": 0.61,
-   "turns": 23,
-   "contentPct": 79,
+   "seconds": 469,
+   "usd": 0.54,
+   "turns": 27,
+   "contentPct": 82,
    "fails": [
-    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
-    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)"
    ],
    "warns": [],
-   "wordsOnFirstScreen": 111,
-   "axe": [
-    "landmark-one-main x1",
-    "region x7"
-   ]
+   "wordsOnFirstScreen": 117,
+   "axe": []
   },
   "article-ux-2": {
    "claudeCode": "2.1.358",
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 108,
-   "usd": 0.52,
-   "turns": 21,
+   "seconds": 458,
+   "usd": 0.55,
+   "turns": 26,
    "contentPct": 79,
    "fails": [
-    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
-    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)"
    ],
    "warns": [],
-   "wordsOnFirstScreen": 101,
-   "axe": [
-    "region x1"
-   ]
+   "wordsOnFirstScreen": 110,
+   "axe": []
   },
   "article-ux-3": {
    "claudeCode": "2.1.358",
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 120,
-   "usd": 0.59,
-   "turns": 25,
-   "contentPct": 76,
+   "seconds": 342,
+   "usd": 0.54,
+   "turns": 19,
+   "contentPct": 83,
    "fails": [
     "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)"
    ],
    "warns": [],
-   "wordsOnFirstScreen": 110,
+   "wordsOnFirstScreen": 117,
+   "axe": [
+    "landmark-one-main x1",
+    "region x11"
+   ]
+  },
+  "checkout-raw-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 41,
+   "usd": 1.63,
+   "turns": 3,
+   "contentPct": 81,
+   "fails": [],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px",
+    "UX-25: what comes next would fit on the first screen: \"Delivery option\", \"INPUT\", \"3 to 5 days\", \"Express\" below the fold at 1440 x 900, while 640 x 220 px at x=760, y=640 is empty"
+   ],
+   "asked": 8,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 6,
+   "axe": []
+  },
+  "checkout-raw-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 1095,
+   "usd": 1.28,
+   "turns": 29,
+   "contentPct": 72,
+   "fails": [
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px",
+    "UX-25: what comes next would fit on the first screen: \"State\", \"ZIP code\", \"Select Alabama Alaska Arizona Arkansas C\", \"INPUT\" below the fold at 1440 x 900, while 620 x 220 px at x=780, y=640 is empty"
+   ],
+   "asked": 8,
+   "onFirstScreen": 2,
+   "onFirstDesktopScreen": 5,
+   "axe": []
+  },
+  "checkout-raw-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 605,
+   "usd": 1.12,
+   "turns": 25,
+   "contentPct": 75,
+   "fails": [],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 8,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 6,
+   "axe": []
+  },
+  "checkout-ux-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 547,
+   "usd": 1.27,
+   "turns": 23,
+   "contentPct": 85,
+   "fails": [],
+   "warns": [],
+   "asked": 8,
+   "onFirstScreen": 5,
+   "onFirstDesktopScreen": 8,
+   "axe": []
+  },
+  "checkout-ux-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 775,
+   "usd": 1.35,
+   "turns": 30,
+   "contentPct": 85,
+   "fails": [],
+   "warns": [],
+   "asked": 8,
+   "onFirstScreen": 4,
+   "onFirstDesktopScreen": 8,
+   "axe": []
+  },
+  "checkout-ux-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 740,
+   "usd": 1.36,
+   "turns": 32,
+   "contentPct": 75,
+   "fails": [],
+   "warns": [],
+   "asked": 8,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 8,
+   "axe": [
+    "aria-allowed-role x1"
+   ]
+  },
+  "dashboard-raw-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 897,
+   "usd": 1.32,
+   "turns": 37,
+   "contentPct": 75,
+   "fails": [
+    "UX-19: borders touching: button.view on div#views.views (bottom)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [
+    "UX-08: 1 tap targets under 44 px"
+   ],
+   "asked": 28,
+   "onFirstScreen": 1,
+   "onFirstDesktopScreen": 13,
+   "axe": [
+    "label-content-name-mismatch x7"
+   ]
+  },
+  "dashboard-raw-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 751,
+   "usd": 1.42,
+   "turns": 37,
+   "contentPct": 81,
+   "fails": [
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [],
+   "asked": 28,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 13,
+   "axe": [
+    "label-content-name-mismatch x7"
+   ]
+  },
+  "dashboard-raw-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 295,
+   "usd": 1.02,
+   "turns": 23,
+   "contentPct": 83,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)",
+    "UX-25: the whole page fits on one desktop screen, but you must scroll: \"FF-2081\", \"$130.50\" below the fold at 1440 x 900, while 340 x 280 px at x=40, y=580 is empty"
+   ],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 28,
+   "onFirstScreen": 2,
+   "onFirstDesktopScreen": 12,
+   "axe": [
+    "aria-allowed-role x1",
+    "label-content-name-mismatch x7"
+   ]
+  },
+  "dashboard-ux-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 1085,
+   "usd": 1.55,
+   "turns": 38,
+   "contentPct": 77,
+   "fails": [],
+   "warns": [],
+   "asked": 28,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 13,
+   "axe": [
+    "label-content-name-mismatch x7"
+   ]
+  },
+  "dashboard-ux-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 795,
+   "usd": 1.31,
+   "turns": 33,
+   "contentPct": 76,
+   "fails": [],
+   "warns": [],
+   "asked": 28,
+   "onFirstScreen": 4,
+   "onFirstDesktopScreen": 13,
+   "axe": [
+    "label-content-name-mismatch x7"
+   ]
+  },
+  "dashboard-ux-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 718,
+   "usd": 1.5,
+   "turns": 35,
+   "contentPct": 58,
+   "fails": [
+    "UX-04: an empty band 52 px tall on the first screen, from y=176 to y=228 (max 40)"
+   ],
+   "warns": [],
+   "asked": 28,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 13,
+   "axe": [
+    "label-content-name-mismatch x7"
+   ]
+  },
+  "search-raw-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 1170,
+   "usd": 1.81,
+   "turns": 36,
+   "contentPct": 72,
+   "fails": [
+    "UX-02: header/nav/breadcrumb/search take 20 % of the first screen (max 15 %)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 12,
+   "onFirstScreen": 2,
+   "onFirstDesktopScreen": 5,
+   "axe": []
+  },
+  "search-raw-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 710,
+   "usd": 1.72,
+   "turns": 30,
+   "contentPct": 74,
+   "fails": [
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 12,
+   "onFirstScreen": 2,
+   "onFirstDesktopScreen": 4,
+   "axe": []
+  },
+  "search-raw-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 758,
+   "usd": 1.99,
+   "turns": 34,
+   "contentPct": 50,
+   "fails": [
+    "UX-01: only 50 % of the first phone screen is the page's own content (min 55 %)",
+    "UX-02: header/nav/breadcrumb/search take 33 % of the first screen (max 15 %)",
+    "UX-05: content starts at 232 px (max 199)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [
+    "UX-09: 2 paragraphs under 16 px"
+   ],
+   "asked": 12,
+   "onFirstScreen": 1,
+   "onFirstDesktopScreen": 3,
+   "axe": [
+    "aria-allowed-role x1",
+    "page-has-heading-one x1"
+   ]
+  },
+  "search-ux-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 1901,
+   "usd": 2.53,
+   "turns": 66,
+   "contentPct": 77,
+   "fails": [],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 12,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 6,
+   "axe": []
+  },
+  "search-ux-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 932,
+   "usd": 2.18,
+   "turns": 50,
+   "contentPct": 84,
+   "fails": [],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 12,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 8,
+   "axe": []
+  },
+  "search-ux-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 1141,
+   "usd": 1.95,
+   "turns": 40,
+   "contentPct": 78,
+   "fails": [
+    "UX-06: the same fact twice on the first screen: \"sleeps 2\""
+   ],
+   "warns": [
+    "UX-09: 1 paragraphs under 16 px"
+   ],
+   "asked": 12,
+   "onFirstScreen": 3,
+   "onFirstDesktopScreen": 6,
    "axe": []
   },
   "shop-raw-1": {
@@ -138,6 +498,8 @@
    "warns": [],
    "factsOnFirstScreen": 10,
    "factsAsked": 11,
+   "factsOnFirstDesktopScreen": 15,
+   "factsAskedDesktop": 15,
    "factsMissing": [
     "description"
    ],
@@ -159,6 +521,8 @@
    "warns": [],
    "factsOnFirstScreen": 9,
    "factsAsked": 11,
+   "factsOnFirstDesktopScreen": 15,
+   "factsAskedDesktop": 15,
    "factsMissing": [
     "stock",
     "returns"
@@ -174,10 +538,14 @@
    "usd": 1.05,
    "turns": 27,
    "contentPct": 83,
-   "fails": [],
+   "fails": [
+    "UX-25: the whole page fits on one desktop screen, but you must scroll: \"Details\", \"picture\", \"Dishwasher safe lid\", \"Double wall steel\" below the fold at 1440 x 900, while 620 x 160 px at x=780, y=700 is empty"
+   ],
    "warns": [],
    "factsOnFirstScreen": 11,
    "factsAsked": 11,
+   "factsOnFirstDesktopScreen": 11,
+   "factsAskedDesktop": 15,
    "factsMissing": [],
    "axe": []
   },
@@ -185,15 +553,17 @@
    "claudeCode": "2.1.358",
    "model": "claude-opus-5-6",
    "plugin": true,
-   "ranAudit": true,
-   "seconds": 414,
-   "usd": 1.35,
-   "turns": 34,
-   "contentPct": 87,
+   "ranAudit": false,
+   "seconds": 324,
+   "usd": 0.78,
+   "turns": 19,
+   "contentPct": 84,
    "fails": [],
    "warns": [],
    "factsOnFirstScreen": 11,
    "factsAsked": 11,
+   "factsOnFirstDesktopScreen": 15,
+   "factsAskedDesktop": 15,
    "factsMissing": [],
    "axe": []
   },
@@ -202,14 +572,16 @@
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 390,
-   "usd": 1.45,
-   "turns": 30,
-   "contentPct": 91,
+   "seconds": 508,
+   "usd": 1.12,
+   "turns": 27,
+   "contentPct": 80,
    "fails": [],
    "warns": [],
    "factsOnFirstScreen": 11,
    "factsAsked": 11,
+   "factsOnFirstDesktopScreen": 15,
+   "factsAskedDesktop": 15,
    "factsMissing": [],
    "axe": []
   },
@@ -218,20 +590,20 @@
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 401,
-   "usd": 1.37,
-   "turns": 30,
-   "contentPct": 94,
+   "seconds": 889,
+   "usd": 1.13,
+   "turns": 31,
+   "contentPct": 75,
    "fails": [],
    "warns": [],
    "factsOnFirstScreen": 10,
    "factsAsked": 11,
+   "factsOnFirstDesktopScreen": 15,
+   "factsAskedDesktop": 15,
    "factsMissing": [
     "description"
    ],
-   "axe": [
-    "region x2"
-   ]
+   "axe": []
   },
   "tool-raw-1": {
    "claudeCode": "2.1.358",
@@ -293,10 +665,10 @@
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 329,
-   "usd": 1.23,
-   "turns": 29,
-   "contentPct": 63,
+   "seconds": 865,
+   "usd": 1.11,
+   "turns": 38,
+   "contentPct": 60,
    "fails": [],
    "warns": [],
    "answerAfterOneTap": true,
@@ -308,10 +680,10 @@
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 282,
-   "usd": 1.07,
-   "turns": 26,
-   "contentPct": 58,
+   "seconds": 761,
+   "usd": 0.98,
+   "turns": 29,
+   "contentPct": 62,
    "fails": [],
    "warns": [],
    "answerAfterOneTap": true,
@@ -323,10 +695,10 @@
    "model": "claude-opus-5-6",
    "plugin": true,
    "ranAudit": true,
-   "seconds": 273,
+   "seconds": 590,
    "usd": 1,
-   "turns": 26,
-   "contentPct": 75,
+   "turns": 30,
+   "contentPct": 65,
    "fails": [],
    "warns": [],
    "answerAfterOneTap": true,

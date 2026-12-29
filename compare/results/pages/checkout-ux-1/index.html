@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Fern &amp; Field</title>
+<meta name="theme-color" content="#1f4a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4a2e'/%3E%3Cpath d='M16 27V6M16 23c-5 0-8-2-9-6 5 0 8 2 9 6zm0 0c5 0 8-2 9-6-5 0-8 2-9 6zm0-8c-4 0-6-2-7-5 4 0 6 2 7 5zm0 0c4 0 6-2 7-5-4 0-6 2-7 5z' fill='%23dfe9d3' stroke='%23dfe9d3' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --fern: #1f4a2e;
+    --fern-press: #143520;
+    --moss: #e6eddc;
+    --moss-line: #c3cfb4;
+    --ink: #18211b;
+    --ink-2: #4c584f;
+    --field-line: #79857b;
+    --hair: #d9dfd8;
+    --danger: #ad1f1f;
+    --radius: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 16px/1.45 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  }
+  h1, h2, p, dl, dd, ul, fieldset { margin: 0; padding: 0; }
+  fieldset { border: 0; min-width: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid #4f8f5f; outline-offset: 2px; }
+
+  /* Header */
+  .top { background: var(--fern); color: #fff; }
+  .top-in {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 48px; padding: 0 16px; max-width: 672px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+  .brand svg { width: 24px; height: 24px; }
+  .top h1 { font-size: 16px; font-weight: 500; }
+
+  /* Phone: summary bar above one column */
+  .form, .done { max-width: 672px; margin: 0 auto; padding: 20px 16px 40px; }
+  .sum { background: var(--moss); }
+  .sum h2, .sum-toggle {
+    width: 100%; max-width: 672px; margin: 0 auto;
+  }
+  .sum h2 { display: none; }
+  .sum-toggle {
+    display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px;
+    border: 0; background: none; text-align: left; cursor: pointer; font-weight: 600;
+  }
+  .sum-toggle:focus-visible { outline-offset: -3px; }
+  .sum-toggle svg { width: 16px; height: 16px; flex: none; transition: transform .18s ease; }
+  .sum-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .sum-toggle b { margin-left: auto; font-size: 18px; }
+  .sum-body { max-width: 672px; margin: 0 auto; padding: 4px 16px 20px; }
+  @media (max-width: 939.98px) { .sum:not(.open) .sum-body { display: none; } }
+
+  .money, .sum b, .pay { font-variant-numeric: tabular-nums; }
+  .items { list-style: none; display: grid; gap: 12px; }
+  .items li, .totals div { display: flex; justify-content: space-between; gap: 16px; }
+  .items .name { font-weight: 600; }
+  .items .qty { display: block; font-size: 15px; font-weight: 400; color: var(--ink-2); }
+  .totals { display: grid; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--moss-line); }
+  .totals .total { align-items: baseline; margin-top: 6px; font-weight: 700; font-size: 18px; }
+  .totals .total dd { font-size: 24px; letter-spacing: -.01em; }
+  .promo { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--moss-line); }
+  .promo-row { display: flex; gap: 8px; }
+  .promo-row input { flex: 1; min-width: 0; }
+  .btn-2 {
+    min-height: 48px; padding: 0 20px; border: 1px solid var(--fern); border-radius: var(--radius);
+    background: transparent; color: var(--fern); font-weight: 600; cursor: pointer;
+  }
+  .btn-2:hover { background: #fff; }
+  .btn-2:active { background: var(--moss-line); }
+
+  /* Form */
+  .group + .group { margin-top: 28px; }
+  .group h2, .sum h2, .group legend { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; padding: 0; }
+  .group h2, .group legend { margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 12px; align-items: start; }
+  .f { grid-column: span 12; min-width: 0; }
+  .half { grid-column: span 6; }
+  label { display: block; }
+  .f > label, .promo > label { margin-bottom: 4px; font-size: 15px; font-weight: 600; }
+  .opt { font-weight: 400; color: var(--ink-2); }
+  input[type=text], input[type=email], select {
+    display: block; width: 100%; height: 48px; padding: 0 12px;
+    border: 1px solid var(--field-line); border-radius: var(--radius); background: #fff;
+    font-size: 17px; appearance: none; -webkit-appearance: none;
+  }
+  select {
+    padding-right: 32px; text-overflow: ellipsis;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2318211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.500 4.500L12.500 6'/%3E%3C/svg%3E") no-repeat right 10px center / 16px;
+  }
+  input[type=text]:hover, input[type=email]:hover, select:hover { border-color: var(--ink); }
+  input[type=text]:focus, input[type=email]:focus, select:focus {
+    outline: 3px solid #a9cbb0; outline-offset: 0; border-color: var(--fern);
+  }
+  [aria-invalid=true]:not(:focus) { border-color: var(--danger) !important; box-shadow: inset 0 0 0 1px var(--danger); }
+  .hint { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+  .f:has([aria-invalid=true]) .hint { display: none; }
+  .err { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--danger); }
+  .err:empty { display: none; }
+  .err:not(:empty)::before {
+    content: "!"; display: inline-block; width: 17px; height: 17px; margin-right: 6px; border-radius: 50%;
+    background: var(--danger); color: #fff; font-size: 12px; line-height: 17px; text-align: center; font-weight: 700;
+  }
+  .card-wrap { position: relative; }
+  .card-wrap input { padding-right: 96px; }
+  .card-brand { position: absolute; right: 12px; top: 0; line-height: 48px; font-size: 14px; font-weight: 600; color: var(--ink-2); pointer-events: none; }
+
+  .options { display: grid; gap: 10px; }
+  .option {
+    display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px;
+    border: 1px solid var(--field-line); border-radius: var(--radius); cursor: pointer;
+  }
+  .option:hover { border-color: var(--ink); }
+  .option:has(:checked) { border-color: var(--fern); box-shadow: inset 0 0 0 1px var(--fern); background: #f4f8ef; }
+  .option:has(:focus-visible) { outline: 3px solid #a9cbb0; }
+  .option input:focus-visible { outline: none; }
+  .option input, .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--fern); }
+  .option strong { display: block; font-weight: 600; }
+  .option span span { font-size: 15px; color: var(--ink-2); }
+  .option .money { margin-left: auto; font-weight: 600; }
+  .check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; cursor: pointer; }
+  .billing { margin-top: 12px; }
+
+  .end { margin-top: 16px; }
+  .recap { margin-bottom: 10px; color: var(--ink-2); }
+  .pay {
+    display: block; width: 100%; min-height: 54px; border: 0; border-radius: var(--radius);
+    background: var(--fern); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .pay:hover { background: #2a5f3c; }
+  .pay:active { background: var(--fern-press); }
+  .end .err { margin: 0 0 10px; }
+  .returns { margin-top: 10px; text-align: center; color: var(--ink-2); font-size: 15px; }
+
+  /* Confirmation */
+  .done h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+  .done h2:focus { outline: none; }
+  .done > p { margin-top: 8px; font-size: 18px; }
+  .done dl { margin-top: 24px; border-top: 1px solid var(--hair); }
+  .done dl div { padding: 14px 0; border-bottom: 1px solid var(--hair); }
+  .done dt { font-size: 15px; color: var(--ink-2); }
+  .done dd { overflow-wrap: anywhere; white-space: pre-line; }
+
+  @media (min-width: 600px) {
+    .options { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .w8 { grid-column: span 8; }
+    .w6 { grid-column: span 6; }
+    .w4 { grid-column: span 4; }
+    .w3 { grid-column: span 3; }
+  }
+
+  /* Desktop: form and summary side by side */
+  @media (min-width: 940px) {
+    .top-in { max-width: 1128px; height: 56px; padding: 0 24px; }
+    .page {
+      display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 56px; align-items: start;
+      max-width: 1128px; margin: 0 auto; padding: 18px 24px 32px;
+    }
+    .form, .done { width: 100%; max-width: none; margin: 0; padding: 0; }
+    .sum { position: sticky; top: 24px; border-radius: 12px; padding: 20px 24px 24px; }
+    .sum h2 { display: block; margin-bottom: 14px; }
+    .sum-toggle, .recap { display: none; }
+    .sum-body { padding: 0; }
+    .group + .group { margin-top: 18px; }
+    .end { margin-top: 8px; }
+    .group h2, .group legend { margin-bottom: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V4M16 25c-6 0-9-3-10-7 6 0 9 3 10 7zm0 0c6 0 9-3 10-7-6 0-9 3-10 7zm0-10c-4 0-7-2-8-6 5 0 7 2 8 6zm0 0c4 0 7-2 8-6-5 0-7 2-8 6z" fill="#dfe9d3" stroke="#dfe9d3" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      Fern &amp; Field
+    </div>
+    <h1>Checkout</h1>
+  </div>
+</header>
+
+<main class="page" id="page">
+
+  <section class="sum" id="sum" aria-label="Order summary">
+    <h2>Order summary</h2>
+    <button class="sum-toggle" id="sumToggle" type="button" aria-expanded="false" aria-controls="sumBody">
+      <span>Order summary</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 6l4.500 4.500L12.500 6"/></svg>
+      <b data-total></b>
+    </button>
+    <div class="sum-body" id="sumBody">
+      <ul class="items" id="items"></ul>
+      <form class="promo" id="promo" novalidate>
+        <label for="promoCode">Promo code <span class="opt">(optional)</span></label>
+        <div class="promo-row">
+          <input type="text" id="promoCode" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="promoCode-err">
+          <button class="btn-2" type="submit">Apply</button>
+        </div>
+        <p class="err" id="promoCode-err" role="alert"></p>
+      </form>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd class="money" id="subtotal"></dd></div>
+        <div><dt id="deliveryName"></dt><dd class="money" id="deliveryPrice"></dd></div>
+        <div class="total"><dt>Total</dt><dd class="money" data-total></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <form class="form" id="checkout" novalidate>
+    <section class="group" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contact</h2>
+      <div class="f">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="h-address">
+      <h2 id="h-address">Delivery address</h2>
+      <div class="grid">
+        <div class="f">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="shipping name" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="f w8">
+          <label for="street">Street address</label>
+          <input type="text" id="street" name="street" autocomplete="shipping address-line1" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="f w4">
+          <label for="unit">Apt or suite <span class="opt">(optional)</span></label>
+          <input type="text" id="unit" name="unit" autocomplete="shipping address-line2" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="f w4">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" autocomplete="shipping address-level2" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="f half w4">
+          <label for="state">State</label>
+          <select id="state" name="state" autocomplete="shipping address-level1" data-states></select>
+        </div>
+        <div class="f half w4">
+          <label for="zip">ZIP code</label>
+          <input type="text" id="zip" name="zip" autocomplete="shipping postal-code" inputmode="numeric" maxlength="10" enterkeyhint="next">
+        </div>
+      </div>
+    </section>
+
+    <fieldset class="group">
+      <legend>Delivery option</legend>
+      <div class="options" id="options"></div>
+    </fieldset>
+
+    <section class="group" aria-labelledby="h-pay">
+      <h2 id="h-pay">Card payment</h2>
+      <div class="grid">
+        <div class="f w6">
+          <label for="card">Card number</label>
+          <div class="card-wrap">
+            <input type="text" id="card" name="card" autocomplete="cc-number" inputmode="numeric" spellcheck="false" enterkeyhint="next">
+            <span class="card-brand" id="cardBrand"></span>
+          </div>
+        </div>
+        <div class="f half w3">
+          <label for="expiry">Expiry <span class="opt">(MM / YY)</span></label>
+          <input type="text" id="expiry" name="expiry" autocomplete="cc-exp" inputmode="numeric" spellcheck="false" enterkeyhint="next">
+        </div>
+        <div class="f half w3">
+          <label for="cvc">Security code</label>
+          <input type="text" id="cvc" name="cvc" autocomplete="cc-csc" inputmode="numeric" maxlength="4" spellcheck="false" enterkeyhint="done" data-hint="cvcHint">
+          <p class="hint" id="cvcHint">3 digits on the back</p>
+        </div>
+      </div>
+
+      <label class="check"><input type="checkbox" id="sameBilling" checked aria-controls="billing"> <span>Bill to my delivery name and address</span></label>
+
+      <fieldset class="billing" id="billing" aria-label="Billing address" hidden disabled>
+        <div class="grid">
+          <div class="f">
+            <label for="bname">Name on card</label>
+            <input type="text" id="bname" name="bname" autocomplete="billing name" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="f w8">
+            <label for="bstreet">Billing street address</label>
+            <input type="text" id="bstreet" name="bstreet" autocomplete="billing address-line1" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="f w4">
+            <label for="bunit">Apt or suite <span class="opt">(optional)</span></label>
+            <input type="text" id="bunit" name="bunit" autocomplete="billing address-line2" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="f w4">
+            <label for="bcity">City</label>
+            <input type="text" id="bcity" name="bcity" autocomplete="billing address-level2" autocapitalize="words" spellcheck="false" enterkeyhint="next">
+          </div>
+          <div class="f half w4">
+            <label for="bstate">State</label>
+            <select id="bstate" name="bstate" autocomplete="billing address-level1" data-states></select>
+          </div>
+          <div class="f half w4">
+            <label for="bzip">ZIP code</label>
+            <input type="text" id="bzip" name="bzip" autocomplete="billing postal-code" inputmode="numeric" maxlength="10" enterkeyhint="done">
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <div class="end">
+      <p class="recap" id="recap"></p>
+      <p class="err" id="formErr" role="status"></p>
+      <button class="pay" type="submit">Pay <span data-total></span></button>
+      <p class="returns" id="returns"></p>
+    </div>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <h2 id="doneTitle" tabindex="-1"></h2>
+    <p id="doneWhen"></p>
+    <dl>
+      <div><dt>Delivering to</dt><dd id="doneAddress"></dd></div>
+      <div><dt>Contact</dt><dd id="doneEmail"></dd></div>
+      <div><dt>Paid with</dt><dd id="doneCard"></dd></div>
+    </dl>
+  </section>
+</main>
+
+<div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script>
+(() => {
+  // Contents of basket.json. "price" is per piece.
+  const BASKET = {
+    store: "Fern & Field",
+    currency: "USD",
+    items: [
+      { name: "Trail Bottle 750 ml, Moss", quantity: 1, price: 39 },
+      { name: "Enamel Mug, Cream", quantity: 2, price: 14 },
+      { name: "Wool Blanket, Slate", quantity: 1, price: 86 }
+    ],
+    delivery: [
+      { name: "Standard", days: "3 to 5 days", price: 0 },
+      { name: "Express", days: "Tomorrow", price: 12 }
+    ],
+    returns: "Free returns for 60 days",
+    promoCode: "optional"
+  };
+  const STATES = "AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming";
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: BASKET.currency }).format(n);
+  const priceOrFree = n => n ? money(n) : "Free";
+  const form = $("checkout");
+
+  /* ---------- Basket and totals ---------- */
+  const subtotal = BASKET.items.reduce((s, i) => s + i.price * i.quantity, 0);
+  const pieces = BASKET.items.reduce((s, i) => s + i.quantity, 0);
+
+  for (const i of BASKET.items) {
+    const li = el("li"), name = el("span", "name", i.name);
+    if (i.quantity > 1) name.append(el("span", "qty", `${i.quantity} at ${money(i.price)} each`));
+    li.append(name, el("span", "money", money(i.price * i.quantity)));
+    $("items").append(li);
+  }
+  BASKET.delivery.forEach((d, n) => {
+    const label = el("label", "option"), input = el("input"), text = el("span");
+    Object.assign(input, { type: "radio", name: "delivery", value: n, defaultChecked: n === 0 });
+    text.append(el("strong", "", d.name), el("span", "", d.days));
+    label.append(input, text, el("span", "money", priceOrFree(d.price)));
+    $("options").append(label);
+  });
+  for (const s of document.querySelectorAll("[data-states]")) {
+    s.append(new Option("Select", ""));
+    for (const row of STATES.split("|")) s.append(new Option(row.slice(3), row.slice(0, 2)));
+  }
+  $("returns").textContent = BASKET.returns;
+  $("subtotal").textContent = money(subtotal);
+
+  const delivery = () => BASKET.delivery[form.elements.delivery.value];
+  const total = () => subtotal + delivery().price;
+  function showTotals() {
+    const d = delivery();
+    $("deliveryName").textContent = `${d.name} delivery`;
+    $("deliveryPrice").textContent = priceOrFree(d.price);
+    $("recap").textContent = `${pieces} items, ${d.name} delivery (${d.days.toLowerCase()})`;
+    for (const t of document.querySelectorAll("[data-total]")) t.textContent = money(total());
+  }
+  $("options").addEventListener("change", () => {
+    showTotals();
+    $("live").textContent = `Total ${money(total())}`;
+  });
+
+  /* ---------- Summary: a bar above the form on phones, a side panel on desktop ---------- */
+  const wide = matchMedia("(min-width: 940px)");
+  const placeSummary = () => {
+    // Keeps reading and tab order the same as what is on screen.
+    if (wide.matches || !$("done").hidden) $("page").append($("sum"));
+    else $("page").prepend($("sum"));
+  };
+  wide.addEventListener("change", placeSummary);
+  placeSummary();
+  $("sumToggle").addEventListener("click", () => {
+    const open = $("sum").classList.toggle("open");
+    $("sumToggle").setAttribute("aria-expanded", open);
+  });
+
+  $("promo").addEventListener("submit", e => {
+    e.preventDefault();
+    // basket.json lists no codes, so every code is refused until a real check goes here.
+    const input = $("promoCode");
+    $("promoCode-err").textContent = input.value.trim()
+      ? "This code isn’t valid. Check the spelling."
+      : "Enter a code first.";
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+  });
+  $("promoCode").addEventListener("input", () => {
+    $("promoCode-err").textContent = "";
+    $("promoCode").removeAttribute("aria-invalid");
+  });
+
+  /* ---------- Card fields ---------- */
+  const digits = s => s.replace(/\D/g, "");
+  const cardType = n =>
+    /^3[47]/.test(n) ? { name: "Amex", len: [15], cvc: 4 } :
+    /^4/.test(n) ? { name: "Visa", len: [13, 16, 19], cvc: 3 } :
+    /^(5[1-5]|2(2[2-9]|[3-6]|7[01]|720))/.test(n) ? { name: "Mastercard", len: [16], cvc: 3 } :
+    /^(6011|65|64[4-9])/.test(n) ? { name: "Discover", len: [16, 17, 18, 19], cvc: 3 } :
+    { name: "", len: [12, 13, 14, 15, 16, 17, 18, 19], cvc: 3 };
+  const luhn = n => [...n].reverse().reduce((s, c, i) => {
+    let d = +c;
+    if (i % 2 && (d *= 2) > 9) d -= 9;
+    return s + d;
+  }, 0) % 10 === 0;
+
+  // Reformat while typing without moving the caret away from the digit just typed.
+  function reformat(input, fn) {
+    const atEnd = input.selectionStart === input.value.length;
+    const before = digits(input.value.slice(0, input.selectionStart)).length;
+    const out = fn(input.value);
+    if (out === input.value) return;
+    input.value = out;
+    if (document.activeElement !== input) return;
+    let pos = atEnd ? out.length : 0;
+    for (let seen = 0; !atEnd && pos < out.length && seen < before; pos++) if (/\d/.test(out[pos])) seen++;
+    input.setSelectionRange(pos, pos);
+  }
+  const formatCard = v => {
+    const t = cardType(digits(v));
+    const n = digits(v).slice(0, t.len[t.len.length - 1]);
+    return t.name === "Amex"
+      ? [n.slice(0, 4), n.slice(4, 10), n.slice(10)].filter(Boolean).join(" ")
+      : (n.match(/.{1,4}/g) || []).join(" ");
+  };
+  const formatExpiry = v => {
+    let n = digits(v);
+    if (/^\s*[2-9]/.test(v) || /^\s*1\s*[\/.-]/.test(v)) n = "0" + n;
+    n = n.slice(0, 6);
+    return n.length > 2 ? `${n.slice(0, 2)} / ${n.slice(2)}` : n;
+  };
+  function showCardType() {
+    const t = cardType(digits($("card").value));
+    $("cardBrand").textContent = t.name;
+    $("cvcHint").textContent = t.cvc === 4 ? "4 digits on the front" : "3 digits on the back";
+  }
+  $("card").addEventListener("input", () => { reformat($("card"), formatCard); showCardType(); });
+  $("expiry").addEventListener("input", () => reformat($("expiry"), formatExpiry));
+  $("expiry").addEventListener("change", () => {
+    const n = digits($("expiry").value);          // 12 / 2029 becomes 12 / 29
+    if (n.length === 6) $("expiry").value = `${n.slice(0, 2)} / ${n.slice(4)}`;
+  });
+  $("cvc").addEventListener("input", () => reformat($("cvc"), digits));
+
+  /* ---------- Checks: each returns a message, or "" when fine ---------- */
+  const need = msg => v => v ? "" : msg;
+  const zip = v => !v ? "Enter the ZIP code" : /^\d{5}([- ]?\d{4})?$/.test(v) ? "" : "Use 5 digits, like 97205";
+  const checks = {
+    email: v => !v ? "Enter your email" : /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? "" : "Check the email. It should look like name@example.com",
+    name: need("Enter the full name"),
+    street: need("Enter the street address"),
+    city: need("Enter the city"),
+    state: need("Choose a state"),
+    zip,
+    card: v => {
+      const n = digits(v);
+      if (!n) return "Enter the card number";
+      return cardType(n).len.includes(n.length) && luhn(n) ? "" : "Check the card number. A digit is missing or wrong";
+    },
+    expiry: v => {
+      const n = digits(v);
+      if (!n) return "Enter the expiry date";
+      const m = +n.slice(0, 2), y = n.slice(2);
+      if (![2, 4].includes(y.length) || m < 1 || m > 12) return "Use month and year, like 04 / 29";
+      const end = new Date(2000 + +y.slice(-2), m, 1);   // first day after the card's last month
+      return end > new Date() ? "" : "This card has expired";
+    },
+    cvc: v => {
+      const len = cardType(digits($("card").value)).cvc;
+      return !v ? "Enter the security code" : v.length === len ? "" : `Enter all ${len} digits`;
+    },
+    bname: need("Enter the name on the card"),
+    bstreet: need("Enter the billing street address"),
+    bcity: need("Enter the city"),
+    bstate: need("Choose a state"),
+    bzip: zip
+  };
+  for (const id in checks) {
+    const p = el("p", "err");
+    p.id = `${id}-err`;
+    $(id).closest(".f").append(p);
+    $(id).setAttribute("aria-required", "true");
+    $(id).setAttribute("aria-describedby", [$(id).dataset.hint, p.id].filter(Boolean).join(" "));
+  }
+
+  function check(id) {
+    const input = $(id);
+    const msg = input.matches(":disabled") ? "" : checks[id](input.value.trim());
+    $(`${id}-err`).textContent = msg;
+    if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  const isBad = id => $(id).getAttribute("aria-invalid") === "true";
+  function countErrors() {
+    if (!$("formErr").textContent) return;
+    const n = Object.keys(checks).filter(isBad).length;
+    $("formErr").textContent = n ? `${n} ${n === 1 ? "field needs" : "fields need"} fixing` : "";
+  }
+
+  // A message that appears mid-click would push the button away from the pointer, so wait for the release.
+  let pressing = false, waiting = [];
+  addEventListener("pointerdown", () => { pressing = true; }, true);
+  for (const type of ["pointerup", "pointercancel"]) addEventListener(type, () => {
+    pressing = false;
+    setTimeout(() => { waiting.splice(0).forEach(fn => fn()); });
+  }, true);
+
+  form.addEventListener("focusout", e => {
+    const id = e.target.id;
+    if (!checks[id] || !e.target.value.trim()) return;   // leaving a field empty is not yet a mistake
+    const run = () => { if (!form.hidden && document.activeElement !== $(id)) { check(id); countErrors(); } };
+    pressing ? waiting.push(run) : run();
+  });
+  const recheck = e => {
+    const id = e.target.id;
+    if (checks[id] && isBad(id)) { check(id); countErrors(); }
+    if (id === "card" && isBad("cvc")) { check("cvc"); countErrors(); }
+  };
+  form.addEventListener("input", recheck);
+  form.addEventListener("change", recheck);
+
+  function showBilling() {
+    const same = $("sameBilling").checked;
+    $("billing").hidden = $("billing").disabled = same;
+  }
+  $("sameBilling").addEventListener("change", () => {
+    showBilling();
+    if ($("sameBilling").checked) Object.keys(checks).filter(id => $(id).closest("#billing")).forEach(check);
+    countErrors();
+  });
+
+  /* ---------- Pay ---------- */
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const bad = Object.keys(checks).filter(id => !check(id));
+    if (bad.length) {
+      $("formErr").textContent = " ";
+      countErrors();
+      const first = $(bad[0]);
+      first.focus({ preventScroll: true });
+      first.closest(".f").scrollIntoView({ block: "center" });
+      return;
+    }
+    // Nothing is sent. Take the payment here, then call showDone().
+    showDone();
+  });
+
+  function showDone() {
+    const v = id => $(id).value.trim(), d = delivery(), n = digits(v("card"));
+    $("doneTitle").textContent = "Thank you, your order is placed";
+    $("doneWhen").textContent = `${d.name} delivery: ${d.days.toLowerCase()}`;
+    $("doneAddress").textContent = [v("name"), [v("street"), v("unit")].filter(Boolean).join(", "), `${v("city")}, ${v("state")} ${v("zip")}`].join("\n");
+    $("doneEmail").textContent = v("email");
+    $("doneCard").textContent = `${cardType(n).name || "Card"} ending in ${n.slice(-4)}`;
+    for (const id of ["card", "expiry", "cvc"]) $(id).value = "";
+    form.hidden = true;
+    $("promo").hidden = true;
+    $("done").hidden = false;
+    placeSummary();
+    $("sum").classList.add("open");
+    $("sumToggle").setAttribute("aria-expanded", "true");
+    document.title = `Order placed | ${BASKET.store}`;
+    scrollTo(0, 0);
+    $("doneTitle").focus({ preventScroll: true });
+  }
+
+  // Browsers can restore earlier choices on reload or Back.
+  const sync = () => { showTotals(); showBilling(); showCardType(); };
+  sync();
+  addEventListener("pageshow", sync);
+})();
+</script>
+</body>
+</html>

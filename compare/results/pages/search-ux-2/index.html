@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabins for two, May 8–10 | Hollow & Pine</title>
+<meta name="description" content="Narrow, compare and choose a cabin for two nights.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239b2d20'/%3E%3Cpath d='M16 5l5 7h-3l4 6h-4.500v4h-3v-4H10l4-6h-3z' fill='%23fff'/%3E%3Cpath d='M4 19c4 8 20 8 24 0' fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#17302b; --ink-2:#50635d; --line:#d5ddd8; --edge:#7d8f88;
+  --page:#fff; --wash:#eff4f1; --pine:#1f4a3e;
+  --falu:#9b2d20; --falu-deep:#7d2117;
+  --gutter:16px; --r:10px;
+  --tray:0px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.4 "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;
+  padding-bottom:calc(var(--tray) + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul,fieldset,legend{margin:0;padding:0;border:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--falu);outline-offset:2px}
+.tray :focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg{display:block}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.art{width:100%;height:100%;background:var(--wash)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;
+  border:1px solid var(--edge);border-radius:8px;background:var(--page);font-weight:600;line-height:1.2;transition:background-color .15s,border-color .15s}
+.btn:active{background:var(--wash)}
+.btn.main{background:var(--falu);border-color:var(--falu);color:#fff}
+.btn.main:active{background:var(--falu-deep)}
+.btn.plain{border-color:transparent;background:none;color:var(--falu);padding:0 8px;text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){
+  .btn:hover{background:var(--wash)}
+  .btn.main:hover{background:var(--falu-deep)}
+}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.trip{color:var(--ink-2);font-size:15px;white-space:nowrap}
+.wide{display:none}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:var(--page);display:flex;align-items:center;gap:8px;
+  height:50px;padding:0 var(--gutter);border-bottom:1px solid var(--line)}
+h1{font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.015em;margin-right:auto;white-space:nowrap}
+.sort{position:relative;display:flex;align-items:center}
+.sort select{appearance:none;-webkit-appearance:none;min-height:44px;border:0;background:none;padding:0 24px 0 6px;font-weight:600;border-radius:8px;cursor:pointer}
+.sort .i{position:absolute;right:2px;width:18px;height:18px;pointer-events:none}
+.sort-label{display:none}
+#openFilters{padding:0 10px;border-color:transparent}
+.badge{min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:var(--pine);color:#fff;font-size:14px;line-height:22px;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:0 8px;padding:6px var(--gutter) 0}
+.chip{display:flex;align-items:center;border:0;background:none;padding:4px 0;min-height:44px}
+.chip span{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 12px;border-radius:18px;background:var(--wash);font-size:15px;font-weight:600}
+.chip .i{width:16px;height:16px}
+
+/* your pick */
+.picked{display:flex;align-items:center;gap:12px;margin:12px var(--gutter) 0;padding:8px 8px 8px 16px;background:var(--wash);border-radius:var(--r)}
+.picked p{flex:1;min-width:0}
+
+/* list: a row on phones, a tile in the grid from 720 */
+.cabin{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px var(--gutter);border-bottom:1px solid var(--line)}
+.pic{position:relative;border-radius:var(--r);overflow:hidden;min-height:100%}
+.pic .art{position:absolute;inset:0}
+.pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 var(--pine);transition:box-shadow .15s}
+.in-compare .pic::after{box-shadow:inset 0 0 0 4px var(--pine)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.head h2{font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.rate{display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap;font-size:15px}
+.rate svg{width:14px;height:14px;fill:#b97b0c;flex:none}
+.rate small,.sub{color:var(--ink-2);font-weight:400;font-size:15px}
+.has{font-size:15px}
+.price{margin-top:4px;font-size:15px;color:var(--ink-2)}
+.price b{font-size:20px;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.act .btn{padding:0 8px}
+.box{width:18px;height:18px;border:2px solid var(--edge);border-radius:4px;flex:none;display:grid;place-items:center}
+.box .i{width:14px;height:14px;stroke-width:3.500;stroke:#fff;opacity:0}
+[aria-pressed=true] .box,input:checked+.box{background:var(--pine);border-color:var(--pine)}
+[aria-pressed=true] .box .i,input:checked+.box .i{opacity:1}
+[aria-pressed=true].cmp{border-color:var(--pine);background:var(--wash)}
+
+.none{padding:32px var(--gutter);max-width:34rem}
+.none h2{font-size:22px;line-height:1.25}
+.none p{margin:6px 0 16px;color:var(--ink-2)}
+.none div{display:flex;flex-wrap:wrap;gap:8px}
+.foot{padding:20px var(--gutter) 28px;color:var(--ink-2);font-size:15px;max-width:70ch}
+
+/* filters */
+.filters fieldset+fieldset{margin-top:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.filters legend,.flabel{font-weight:700;margin-bottom:2px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt input:focus-visible+.box{outline:3px solid var(--falu);outline-offset:2px}
+.opt .n{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.opt:has(input:disabled){cursor:default;color:#66766f}
+.opt:has(input:disabled) .box{border-color:var(--line)}
+.flabel{display:flex;justify-content:space-between;gap:8px}
+.flabel output{font-weight:400}
+.ticks{position:relative;height:18px;margin-top:8px}
+.ticks i{position:absolute;bottom:0;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#bccac3}
+.ticks i.on{background:var(--pine)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:-8px 0 0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pine) var(--at),var(--line) var(--at))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pine) var(--at),var(--line) var(--at))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--pine)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--pine)}
+aside{display:none}
+
+/* compare tray */
+.tray{position:fixed;left:0;right:var(--sb,0px);bottom:0;z-index:10;background:var(--ink);color:#fff;
+  padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom))}
+.tray-in{display:flex;align-items:center;gap:8px;max-width:1376px;margin:auto}
+.slots{display:flex;gap:8px;margin-right:auto}
+.slot{position:relative;display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#fff;text-align:left}
+.slot .thumb{width:48px;height:48px;border-radius:8px;overflow:hidden}
+.slot .x{position:absolute;left:32px;top:-4px;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.slot .x .i{width:12px;height:12px;stroke-width:3}
+.slot b{display:none}
+.empty{width:48px;height:48px;border-radius:8px;border:2px dashed #7f958d}
+.tray .btn{border-color:transparent}
+.tray .hint{font-size:15px;line-height:1.3;text-align:right}
+.tray .msg{max-width:1376px;margin:0 auto 8px;font-weight:600}
+
+/* dialogs: sheets on phones */
+dialog{border:0;padding:0;color:inherit;background:var(--page);width:100%;max-width:none;margin:auto 0 0;
+  max-height:calc(100dvh - 24px);border-radius:16px 16px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:rise .22s cubic-bezier(.2,.8,.3,1)}
+dialog::backdrop{background:rgb(16 34 30/.55)}
+@keyframes rise{from{transform:translateY(32px);opacity:0}}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px var(--gutter);flex:none}
+.dhead h2{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.close{width:44px;height:44px;border:0;background:none;border-radius:8px;display:grid;place-items:center;flex:none}
+.close:hover{background:var(--wash)}
+.dbody{overflow:auto;overscroll-behavior:contain;padding:0 var(--gutter) 20px;flex:1 1 auto;min-height:0}
+.dfoot{display:flex;gap:8px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none}
+.dfoot .main{flex:1}
+
+/* comparison: labels sit above the values on phones, beside them on desktop */
+.ct,.ct tbody{display:block}
+.ct tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 10px;padding:9px 0;border-top:1px solid var(--line)}
+.ct th,.ct td{padding:0;text-align:left;font-weight:400}
+.ct th[scope=row]{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
+.ct .pics{border:0;padding:0}
+.ct .pics td{height:84px;border-radius:var(--r);overflow:hidden}
+.ct .names{position:sticky;top:0;background:var(--page);border:0;padding:8px 0 12px;z-index:1}
+.ct .names th[scope=col]{display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-weight:700;font-size:17px;line-height:1.2}
+.ct .names .btn{padding:0 6px;font-size:16px}
+.ct td b{font-size:18px;font-variant-numeric:tabular-nums}
+.ct td small{display:block;font-size:14px;color:var(--ink-2)}
+.ct td small.best{color:var(--pine);font-weight:700}
+.ct .yn{display:inline-flex;align-items:center;gap:6px}
+.ct .yes{font-weight:700;color:var(--pine)}
+.ct .no{color:var(--ink-2)}
+.ct .btn.plain{padding:0;justify-content:flex-start}
+
+/* pick */
+#d-pick .hero{height:190px;border-radius:var(--r);overflow:hidden}
+.sum{margin:16px 0 0}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}
+.sum div:first-child{border:0}
+.sum dt{color:var(--ink-2)}
+.sum dd{margin:0;text-align:right}
+.sum .tot dt,.sum .tot dd{font-weight:700;font-size:20px;color:var(--ink)}
+.note{margin-top:8px;color:var(--ink-2)}
+
+@media (max-width:359px){
+  .trip .ppl{display:none}
+  .cabin{grid-template-columns:84px minmax(0,1fr)}
+  h1{font-size:18px}
+  #openFilters .i{display:none}
+  .bar{gap:4px}
+  .ct .names th[scope=col]{font-size:15px}
+  .act .btn{font-size:15px;gap:6px;padding:0 4px}
+}
+
+@media (min-width:720px){
+  :root{--gutter:32px}
+  .top{height:64px}
+  .brand{font-size:19px}
+  .trip{font-size:16px;color:var(--ink)}
+  .wide{display:inline}.narrow{display:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:28px 20px;padding:20px var(--gutter) 0}
+  .cabin{display:flex;flex-direction:column;gap:10px;padding:0;border:0}
+  .pic{min-height:0;aspect-ratio:16/9.500;flex:none}
+  .info{display:flex;flex-direction:column;flex:1}
+  .act{margin-top:auto;padding-top:10px}
+  .slot{padding-right:12px}
+  .slot b{display:block;font-weight:600}
+  .slot .empty-label{display:block}
+  dialog{margin:auto;border-radius:16px;width:min(100% - 48px,30rem);max-height:calc(100dvh - 48px)}
+  #d-compare{width:min(100% - 48px,calc(14rem + var(--n,3)*15rem))}
+  .dhead{padding:16px 16px 12px 28px}
+  .dhead h2{font-size:24px}
+  .dbody{padding:0 28px 24px}
+  .dfoot{padding:14px 28px}
+  .ct tr{grid-template-columns:9rem repeat(var(--n),minmax(0,1fr));gap:0 20px;align-items:center;padding:10px 0}
+  .ct th[scope=row]{grid-column:auto;font-size:16px}
+  .ct .names th[scope=col]{font-size:19px}
+  .ct .names{align-items:stretch}
+  .ct .pics td{height:130px}
+  .ct td.pr b{font-size:22px}
+}
+@media (min-width:1000px){
+  .page{display:grid;grid-template-columns:216px minmax(0,1fr);gap:0 40px;max-width:1440px;margin:auto;padding:0 32px}
+  .top{max-width:1440px;margin:auto}
+  .rule{border-bottom:1px solid var(--line)}
+  aside{display:block;position:sticky;top:0;align-self:start;max-height:calc(100dvh - var(--tray));overflow:auto;padding:20px 6px 20px 2px;margin-left:-2px}
+  .opts{display:block}
+  .opt{min-height:36px}
+  .bar{position:static;padding:0;border:0;height:auto;padding-top:14px}
+  h1{font-size:28px}
+  .sort-label{display:inline;color:var(--ink-2)}
+  #openFilters,.chips{display:none!important}
+  .grid{padding:12px 0 0}
+  .picked{margin:12px 0 0}
+  .none,.foot{padding-left:0;padding-right:0}
+  .clear-side{margin-top:12px}
+}
+@media (prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.800 7.400.8-5.500 5 1.500 7.300L12 18l-6.500 3.700L7 14.400l-5.500-5 7.400-.8z"/></symbol>
+</svg>
+
+<div class="rule">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#9b2d20"/><path d="M16 5l5 7h-3l4 6h-4.500v4h-3v-4H10l4-6h-3z" fill="#fff"/><path d="M4 19c4 8 20 8 24 0" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></svg>
+      Hollow &amp; Pine
+    </div>
+    <p class="trip" id="trip"></p>
+  </header>
+</div>
+
+<div class="page">
+  <aside aria-label="Filters" id="side">
+    <form class="filters" id="filters"></form>
+    <button class="btn clear-side" type="button" data-do="clear" hidden>Clear filters</button>
+  </aside>
+  <main>
+    <div class="bar">
+      <h1 aria-live="polite"><span id="count"></span><span class="wide"> for two people</span></h1>
+      <div class="sort">
+        <label class="sort-label" for="sort">Sort by</label>
+        <select id="sort" aria-label="Sort by">
+          <option value="small">Smallest first</option>
+          <option value="price">Lowest price</option>
+          <option value="rating">Top rated</option>
+        </select>
+        <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>
+      </div>
+      <button class="btn" id="openFilters" type="button" data-do="filters">
+        <svg class="i" aria-hidden="true"><use href="#i-filter"/></svg>Filter <span class="badge" id="badge" hidden></span>
+      </button>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+    <div class="picked" id="picked" hidden></div>
+    <ul class="grid" id="grid"></ul>
+    <div class="none" id="none" hidden></div>
+    <p class="foot">Pictures are drawings, not photos. A boat, dog, sauna or chimney smoke appears only where the cabin offers it.</p>
+    <noscript><p class="foot">Turn on JavaScript to see the cabins.</p></noscript>
+  </main>
+</div>
+
+<section class="tray" id="tray" aria-label="Cabins to compare" hidden></section>
+
+<dialog id="d-filters" aria-labelledby="t-filters">
+  <div class="dhead"><h2 id="t-filters">Filter cabins</h2><button class="close" type="button" data-do="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dbody" id="sheet"></div>
+  <div class="dfoot"><button class="btn" type="button" data-do="clear">Clear</button><button class="btn main" type="button" data-do="close" id="show"></button></div>
+</dialog>
+<dialog id="d-compare" aria-labelledby="t-compare">
+  <div class="dhead"><h2 id="t-compare">Compare cabins</h2><button class="close" type="button" data-do="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dbody" id="compare"></div>
+</dialog>
+<dialog id="d-pick" aria-labelledby="t-pick">
+  <div class="dhead"><h2 id="t-pick"></h2><button class="close" type="button" data-do="close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dbody" id="pick"></div>
+  <div class="dfoot"><button class="btn" type="button" data-do="unpick">Undo</button><button class="btn" style="flex:1" type="button" data-do="copy" id="copy">Copy link to share</button></div>
+</dialog>
+
+<script type="application/json" id="data">
+{ "site": "Hollow & Pine",
+ "search": { "from": "2026-05-08", "to": "2026-05-10", "nights": 2, "guests": 2 },
+ "currency": "USD",
+ "cabins": [
+  { "name": "Otter Bend", "place": "Lake Arrel", "pricePerNight": 142, "sleeps": 2, "rating": 4.8, "reviews": 96, "has": ["Sauna", "Boat"] },
+  { "name": "The Long Barn", "place": "Mill Valley", "pricePerNight": 210, "sleeps": 8, "rating": 4.6, "reviews": 41, "has": ["Dogs welcome", "Wifi", "Fireplace"] },
+  { "name": "Pine Nook", "place": "Lake Arrel", "pricePerNight": 88, "sleeps": 2, "rating": 4.4, "reviews": 173, "has": ["Fireplace"] },
+  { "name": "Signal House", "place": "Cape Morrow", "pricePerNight": 265, "sleeps": 6, "rating": 4.9, "reviews": 58, "has": ["Sea view", "Wifi"] },
+  { "name": "Stone Hut", "place": "High Fell", "pricePerNight": 64, "sleeps": 4, "rating": 4.1, "reviews": 212, "has": ["Dogs welcome"] },
+  { "name": "Ferryman's Rest", "place": "Cape Morrow", "pricePerNight": 119, "sleeps": 3, "rating": 4.5, "reviews": 87, "has": ["Sea view", "Dogs welcome"] },
+  { "name": "Birch Loft", "place": "Mill Valley", "pricePerNight": 97, "sleeps": 2, "rating": 4.7, "reviews": 134, "has": ["Wifi"] },
+  { "name": "The Glasshouse", "place": "High Fell", "pricePerNight": 298, "sleeps": 4, "rating": 4.9, "reviews": 29, "has": ["Sauna", "Wifi", "Fireplace"] },
+  { "name": "Heron Cabin", "place": "Lake Arrel", "pricePerNight": 156, "sleeps": 5, "rating": 4.3, "reviews": 66, "has": ["Boat", "Dogs welcome"] },
+  { "name": "Orchard Room", "place": "Mill Valley", "pricePerNight": 74, "sleeps": 2, "rating": 4.2, "reviews": 148, "has": ["Wifi"] },
+  { "name": "Keeper's Lodge", "place": "High Fell", "pricePerNight": 184, "sleeps": 6, "rating": 4.6, "reviews": 73, "has": ["Dogs welcome", "Fireplace", "Wifi"] },
+  { "name": "Tide Cottage", "place": "Cape Morrow", "pricePerNight": 131, "sleeps": 4, "rating": 4.4, "reviews": 105, "has": ["Sea view", "Fireplace"] }
+ ]
+}
+</script>
+
+<script>
+/* ---------- drawings: 320 x 200, key things kept between x 92 and 228 so the tall phone crop still works ---------- */
+const DRAW = (() => {
+  const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+  const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`;
+  const S=(d,c,w=2,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+  const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+  const INK='#17302b',RED='#9b2d20',WHITE='#fbfaf5',LIT='#ffd98a',WOOD='#c98d54',DARK='#2c3f45';
+  const pine=(x,y,h,c)=>{const w=h*.24;return R(x-1.500,y-h*.12,3,h*.12,'#4a3a2c')+
+    P(`M${x} ${y-h}L${x+w*.62} ${y-h*.62}H${x+w*.3}L${x+w*.85} ${y-h*.36}H${x+w*.42}L${x+w} ${y-h*.1}H${x-w}L${x-w*.42} ${y-h*.36}H${x-w*.85}L${x-w*.3} ${y-h*.62}H${x-w*.62}Z`,c)};
+  const win=(x,y,w,h,c=LIT,f=WHITE)=>R(x-2,y-2,w+4,h+4,f)+R(x,y,w,h,c)+S(`M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}`,f,1.500);
+  const smoke=(x,y,c=WHITE)=>S(`M${x} ${y}c-5 -7 6 -10 2 -17s5 -10 3 -17`,c,5,'opacity=".8"');
+  const dog=(x,y,c='#6b4226')=>`<g transform="translate(${x} ${y})">`+P('M0 -11h15l4 -7 2 3h5v4l-5 2-2 4v11h-3v-8H5v8H2v-8z',c)+S('M1 -10c-4 -1 -5 -4 -4 -7',c,2.500)+'</g>';
+  const boat=(x,y,c=RED)=>P(`M${x-24} ${y}h48c-2 8 -7 12 -13 12h-22c-6 0 -11 -4 -13 -12z`,c)+R(x-24,y-2,48,3,WHITE)+S(`M${x-4} ${y-4}L${x+17} ${y+13}`,'#5c3d26',2.500)+S(`M${x-32} ${y+14}h14M${x-8} ${y+16}h26`,WHITE,1.800,'opacity=".7"');
+  const sauna=(x,y)=>S(`M${x+25} ${y-26}v-9`,DARK,3)+S(`M${x+25} ${y-40}c-4 -5 4 -8 1 -13`,WHITE,4,'opacity=".8"')+
+    `<rect x="${x}" y="${y-27}" width="34" height="25" rx="8" fill="${WOOD}"/>`+S(`M${x+8} ${y-27}v25M${x+26} ${y-27}v25`,DARK,2)+R(x+12,y-19,10,16,'#7c4f2a')+R(x+4,y-3,26,3,'#5c3d26');
+  const sheen=(c,y=[164,176,188])=>S(`M60 ${y[0]}h38M210 ${y[0]+3}h46M20 ${y[1]}h30M246 ${y[1]+4}h42M96 ${y[2]}h32M8 ${y[2]+3}h28`,c,1.800,'opacity=".6"');
+
+  const lake=(k)=>R(0,0,320,200,k.sky)+C(k.sun[0],k.sun[1],k.sun[2],k.sunc)+
+    P('M0 92C40 62 70 72 104 88S176 58 220 78 290 66 320 84V130H0Z',k.far)+P('M0 108C50 90 90 104 140 102S240 92 320 104V150H0Z',k.mid)+
+    R(0,150,320,50,k.water)+P('M0 134C60 126 240 126 320 136V153C220 160 90 158 0 153Z',k.bank)+sheen(k.shine);
+  const cape=(k)=>R(0,0,320,200,k.sky)+C(k.sun[0],k.sun[1],k.sun[2],k.sunc)+R(0,94,320,60,k.sea)+
+    S('M20 106h26M70 114h34M232 104h30M270 116h32M30 126h20M244 126h26',WHITE,1.800,'opacity=".55"')+
+    S('M22 66q6 -6 10 0q5 -6 10 0M262 74q5 -5 8 0q4 -5 8 0',k.gull||INK,2)+
+    P('M0 142C70 128 130 146 180 144S280 134 320 146V200H0Z',k.land)+P('M0 172C80 158 200 178 320 164V200H0Z',k.sand);
+  const valley=(k)=>R(0,0,320,200,k.sky)+C(k.sun[0],k.sun[1],k.sun[2],k.sunc)+
+    P('M0 84C60 50 110 60 170 84S280 62 320 78V200H0Z',k.a)+P('M0 118C70 84 130 100 200 112S290 96 320 102V200H0Z',k.b)+
+    S('M10 118c30 -12 52 -14 76 -12M6 127c30 -11 56 -13 82 -11M250 108c26 -5 44 -5 64 -3M246 117c28 -5 48 -5 70 -3',k.row,2)+
+    P('M0 146C90 134 220 138 320 148V200H0Z',k.c);
+  const fell=(k)=>R(0,0,320,200,k.sky)+C(k.sun[0],k.sun[1],k.sun[2],k.sunc)+
+    P('M0 110L46 56 78 84 128 28 172 78 206 50 262 98 292 74 320 96V200H0Z',k.a)+P('M128 28L146 49 136 54 128 47 118 56 110 48Z',WHITE)+P('M206 50L222 64 210 67 200 60 192 62Z',WHITE)+
+    P('M0 128L60 100 120 122 200 104 320 128V200H0Z',k.b)+P('M0 148C90 136 230 138 320 150V200H0Z',k.c)+
+    [[24,182],[58,170],[272,174],[300,188],[92,190],[236,190]].map(([x,y])=>P(`M${x-9} ${y}l4 -8 8 -1 6 9z`,k.rock)).join('');
+
+  return {
+  'Otter Bend': lake({sky:'#f6d9c0',sun:[236,58,20],sunc:'#fff1dc',far:'#a9b9b4',mid:'#5d8a7c',bank:'#3f6e58',water:'#7fb0b3',shine:'#fff1dc'})+
+    pine(66,140,62,'#1f4a3e')+pine(246,138,74,'#1f4a3e')+pine(270,142,54,'#2f6150')+
+    S('M106 142v20M134 142v20M170 142v20M206 142v20','#4a3a2c',4)+R(130,96,76,44,RED)+S('M142 98v40M154 98v40M178 98v40M194 98v40','#842518',1.500)+
+    P('M120 100L168 60 216 100Z',INK)+P('M136 97L168 70 200 97Z',RED)+C(168,86,6,LIT,`stroke="${WHITE}" stroke-width="2"`)+win(184,108,15,15)+R(150,106,20,34,WHITE)+R(153,109,14,31,'#5f8f86')+
+    sauna(92,139)+R(84,138,134,5,'#8a5d36')+boat(172,176,'#e0a83a'),
+
+  'The Long Barn': valley({sky:'#cfe5e8',sun:[262,36,16],sunc:'#fff6d8',a:'#a8c4a0',b:'#7fa76f',row:'#6a955c',c:'#5b8a52'})+
+    R(200,58,12,26,'#8d8a80')+smoke(206,54)+R(70,102,180,50,RED)+S('M82 104v46M94 104v46M106 104v46M118 104v46M130 104v46M190 104v46M202 104v46M214 104v46M226 104v46M238 104v46','#842518',1.500)+
+    P('M60 106L80 70H240L260 106Z',DARK)+S('M74 94h172M80 82h160','#445a60',1.500)+R(138,104,44,48,WHITE)+R(141,107,18,45,RED)+R(161,107,18,45,RED)+S('M142 108l16 43M158 108l-16 43M162 108l16 43M178 108l-16 43',WHITE,2.500)+
+    win(98,116,18,14)+win(204,116,18,14)+dog(196,172,'#3b2a1f'),
+
+  'Pine Nook': lake({sky:'#28455a',sun:[228,38,13],sunc:'#fdf3d3',far:'#22495a',mid:'#1d4148',bank:'#17352f',water:'#2d5a6b',shine:'#9fc3c9'})+
+    [[40,30],[84,18],[120,44],[270,24],[292,56],[186,20],[20,62]].map(([x,y])=>C(x,y,1.400,'#fdf3d3')).join('')+
+    pine(74,144,104,'#1c4a40')+pine(252,144,98,'#1c4a40')+pine(284,146,72,'#173e36')+pine(40,146,78,'#173e36')+
+    R(180,64,11,34,'#7d7b74')+smoke(186,60,'#c9d6d8')+P('M160 46L210 150H110Z','#5a2a20')+P('M160 66L200 150H120Z',WOOD)+P('M160 80L173 108H147Z',LIT)+S('M160 80v28',WOOD,2.500)+
+    R(151,118,18,32,'#5a2a20')+C(165,135,1.500,LIT)+win(133,124,10,13,LIT,'#7c4f2a')+win(177,124,10,13,LIT,'#7c4f2a')+
+    pine(104,154,62,'#2a6353')+pine(222,154,54,'#2a6353')+S('M148 164h24M152 172h18M156 180h10',LIT,2.500,'opacity=".75"'),
+
+  'Signal House': cape({sky:'#f2b99a',sun:[78,90,20],sunc:'#fde3b8',sea:'#4d7f96',land:'#6d8a5a',sand:'#4f7050',gull:'#5a4a55'})+
+    P('M168 50L320 20V74Z','#ffe9b0','opacity=".55"')+R(94,112,66,36,WHITE)+P('M86 114L102 88H160V114Z',RED)+win(106,122,13,13)+win(130,122,13,13)+
+    P('M150 150L155 62H183L188 150Z',WHITE)+P('M153.300 92L152 114H186L184.800 92Z',RED)+R(147,58,44,5,INK)+R(157,40,24,18,'#ffe08a')+S('M165 40v18M173 40v18',INK,2)+P('M153 41L169 26 185 41Z',RED)+
+    R(163,72,11,12,DARK)+R(161,130,16,20,DARK)+S('M196 152h36M200 146v10M212 146v10M224 146v10',WHITE,2.500),
+
+  'Stone Hut': fell({sky:'#d6e2ea',sun:[258,40,15],sunc:'#fffbe8',a:'#8f94ad',b:'#7b8a78',c:'#8b8f5e',rock:'#c3c0b4'})+
+    R(108,112,104,40,'#aaa69a')+S('M108 122h104M108 132h104M108 142h104M122 112v10M146 112v10M176 112v10M198 112v10M114 122v10M134 122v10M190 122v10M124 132v10M200 132v10M116 142v10M136 142v10M184 142v10','#87847a',1.800)+
+    P('M98 116C116 78 204 78 222 116Z','#5f8450')+S('M116 98l-2 -7M134 90l-1 -8M152 87l1 -8M172 87l2 -7M190 91l3 -7M206 101l4 -6','#5f8450',3)+
+    R(150,120,20,32,'#5c3d26')+R(146,116,28,5,'#87847a')+win(184,124,13,11)+win(121,124,13,11)+dog(180,174,'#f3efe4'),
+
+  "Ferryman's Rest": cape({sky:'#cbe4ea',sun:[60,40,15],sunc:'#fff6d8',sea:'#3f7f95',land:'#86a05f',sand:'#e3cf9e'})+
+    S('M204 146v16M228 146v18M252 146v18M276 146v16','#5c3d26',4)+R(188,140,110,6,'#a87446')+
+    R(116,104,78,46,'#e0a83a')+P('M106 107L122 76H188L204 107Z',DARK)+S('M114 96h82M120 86h70','#445a60',1.500)+R(146,114,18,36,'#1f5f74')+C(160,133,1.500,WHITE)+win(125,116,13,14,'#dff0f2')+win(173,116,13,14,'#dff0f2')+
+    S('M216 140v-42h14',INK,3)+P('M225 100h10l2 11h-14z','#c98d1f')+dog(118,174,'#3b2a1f'),
+
+  'Birch Loft': valley({sky:'#f7e6bd',sun:[72,44,18],sunc:'#fffbe8',a:'#c3cf94',b:'#96b56c',row:'#80a259',c:'#6c9554'})+
+    [[84,152,112],[104,158,124],[226,158,120],[246,150,104]].map(([x,y,h])=>C(x-9,y-h+16,17,'#8fb14f')+C(x+10,y-h+22,16,'#a5c25c')+C(x,y-h+2,15,'#b5cf6b')+R(x-3,y-h+10,6,h-10,WHITE)+S(`M${x-3} ${y-h+42}h3M${x+1} ${y-h+58}h2M${x-3} ${y-h+76}h4M${x} ${y-h+90}h3`,INK,2)).join('')+
+    S('M140 120v34M180 120v34',INK,4)+S('M140 152L180 124',INK,2)+R(130,72,60,50,'#d9a56b')+S('M130 84h60M130 96h60M130 108h60','#bd8850',1.500)+P('M122 74L198 54V64L122 84Z',INK)+win(138,90,18,18)+R(166,88,16,34,WHITE)+R(168,90,12,32,RED)+
+    S('M184 122L198 156M192 120L206 154M187 130l8 -3M191 139l8 -3M195 148l8 -3','#5c3d26',2.500),
+
+  'The Glasshouse': fell({sky:'#584f74',sun:[64,36,12],sunc:'#f6e3e6',a:'#453f63',b:'#3a4055',c:'#2c3f45',rock:'#5b6473'})+
+    R(196,58,7,36,INK)+smoke(200,54,'#d8cfe0')+R(98,98,126,52,'#ffc861')+R(98,98,126,20,'#ffdc93')+
+    R(190,98,18,52,INK)+R(193,126,12,14,'#ff8a3c')+S('M124 98v14',INK,1.500)+P('M116 118l4 -7h8l4 7z',RED)+R(110,136,34,5,'#7c4f2a')+S('M114 140v10M140 140v10','#7c4f2a',2.500)+R(152,132,30,12,'#b5503c')+R(152,124,6,20,'#b5503c')+
+    S('M98 98v52M119 98v52M140 98v52M161 98v52M182 98v52M224 98v52',INK,2.500)+R(88,91,146,8,INK)+R(88,149,146,5,'#8a8f9c')+
+    P('M100 156H222L240 176H84Z','#ffc861','opacity=".22"')+sauna(236,153),
+
+  'Heron Cabin': lake({sky:'#d3e8e4',sun:[84,40,15],sunc:'#fffbe8',far:'#9dbdb0',mid:'#6d9f82',bank:'#4c7f56',water:'#5f9fb0',shine:'#e8f6f5'})+
+    pine(56,142,66,'#2f6150')+pine(74,146,50,'#1f4a3e')+pine(268,142,70,'#2f6150')+
+    R(100,102,120,46,'#33695f')+P('M88 106L112 68H208L232 106Z','#5a2a20')+S('M98 94h124M106 81h108','#74392c',1.500)+R(151,114,20,34,WHITE)+R(154,117,14,31,'#e0a83a')+win(114,117,20,15)+win(186,117,20,15)+
+    S('M96 106v42M142 106v42M178 106v42M224 106v42',WHITE,3)+R(90,146,140,5,'#a87446')+S('M98 137h42M180 137h42',WHITE,2)+
+    dog(182,146,'#3b2a1f')+boat(196,178)+
+    S('M112 194v-14M117 194v-12','#c98d1f',2)+P('M100 178c6 -9 16 -9 22 -4l-3 6c-7 3 -14 2 -19 -2z','#6f8b9c')+S('M120 174c6 -6 -3 -10 2 -17',WHITE,3.500)+P('M120 157l3 -4 11 4 -11 1z','#c98d1f')+
+    S('M88 196v-22M94 196v-16M82 196v-14M132 196v-14','#33695f',2.500),
+
+  'Orchard Room': valley({sky:'#dcebf0',sun:[250,40,15],sunc:'#fff6d8',a:'#b6cfa6',b:'#92b87c',row:'#7ba566',c:'#79a55f'})+
+    [[50,142,.8],[272,142,.8],[92,154,1],[228,154,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">`+S('M0 0V-34M0 -18l-10 -12M0 -22l10 -12','#6b4a35',4.500)+C(-13,-42,15,'#f4c6cb')+C(13,-43,16,'#f7d8da')+C(0,-56,16,'#fbe9e8')+[[-16,-46],[8,-38],[16,-50],[-3,-60],[-6,-40]].map(([a,b])=>C(a,b,2.200,'#d9808d')).join('')+'</g>').join('')+
+    R(124,102,72,50,WHITE)+S('M124 112h72M124 122h72M124 132h72M124 142h72','#dcd9cd',1.500)+P('M116 104L204 84V94L116 114Z','#33695f')+win(133,120,26,20)+R(172,114,17,38,'#33695f')+C(176,134,1.500,WHITE)+
+    [[108,182],[150,176],[206,184],[130,190],[186,172],[70,178],[250,180]].map(([x,y])=>C(x,y,2,'#fbe9e8')).join(''),
+
+  "Keeper's Lodge": fell({sky:'#f0d6b6',sun:[272,52,17],sunc:'#fff4dc',a:'#a08c98',b:'#7d7a6c',c:'#a07a4a',rock:'#d2c6b0'})+
+    R(190,56,14,34,'#8d8a80')+smoke(197,52)+R(140,100,92,52,'#244f42')+P('M130 104L150 72H224L242 104Z',DARK)+S('M146 92h90M154 82h76','#445a60',1.500)+
+    P('M92 152V100L124 64 156 100V152Z','#2f6150')+P('M84 104L124 56 164 104 157 108 124 69 91 108Z',DARK)+win(116,86,16,14)+win(102,120,14,16)+win(132,120,14,16)+
+    R(172,116,18,36,WHITE)+R(174,118,14,34,RED)+win(202,118,18,15)+dog(190,174,'#3b2a1f'),
+
+  'Tide Cottage': cape({sky:'#bfe0e6',sun:[256,36,15],sunc:'#fffbe8',sea:'#2f8796',land:'#9db06c',sand:'#ecd9ac'})+
+    R(188,58,14,26,WHITE)+R(186,56,18,5,'#87847a')+smoke(195,52)+R(106,102,108,48,WHITE)+P('M94 107C102 90 108 78 116 74H204C212 78 218 90 226 107Z','#c9a052')+S('M108 98l4 -14M124 100l2 -18M142 101v-18M160 101v-18M178 101v-18M196 100l-2 -18M212 98l-4 -14','#a88239',1.800)+
+    R(150,114,20,36,'#1f5f8a')+C(166,133,1.500,WHITE)+win(120,116,17,15,'#dff0f2','#1f5f8a')+win(183,116,17,15,'#dff0f2','#1f5f8a')+
+    [[100,176],[216,172],[60,166],[262,168],[138,186]].map(([x,y])=>S(`M${x} ${y}l-5 -12M${x+3} ${y}v-15M${x+6} ${y}l5 -11`,'#7a9152',2.200)).join('')
+  };
+})();
+
+/* ---------- data ---------- */
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const {nights, guests} = DATA.search;
+const slug = s => s.toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-');
+const CABINS = DATA.cabins.map(c => ({...c, id:slug(c.name), total:c.pricePerNight*nights}));
+const byId = Object.fromEntries(CABINS.map(c => [c.id,c]));
+const PLACES = [...new Set(CABINS.map(c => c.place))].sort();
+const HAS = [...new Set(CABINS.flatMap(c => c.has))].sort();
+const TOTALS = CABINS.map(c => c.total);
+const LO = Math.ceil(Math.min(...TOTALS)/10)*10, HI = Math.ceil(Math.max(...TOTALS)/10)*10;
+const MAX_COMPARE = 3;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
+const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:DATA.currency,maximumFractionDigits:0}).format(n);
+const cabins = n => `${n} ${n===1?'cabin':'cabins'}`;
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const art = c => `<svg class="art" aria-hidden="true"><use href="#d-${c.id}" width="100%" height="100%"/></svg>`;
+const day = (d,o) => new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',...o});
+const D = {weekday:'short',month:'short',day:'numeric'};
+const longDates = `${day(DATA.search.from,D)} to ${day(DATA.search.to,D)}`;
+const sameMonth = DATA.search.from.slice(0,7)===DATA.search.to.slice(0,7);
+const shortDates = `${day(DATA.search.from,{month:'short',day:'numeric'})}–${day(DATA.search.to,sameMonth?{day:'numeric'}:{month:'short',day:'numeric'})}`;
+const rating = c => `<span class="rate"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="sr">Rated </span>${c.rating.toFixed(1)} <small>(${c.reviews}<span class="sr"> reviews</span>)</small></span>`;
+
+$('sprite').insertAdjacentHTML('beforeend', CABINS.map(c =>
+  `<symbol id="d-${c.id}" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">${DRAW[c.name]||''}</symbol>`).join(''));
+$('trip').innerHTML = `<span class="narrow">${shortDates}<span class="ppl"> · ${guests} people</span></span><span class="wide">${longDates} · ${nights} nights</span>`;
+
+/* ---------- state, kept in the address so Back, reload and shared links work ---------- */
+const S = {place:new Set(), has:new Set(), max:HI, sort:'small', compare:[], pick:null, view:null};
+const VIEWS = ['filters','compare','pick'];
+
+function readURL(){
+  const q = new URLSearchParams(location.hash.slice(1));
+  const list = k => (q.get(k)||'').split(',').filter(Boolean);
+  S.place = new Set(PLACES.filter(p => list('place').includes(slug(p))));
+  S.has = new Set(HAS.filter(h => list('has').includes(slug(h))));
+  const m = Number(q.get('max'));
+  S.max = m>=LO && m<HI ? m : HI;
+  S.sort = ['small','price','rating'].includes(q.get('sort')) ? q.get('sort') : 'small';
+  S.compare = [...new Set(list('compare'))].filter(i => byId[i]).slice(0,MAX_COMPARE);
+  S.pick = byId[q.get('pick')] ? q.get('pick') : null;
+  S.view = validView(q.get('view'));
+}
+function validView(v){
+  if(v==='compare' && S.compare.length<2) return null;
+  if(v==='pick' && !S.pick) return null;
+  if(v==='filters' && wide.matches) return null;
+  return VIEWS.includes(v) ? v : null;
+}
+function url(){
+  const q = [];
+  if(S.place.size) q.push('place='+[...S.place].map(slug));
+  if(S.has.size) q.push('has='+[...S.has].map(slug));
+  if(S.max<HI) q.push('max='+S.max);
+  if(S.sort!=='small') q.push('sort='+S.sort);
+  if(S.compare.length) q.push('compare='+S.compare);
+  if(S.pick) q.push('pick='+S.pick);
+  if(S.view) q.push('view='+S.view);
+  return q.length ? '#'+q.join('&') : location.pathname+location.search;
+}
+const save = () => history.replaceState({app:1, opened:!!history.state?.opened}, '', url());
+function openView(v){ S.view=v; history.pushState({app:1,opened:true},'',url()); render(); }
+function closeView(){
+  if(!S.view) return;
+  if(history.state?.opened) history.back();
+  else { S.view=null; save(); render(); }
+}
+addEventListener('popstate', e => {
+  if(e.state?.app){                       // our own Back/Forward: change the view, keep the choices
+    S.view = validView(new URLSearchParams(location.hash.slice(1)).get('view'));
+  } else readURL();                       // a hand-edited or pasted address
+  save(); render();
+});
+
+/* ---------- filtering ---------- */
+const fits = (c, f=S) => (!f.place.size || f.place.has(c.place)) && [...f.has].every(h => c.has.includes(h)) && c.total<=f.max;
+const countWith = over => CABINS.filter(c => fits(c,{...S,...over})).length;
+const without = (set,v) => new Set([...set].filter(x => x!==v));
+const SORT = {
+  small:(a,b) => a.sleeps-b.sleeps || b.rating-a.rating || a.total-b.total,
+  price:(a,b) => a.total-b.total || b.rating-a.rating,
+  rating:(a,b) => b.rating-a.rating || b.reviews-a.reviews
+};
+function active(){
+  return [
+    ...[...S.place].map(p => ({kind:'place',v:p,label:p,n:countWith({place:without(S.place,p)})})),
+    ...[...S.has].map(h => ({kind:'has',v:h,label:h,n:countWith({has:without(S.has,h)})})),
+    ...(S.max<HI ? [{kind:'max',v:'',label:`Up to ${money(S.max)}`,n:countWith({max:HI})}] : [])
+  ];
+}
+
+/* ---------- static parts, built once ---------- */
+const opt = (kind,v) => `<label class="opt"><input type="checkbox" name="${kind}" value="${esc(v)}"><span class="box">${icon('check')}</span>${esc(v)}<span class="n"></span></label>`;
+const spot = t => { const p=Math.max(0,(t-LO)/(HI-LO)); return `calc(13px + ${p.toFixed(4)}*(100% - 26px))`; };
+$('filters').innerHTML = `
+  <fieldset><legend>Where</legend><div class="opts">${PLACES.map(p => opt('place',p)).join('')}</div></fieldset>
+  <fieldset><legend>Must have</legend><div class="opts">${HAS.map(h => opt('has',h)).join('')}</div></fieldset>
+  <fieldset><label class="flabel" for="max"><span>Price, ${nights} nights</span><output id="maxOut" for="max"></output></label>
+    <div class="ticks" id="ticks" aria-hidden="true">${CABINS.map(c => `<i data-id="${c.id}" style="left:${spot(c.total)}"></i>`).join('')}</div>
+    <input type="range" id="max" min="${LO}" max="${HI}" step="10"></fieldset>`;
+
+$('grid').innerHTML = CABINS.map(c => `<li class="cabin" id="c-${c.id}">
+  <div class="pic">${art(c)}</div>
+  <div class="info">
+    <div class="head"><h2>${esc(c.name)}</h2>${rating(c)}</div>
+    <p class="sub">${esc(c.place)}, sleeps ${c.sleeps}</p>
+    <p class="has">${esc(c.has.map((h,i) => i ? h.toLowerCase() : h).join(', '))}</p>
+    <p class="price"><b>${money(c.total)}</b> for ${nights} nights</p>
+    <p class="price" style="margin:0">${money(c.pricePerNight)} a night</p>
+    <div class="act">
+      <button class="btn cmp" type="button" data-do="toggle" data-id="${c.id}" aria-pressed="false" aria-label="Compare ${esc(c.name)}"><span class="box">${icon('check')}</span>Compare</button>
+      <button class="btn main" type="button" data-do="pick" data-id="${c.id}" aria-label="Choose ${esc(c.name)}">Choose</button>
+    </div>
+  </div></li>`).join('');
+
+/* ---------- render ---------- */
+const wide = matchMedia('(min-width:1000px)');
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let trayMsg = '', order = '';
+
+function placeFilters(){ (wide.matches ? $('side') : $('sheet')).prepend($('filters')); }
+wide.addEventListener('change', () => { placeFilters(); if(wide.matches && S.view==='filters') closeView(); });
+
+function renderList(){
+  const list = CABINS.filter(c => fits(c)).sort(SORT[S.sort]);
+  const key = list.map(c => c.id).join();
+  if(key!==order){
+    const lis = CABINS.map(c => $('c-'+c.id));
+    const move = order && !calm.matches && !S.view;
+    const was = move ? new Map(lis.filter(l => !l.hidden).map(l => [l,l.getBoundingClientRect()])) : new Map();
+    const shown = new Set(list.map(c => c.id));
+    lis.forEach(l => l.hidden = !shown.has(l.id.slice(2)));
+    const focus = document.activeElement;
+    list.forEach(c => $('grid').append($('c-'+c.id)));
+    if(focus && focus!==document.activeElement && focus.isConnected) focus.focus({preventScroll:true});
+    was.forEach((r,l) => { if(l.hidden) return; const n=l.getBoundingClientRect(), x=r.left-n.left, y=r.top-n.top;
+      if(x||y) l.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.3,1)'}); });
+    order = key || ' ';
+  }
+  const on = active(), n = list.length, all = CABINS.length;
+  $('count').innerHTML = n===all ? cabins(n) : `${n}<span class="wide"> of ${all}</span> ${n===1 && !wide.matches ? 'cabin' : 'cabins'}`;
+  $('badge').hidden = !on.length; $('badge').textContent = on.length;
+  $('show').textContent = n ? `Show ${cabins(n)}` : 'No cabins match';
+  document.querySelectorAll('[data-do=clear]').forEach(b => { if(b.classList.contains('clear-side')) b.hidden=!on.length; else b.disabled=false; });
+
+  const drop = (a,html) => `<button class="${html?'btn':'chip'}" type="button" data-do="drop" data-kind="${a.kind}" data-v="${esc(a.v)}" ${html?'':`aria-label="Remove filter: ${esc(a.label)}"`}>${html||`<span>${esc(a.label)}${icon('x')}</span>`}</button>`;
+  $('chips').hidden = !on.length || !n;
+  $('chips').innerHTML = on.map(a => drop(a)).join('');
+  $('none').hidden = !!n;
+  if(!n){
+    const help = on.filter(a => a.n);
+    $('none').innerHTML = `<h2>No cabin has all of that</h2><p>${help.length ? 'Change one thing to see some:' : 'These filters rule each other out.'}</p><div>${
+      help.map(a => drop(a,`${a.kind==='max'?'At any price':'Without '+esc(a.kind==='place'?a.label:a.label.toLowerCase())}: ${cabins(a.n)}`)).join('')}<button class="btn main" type="button" data-do="clear">Clear filters</button></div>`;
+  }
+}
+
+function renderFilters(){
+  document.querySelectorAll('#filters input[type=checkbox]').forEach(i => {
+    const set = S[i.name]; i.checked = set.has(i.value);
+    const n = i.name==='place' ? countWith({place:new Set([i.value])}) : countWith({has:new Set([...S.has,i.value])});
+    i.closest('.opt').querySelector('.n').textContent = n;
+    i.disabled = !n && !i.checked;
+  });
+  const r = $('max'); r.value = S.max;
+  r.style.setProperty('--at', (S.max-LO)/(HI-LO)*100+'%');
+  const label = S.max>=HI ? 'any price' : `up to ${money(S.max)}`;
+  $('maxOut').textContent = label; r.setAttribute('aria-valuetext', label);
+  document.querySelectorAll('#ticks i').forEach(t => t.classList.toggle('on', byId[t.dataset.id].total<=S.max));
+}
+
+function renderTray(){
+  const t = $('tray'), n = S.compare.length;
+  CABINS.forEach(c => { const on=S.compare.includes(c.id), li=$('c-'+c.id);
+    li.classList.toggle('in-compare',on); li.querySelector('.cmp').setAttribute('aria-pressed',on); });
+  t.hidden = !n;
+  if(n){
+    t.innerHTML = `${trayMsg?`<p class="msg" role="status">${esc(trayMsg)}</p>`:''}<div class="tray-in"><div class="slots">${
+      S.compare.map(i => `<button class="slot" type="button" data-do="toggle" data-id="${i}" aria-label="Remove ${esc(byId[i].name)} from compare"><span class="thumb">${art(byId[i])}</span><span class="x">${icon('x')}</span><b>${esc(byId[i].name)}</b></button>`).join('')}${
+      '<span class="empty"></span>'.repeat(MAX_COMPARE-n)}</div>${
+      n<2 ? '<p class="hint">Add one more to compare</p>' : `<button class="btn" type="button" data-do="compare" style="color:var(--ink)">Compare ${n} cabins</button>`}</div>`;
+  }
+  document.documentElement.style.setProperty('--tray', n ? t.offsetHeight+'px' : '0px');
+}
+
+function renderCompare(){
+  const cs = S.compare.map(i => byId[i]);
+  if(cs.length<2) return;
+  $('d-compare').style.setProperty('--n',cs.length);
+  const low = Math.min(...cs.map(c => c.total)), top = Math.max(...cs.map(c => c.rating));
+  const spread = new Set(cs.map(c => c.total)).size>1, rspread = new Set(cs.map(c => c.rating)).size>1;
+  const row = (label,f,cls='') => `<tr role="row"><th role="rowheader" scope="row">${label}</th>${cs.map(c => `<td role="cell" class="${cls}">${f(c)}</td>`).join('')}</tr>`;
+  $('compare').innerHTML = `<table class="ct" role="table" aria-labelledby="t-compare"><tbody role="rowgroup">
+    <tr class="pics" aria-hidden="true"><td class="wide" style="height:auto"></td>${cs.map(c => `<td>${art(c)}</td>`).join('')}</tr>
+    <tr class="names" role="row"><td class="wide" role="cell"></td>${cs.map(c => `<th role="columnheader" scope="col">${esc(c.name)}<button class="btn main" type="button" data-do="pick" data-id="${c.id}" aria-label="Choose ${esc(c.name)}">Choose</button></th>`).join('')}</tr>
+    ${row(`Price for ${nights} nights`, c => `<b>${money(c.total)}</b>${!spread?'':c.total===low?'<small class="best">Lowest</small>':`<small>${money(c.total-low)} more</small>`}`,'pr')}
+    ${row('Rating', c => `${rating(c)}${rspread&&c.rating===top?'<small class="best">Highest</small>':''}`)}
+    ${row('Where', c => esc(c.place))}
+    ${row('Sleeps', c => c.sleeps)}
+    ${HAS.filter(h => cs.some(c => c.has.includes(h))).map(h => row(esc(h), c => c.has.includes(h) ? `<span class="yn yes">${icon('check')}Yes</span>` : `<span class="yn no">${icon('dash')}No</span>`)).join('')}
+    <tr role="row"><td class="wide" role="cell"></td>${cs.map(c => `<td role="cell"><button class="btn plain" type="button" data-do="toggle" data-id="${c.id}" aria-label="Remove ${esc(c.name)} from compare">Remove</button></td>`).join('')}</tr>
+  </tbody></table>`;
+}
+
+function renderPick(){
+  const c = byId[S.pick];
+  CABINS.forEach(x => { const b=$('c-'+x.id).querySelector('[data-do=pick]'), on=x===c;
+    b.innerHTML = on ? icon('check')+'Chosen' : 'Choose'; b.setAttribute('aria-label',(on?'Chosen: ':'Choose ')+x.name); });
+  $('picked').hidden = !c;
+  if(!c) return;
+  $('picked').innerHTML = `<p>Your choice: <b>${esc(c.name)}</b>, ${money(c.total)}</p><button class="btn" type="button" data-do="showpick">View</button>`;
+  $('t-pick').textContent = `You chose ${c.name}`;
+  $('pick').innerHTML = `<div class="hero">${art(c)}</div>
+    <dl class="sum">
+      <div><dt>Where</dt><dd>${esc(c.place)}</dd></div>
+      <div><dt>When</dt><dd>${longDates}</dd></div>
+      <div><dt>Who</dt><dd>${guests} people (sleeps ${c.sleeps})</dd></div>
+      <div><dt>Has</dt><dd>${esc(c.has.map((h,i) => i ? h.toLowerCase() : h).join(', '))}</dd></div>
+      <div class="tot"><dt>${nights} nights at ${money(c.pricePerNight)}</dt><dd>${money(c.total)}</dd></div>
+    </dl><p class="note">Nothing is booked or paid yet.</p>`;
+}
+
+let pinned = null;
+function lock(on){
+  if(on===(pinned!==null)) return;
+  const b = document.body.style;
+  if(on){ pinned = scrollY;
+    if(wide.matches){ const w=innerWidth-document.documentElement.clientWidth+'px'; document.documentElement.style.setProperty('--sb',w); b.paddingRight=w; document.documentElement.style.overflow='hidden'; }
+    else Object.assign(b,{position:'fixed',top:-pinned+'px',left:0,right:0});
+  } else { document.documentElement.style.overflow=''; document.documentElement.style.removeProperty('--sb'); Object.assign(b,{paddingRight:'',position:'',top:'',left:'',right:''});
+    scrollTo({top:pinned,behavior:'instant'}); pinned=null; }
+}
+function syncViews(){
+  if(S.view) lock(true);
+  VIEWS.forEach(v => { const d=$('d-'+v); if(d.open && S.view!==v) d.close(); });
+  if(!S.view) lock(false);
+  VIEWS.forEach(v => { const d=$('d-'+v); if(!d.open && S.view===v){ d.showModal(); d.querySelector('.dbody').scrollTop=0; } });
+}
+function render(){ $('sort').value=S.sort; renderFilters(); renderList(); renderTray(); renderCompare(); renderPick(); syncViews(); }
+function change(){ save(); render(); }
+
+/* ---------- actions ---------- */
+const DO = {
+  filters(){ openView('filters'); },
+  compare(){ trayMsg=''; openView('compare'); },
+  showpick(){ openView('pick'); },
+  close(){ closeView(); },
+  clear(){ S.place.clear(); S.has.clear(); S.max=HI; change(); },
+  drop(b){ const {kind,v}=b.dataset; if(kind==='max') S.max=HI; else S[kind].delete(v); change(); },
+  toggle(b){
+    const id=b.dataset.id, at=S.compare.indexOf(id); trayMsg='';
+    if(at>=0) S.compare.splice(at,1);
+    else if(S.compare.length<MAX_COMPARE) S.compare.push(id);
+    else trayMsg=`You can compare ${MAX_COMPARE}. Remove one to add ${byId[id].name}.`;
+    if(S.view==='compare' && S.compare.length<2){ renderTray(); closeView(); return; }
+    change();
+  },
+  pick(b){ S.pick=b.dataset.id; save(); $('copy').textContent='Copy link to share'; openView('pick'); },
+  unpick(){ S.pick=null; if(history.state?.opened){ renderPick(); history.back(); } else { S.view=null; change(); } },
+  async copy(b){
+    const v=S.view; S.view=null; const link=new URL(url(),location.href).href; S.view=v;
+    let ok=true;
+    try{ await navigator.clipboard.writeText(link); }
+    catch{ const t=document.createElement('textarea'); t.value=link; $('d-pick').append(t); t.select(); ok=document.execCommand('copy'); t.remove(); b.focus(); }
+    b.textContent = ok ? 'Link copied' : 'Copy the address above instead';
+  }
+};
+document.addEventListener('click', e => { const b=e.target.closest('[data-do]'); if(b) DO[b.dataset.do](b); });
+$('filters').addEventListener('submit', e => e.preventDefault());
+$('filters').addEventListener('input', e => {
+  const t=e.target;
+  if(t.id==='max') S.max=Number(t.value);
+  else t.checked ? S[t.name].add(t.value) : S[t.name].delete(t.value);
+  change();
+});
+$('sort').addEventListener('change', e => { S.sort=e.target.value; change(); });
+VIEWS.forEach(v => { const d=$('d-'+v);
+  d.addEventListener('cancel', e => { e.preventDefault(); closeView(); });
+  d.addEventListener('close', () => { if(S.view===v && !d.open) closeView(); });
+  d.addEventListener('click', e => { if(e.target===d) closeView(); });
+});
+addEventListener('resize', () => { if(S.compare.length) renderTray(); });
+
+placeFilters(); readURL(); save(); render();
+</script>
+</body>
+</html>

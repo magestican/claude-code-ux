@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#234a33">
+<title>Checkout | Fern &amp; Field</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --fern: #234a33;
+  --fern-hover: #1a3827;
+  --leaf: #a9c78f;
+  --ink: #1c2620;
+  --muted: #526057;
+  --line: #d3dbd0;
+  --field-line: #7d8a81;
+  --panel: #e8eee3;
+  --selected: #f1f6ed;
+  --error: #a62b17;
+  --radius: 8px;
+  --gutter: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 400 16px/1.5 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+h1, h2, p, ul, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul { list-style: none; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+h2, legend { font-size: 20px; line-height: 1.3; font-weight: 600; }
+button, input, select { font: inherit; color: inherit; }
+button, summary, label.option, label.check { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #4c8a5f; outline-offset: 2px; }
+.money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Header */
+.top { background: var(--fern); color: #fff; }
+.wordmark {
+  display: flex; align-items: center; gap: 10px;
+  max-width: 1080px; margin: 0 auto; padding: 14px var(--gutter);
+  font-size: 20px; font-weight: 600;
+}
+.wordmark svg { width: 24px; height: 28px; stroke: var(--leaf); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* Phone only: what is in the basket, before the form starts */
+.peek { background: var(--panel); }
+.peek summary {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 52px; padding: 0 var(--gutter);
+  cursor: pointer; list-style: none;
+}
+.peek summary::-webkit-details-marker { display: none; }
+.peek summary:focus-visible { outline-offset: -3px; }
+.peek summary svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.peek[open] summary svg { transform: rotate(180deg); }
+.peek summary .money { margin-left: auto; font-weight: 600; }
+.peek ul { padding: 4px var(--gutter) 20px; }
+
+/* Layout */
+.layout { display: block; }
+.fields { padding: 28px var(--gutter) 36px; }
+.group { margin-top: 36px; }
+h1 + .group { margin-top: 24px; }
+.group > h2, .group legend { margin-bottom: 16px; }
+
+/* Fields */
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 12px; }
+.field { grid-column: 1 / -1; min-width: 0; }
+.field.half { grid-column: span 3; }
+.field label { display: block; margin-bottom: 6px; font-weight: 500; }
+.optional { color: var(--muted); font-weight: 400; }
+.field input, .field select {
+  display: block; width: 100%; height: 50px; padding: 0 14px;
+  background-color: #fff;
+  border: 1px solid var(--field-line); border-radius: var(--radius);
+}
+.field select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 34px; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231c2620' stroke-width='1.8'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-size: 12px; background-position: right 13px center;
+}
+.field input:focus, .field select:focus { border-color: var(--fern); outline: 2px solid var(--fern); outline-offset: 0; }
+.field [aria-invalid="true"] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+.field [aria-invalid="true"]:focus { border-color: var(--error); outline-color: var(--error); }
+.hint, .error { margin-top: 6px; font-size: 14px; line-height: 1.4; }
+.hint { color: var(--muted); }
+.error { color: var(--error); font-weight: 500; }
+.error:empty { display: none; }
+.has-brand { position: relative; }
+.has-brand input { padding-right: 108px; }
+.brand { position: absolute; right: 14px; top: 0; line-height: 50px; font-size: 14px; font-weight: 600; color: var(--fern); pointer-events: none; }
+
+/* Delivery options */
+.options { border: 1px solid var(--field-line); border-radius: var(--radius); overflow: hidden; }
+.option {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 68px; padding: 10px 16px; cursor: pointer;
+}
+.option + .option { border-top: 1px solid var(--line); }
+.option:has(input:checked) { background: var(--selected); }
+.option:has(input:focus-visible) { outline: 3px solid #4c8a5f; outline-offset: -3px; }
+.option input:focus-visible { outline: none; }
+.option input, .check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--fern); }
+.option b { display: block; font-weight: 600; }
+.option small { display: block; font-size: 15px; color: var(--muted); }
+.option .money { margin-left: auto; font-weight: 600; }
+
+.check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; cursor: pointer; }
+.billing { margin-top: 8px; }
+
+/* Order summary */
+.panel { background: var(--panel); padding: 28px var(--gutter); }
+.panel h2 { margin-bottom: 8px; }
+.item { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.item svg { flex: none; width: 60px; height: 60px; background: #fff; border-radius: var(--radius); }
+.item .what { flex: 1; min-width: 0; line-height: 1.35; }
+.item small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+
+.promo { margin-top: 10px; }
+.link {
+  min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--fern); font-weight: 500; text-decoration: underline; text-underline-offset: 3px;
+}
+.link:hover { text-decoration-thickness: 2px; }
+.promo-row { display: flex; gap: 8px; }
+.promo-row input { flex: 1; min-width: 0; text-transform: uppercase; }
+.promo-row button {
+  flex: none; padding: 0 20px; cursor: pointer; font-weight: 600; color: var(--fern);
+  background: transparent; border: 1px solid var(--fern); border-radius: var(--radius);
+}
+.promo-row button:hover { background: #fff; }
+.applied { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.totals { margin-top: 12px; padding-top: 14px; border-top: 1px solid #c3cfbd; }
+.totals div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.totals .total { align-items: baseline; margin-top: 6px; font-size: 22px; font-weight: 600; }
+.returns { margin-top: 12px; color: var(--muted); font-size: 15px; }
+
+/* Pay */
+.pay { padding: 24px var(--gutter) 40px; }
+.pay button {
+  width: 100%; min-height: 56px; padding: 12px 20px; cursor: pointer;
+  color: #fff; background: var(--fern); border: 0; border-radius: var(--radius);
+  font-size: 18px; font-weight: 600;
+}
+.pay button:hover { background: var(--fern-hover); }
+.pay button:active { transform: translateY(1px); }
+.pay .error { margin: 0 0 12px; font-size: 16px; }
+
+/* Confirmation */
+.done dl { margin-top: 28px; border-top: 1px solid var(--line); }
+.done dl div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.done dt { color: var(--muted); font-size: 15px; }
+.done dd { overflow-wrap: anywhere; white-space: pre-line; }
+.done h1:focus { outline: none; }
+
+@media (min-width: 560px) {
+  .field.third { grid-column: span 2; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  :root { --gutter: max(28px, calc((100vw - 600px) / 2)); }
+}
+@media (min-width: 900px) {
+  :root { --gutter: 40px; }
+  .peek { display: none; }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    grid-template-rows: auto 1fr;
+    min-height: calc(100vh - 56px);
+    /* The right-hand panel runs to the edge of the window. */
+    padding-left: max(0px, calc((100vw - 1080px) / 2));
+    background: #fff;
+  }
+  .fields { grid-area: 1 / 1; padding: 40px 56px 0 var(--gutter); }
+  .pay { grid-area: 2 / 1; padding: 32px 56px 64px var(--gutter); }
+  .panel { grid-area: 1 / 2 / span 2; padding: 0 var(--gutter); box-shadow: 0 0 0 100vmax var(--panel); clip-path: inset(0 -100vmax 0 0); }
+  .panel-inner { position: sticky; top: 0; padding: 44px 0 32px; }
+  .done dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
+  .done dt { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wordmark">
+    <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 27V3M12 9l5-4M12 9L7 5M12 15l7-5M12 15l-7-5M12 21l8-5M12 21l-8-5"/></svg>
+    <span id="store"></span>
+  </div>
+</header>
+
+<details class="peek" id="peek">
+  <summary>
+    <span id="peek-count"></span>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+    <span class="money" data-total></span>
+  </summary>
+  <ul data-items></ul>
+</details>
+
+<main>
+<form class="layout" id="checkout" novalidate>
+
+  <div class="fields" id="fields">
+    <h1>Checkout</h1>
+
+    <section class="group" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contact</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span class="optional">(optional)</span></label>
+          <input id="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint phone-error">
+          <p class="hint" id="phone-hint">In case there is a problem with the delivery</p>
+          <p class="error" id="phone-error"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="h-address">
+      <h2 id="h-address">Delivery address</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="shipping name" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="street">Street address</label>
+          <input id="street" autocomplete="shipping address-line1" required aria-describedby="street-error">
+          <p class="error" id="street-error"></p>
+        </div>
+        <div class="field">
+          <label for="unit">Apartment, suite or unit <span class="optional">(optional)</span></label>
+          <input id="unit" autocomplete="shipping address-line2">
+        </div>
+        <div class="field third">
+          <label for="city">City</label>
+          <input id="city" autocomplete="shipping address-level2" required aria-describedby="city-error">
+          <p class="error" id="city-error"></p>
+        </div>
+        <div class="field half third">
+          <label for="state">State</label>
+          <select id="state" autocomplete="shipping address-level1" required aria-describedby="state-error"></select>
+          <p class="error" id="state-error"></p>
+        </div>
+        <div class="field half third">
+          <label for="zip">ZIP code</label>
+          <input id="zip" inputmode="numeric" autocomplete="shipping postal-code" required aria-describedby="zip-error">
+          <p class="error" id="zip-error"></p>
+        </div>
+      </div>
+    </section>
+
+    <fieldset class="group">
+      <legend>Delivery option</legend>
+      <div class="options" id="options"></div>
+    </fieldset>
+
+    <section class="group" aria-labelledby="h-card">
+      <h2 id="h-card">Card payment</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="card">Card number</label>
+          <div class="has-brand">
+            <input id="card" inputmode="numeric" autocomplete="cc-number" required aria-describedby="card-error">
+            <span class="brand" id="brand"></span>
+          </div>
+          <p class="error" id="card-error"></p>
+        </div>
+        <div class="field half">
+          <label for="expiry">Expiry date</label>
+          <input id="expiry" inputmode="numeric" autocomplete="cc-exp" required aria-describedby="expiry-hint expiry-error">
+          <p class="hint" id="expiry-hint">MM / YY</p>
+          <p class="error" id="expiry-error"></p>
+        </div>
+        <div class="field half">
+          <label for="cvc">Security code</label>
+          <input id="cvc" inputmode="numeric" autocomplete="cc-csc" required aria-describedby="cvc-hint cvc-error">
+          <p class="hint" id="cvc-hint">3 digits on the back</p>
+          <p class="error" id="cvc-error"></p>
+        </div>
+        <div class="field">
+          <label for="cardname">Name on card</label>
+          <input id="cardname" autocomplete="cc-name" required aria-describedby="cardname-error">
+          <p class="error" id="cardname-error"></p>
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="same" checked aria-controls="billing">
+        <span>Billing address is the same as delivery</span>
+      </label>
+      <div class="grid billing" id="billing" role="group" aria-label="Billing address" hidden>
+        <div class="field">
+          <label for="bstreet">Billing street address</label>
+          <input id="bstreet" autocomplete="billing address-line1" required aria-describedby="bstreet-error">
+          <p class="error" id="bstreet-error"></p>
+        </div>
+        <div class="field">
+          <label for="bunit">Apartment, suite or unit <span class="optional">(optional)</span></label>
+          <input id="bunit" autocomplete="billing address-line2">
+        </div>
+        <div class="field third">
+          <label for="bcity">City</label>
+          <input id="bcity" autocomplete="billing address-level2" required aria-describedby="bcity-error">
+          <p class="error" id="bcity-error"></p>
+        </div>
+        <div class="field half third">
+          <label for="bstate">State</label>
+          <select id="bstate" autocomplete="billing address-level1" required aria-describedby="bstate-error"></select>
+          <p class="error" id="bstate-error"></p>
+        </div>
+        <div class="field half third">
+          <label for="bzip">ZIP code</label>
+          <input id="bzip" inputmode="numeric" autocomplete="billing postal-code" required aria-describedby="bzip-error">
+          <p class="error" id="bzip-error"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="panel" aria-labelledby="h-summary">
+    <div class="panel-inner">
+      <h2 id="h-summary">Order summary</h2>
+      <ul data-items></ul>
+
+      <div class="promo" id="promo">
+        <button type="button" class="link" id="promo-open" aria-expanded="false" aria-controls="promo-form">Add a promo code</button>
+        <div class="field" id="promo-form" hidden>
+          <label for="code">Promo code</label>
+          <div class="promo-row">
+            <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-error">
+            <button type="button" id="promo-apply">Apply</button>
+          </div>
+          <p class="error" id="code-error" role="alert"></p>
+        </div>
+        <div class="applied" id="promo-applied" hidden>
+          <span id="promo-text" role="status"></span>
+          <button type="button" class="link" id="promo-remove">Remove</button>
+        </div>
+      </div>
+
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd class="money" id="subtotal"></dd></div>
+        <div id="discount-row" hidden><dt>Promo code</dt><dd class="money" id="discount"></dd></div>
+        <div><dt id="delivery-label"></dt><dd class="money" id="delivery-price"></dd></div>
+        <div class="total"><dt>Total</dt><dd class="money" data-total></dd></div>
+      </dl>
+      <p class="returns" id="returns"></p>
+    </div>
+  </aside>
+
+  <div class="pay" id="pay">
+    <p class="error" id="form-error"></p>
+    <button type="submit">Pay <span class="money" data-total></span></button>
+  </div>
+</form>
+</main>
+
+<!-- Copy of basket.json. Everything priced or named on the page is read from here. -->
+<script type="application/json" id="basket">
+{ "store": "Fern & Field",
+ "currency": "USD",
+ "items": [
+  { "name": "Trail Bottle 750 ml, Moss", "quantity": 1, "price": 39 },
+  { "name": "Enamel Mug, Cream", "quantity": 2, "price": 14 },
+  { "name": "Wool Blanket, Slate", "quantity": 1, "price": 86 }
+ ],
+ "delivery": [
+  { "name": "Standard", "days": "3 to 5 days", "price": 0 },
+  { "name": "Express", "days": "Tomorrow", "price": 12 }
+ ],
+ "returns": "Free returns for 60 days",
+ "promoCode": "optional"
+}
+</script>
+
+<script>
+(() => {
+  const basket = JSON.parse(document.getElementById('basket').textContent);
+
+  /* ---- Connect these two to the real shop ---- */
+
+  // Return { code, amount } where amount is dollars off, or null if the code is not valid.
+  // basket.json has no codes in it, so every code is refused for now.
+  const promoCodes = {};
+  function findPromo(code) {
+    return Object.hasOwn(promoCodes, code) ? { code, amount: promoCodes[code] } : null;
+  }
+
+  // Runs once every field is valid. Nothing is sent: it goes straight to the confirmation.
+  function placeOrder() {
+    showConfirmation();
+  }
+
+  /* ---- Basket and totals ---- */
+
+  const $ = id => document.getElementById(id);
+  const all = sel => document.querySelectorAll(sel);
+  const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: basket.currency });
+  const money = n => fmt.format(n);
+  const priceOrFree = n => n === 0 ? 'Free' : money(n);
+  let promo = null;
+
+  const pictures = {
+    bottle: '<path d="M25 9h10v7H25z" fill="#2b332c"/><path d="M24 17h12c0 5 5 5 5 11v20a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V28c0-6 5-6 5-11z" fill="#6c7c45"/><path d="M23 30v17" stroke="#8c9c63" stroke-width="2" stroke-linecap="round"/>',
+    mug: '<path d="M41 24h3a7 7 0 0 1 0 16h-3" fill="none" stroke="#d9c999" stroke-width="4"/><path d="M14 17h28v26a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z" fill="#f3e8c9"/><path d="M36 20h6v23a5 5 0 0 1-5 5h-4c2-1 3-3 3-6z" fill="#e6d7ae"/><path d="M13 17h30" stroke="#33405a" stroke-width="3" stroke-linecap="round"/>',
+    blanket: '<rect x="10" y="14" width="40" height="12" rx="5" fill="#6f7f8d"/><rect x="10" y="25" width="40" height="12" rx="5" fill="#5c6b79"/><rect x="10" y="36" width="40" height="12" rx="5" fill="#4b5966"/><path d="M36 14h6v34h-6z" fill="#c9d1d6" opacity=".55"/>'
+  };
+  function picture(name) {
+    const key = Object.keys(pictures).find(k => name.toLowerCase().includes(k));
+    return key ? `<svg viewBox="0 0 60 60" aria-hidden="true">${pictures[key]}</svg>` : '';
+  }
+
+  const count = basket.items.reduce((n, i) => n + i.quantity, 0);
+  const subtotal = basket.items.reduce((n, i) => n + i.quantity * i.price, 0);
+
+  $('store').textContent = basket.store;
+  $('returns').textContent = basket.returns;
+  $('peek-count').textContent = `Your order, ${count} ${count === 1 ? 'item' : 'items'}`;
+  all('[data-items]').forEach(ul => {
+    ul.innerHTML = basket.items.map(i => `
+      <li class="item">${picture(i.name)}
+        <span class="what">${esc(i.name)}<small>Qty ${i.quantity}${i.quantity > 1 ? `, ${money(i.price)} each` : ''}</small></span>
+        <span class="money">${money(i.quantity * i.price)}</span>
+      </li>`).join('');
+  });
+  $('options').innerHTML = basket.delivery.map((d, i) => `
+    <label class="option">
+      <input type="radio" name="delivery" value="${i}"${i === 0 ? ' checked' : ''}>
+      <span><b>${esc(d.name)}</b><small>${esc(d.days)}</small></span>
+      <span class="money">${priceOrFree(d.price)}</span>
+    </label>`).join('');
+
+  const delivery = () => basket.delivery[document.querySelector('[name=delivery]:checked').value];
+
+  function updateTotals() {
+    const d = delivery();
+    const off = promo ? Math.min(promo.amount, subtotal) : 0;
+    $('subtotal').textContent = money(subtotal);
+    $('discount-row').hidden = !promo;
+    $('discount').textContent = '\u2212' + money(off);
+    $('delivery-label').textContent = `${d.name} delivery`;
+    $('delivery-price').textContent = priceOrFree(d.price);
+    all('[data-total]').forEach(el => { el.textContent = money(subtotal - off + d.price); });
+  }
+  // Browsers can restore a radio choice on back or reload, so recalculate then too.
+  $('options').addEventListener('change', updateTotals);
+  window.addEventListener('pageshow', () => { updateTotals(); $('billing').hidden = $('same').checked; });
+  updateTotals();
+
+  /* ---- Promo code ---- */
+
+  const readCode = () => $('code').value.trim().toUpperCase();
+  let refused = '';
+
+  function applyPromo() {
+    const code = readCode();
+    if (!code) return setError('code', 'Enter a promo code');
+    promo = findPromo(code);
+    if (!promo) {
+      refused = code;
+      setError('code', `We don\u2019t recognize ${code}. Check the spelling and try again.`);
+      $('code').focus();
+      return;
+    }
+    setError('code', '');
+    $('code').value = '';
+    $('promo-form').hidden = true;
+    $('promo-applied').hidden = false;
+    $('promo-text').textContent = `${promo.code} applied`;
+    updateTotals();
+    $('promo-remove').focus();
+  }
+  $('promo-open').addEventListener('click', () => {
+    $('promo-open').hidden = true;
+    $('promo-form').hidden = false;
+    $('code').focus();
+  });
+  $('promo-apply').addEventListener('click', applyPromo);
+  $('code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyPromo(); } });
+  $('code').addEventListener('input', () => setError('code', ''));
+  $('promo-remove').addEventListener('click', () => {
+    promo = null;
+    $('promo-applied').hidden = true;
+    $('promo-open').hidden = false;
+    updateTotals();
+    $('promo-open').focus();
+  });
+
+  /* ---- Field formatting ---- */
+
+  const states = 'AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming';
+  const stateOptions = '<option value="">Select</option>' + states.split('|').map(s => `<option value="${s.slice(0, 2)}">${s.slice(3)}</option>`).join('');
+  $('state').innerHTML = $('bstate').innerHTML = stateOptions;
+
+  const digits = s => s.replace(/\D/g, '');
+
+  function cardBrand(n) {
+    if (/^3[47]/.test(n)) return 'Amex';
+    if (/^4/.test(n)) return 'Visa';
+    if (/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(n)) return 'Mastercard';
+    if (/^(6011|65|64[4-9])/.test(n)) return 'Discover';
+    return '';
+  }
+  function formatCard(v) {
+    const n = digits(v);
+    if (cardBrand(n) === 'Amex') return [n.slice(0, 4), n.slice(4, 10), n.slice(10, 15)].filter(Boolean).join(' ');
+    return (n.slice(0, 19).match(/.{1,4}/g) || []).join(' ');
+  }
+  function formatExpiry(v) {
+    v = v.replace(/^\s*(\d)\s*[\/.-]/, '0$1/');          // 5/28 means 05/28
+    let n = digits(v);
+    if (/^[2-9]/.test(n)) n = '0' + n;                   // no month starts with 2 to 9
+    if (/^\d\d20\d\d$/.test(n)) n = n.slice(0, 2) + n.slice(4); // autofill can give MM/YYYY
+    n = n.slice(0, 4);
+    return n.length > 2 ? `${n.slice(0, 2)} / ${n.slice(2)}` : n;
+  }
+  function formatZip(v) {
+    const n = digits(v).slice(0, 9);
+    return n.length > 5 ? `${n.slice(0, 5)}-${n.slice(5)}` : n;
+  }
+
+  // Reformat as people type, keeping the cursor next to the digit they just typed.
+  function formatAs(id, format) {
+    const el = $(id);
+    el.addEventListener('input', () => {
+      const before = el.value, caret = el.selectionStart;
+      const after = format(before);
+      if (after === before) return;
+      el.value = after;
+      if (caret === null || caret >= before.length) return;
+      let left = digits(before.slice(0, caret)).length, pos = 0;
+      while (left > 0 && pos < after.length) if (/\d/.test(after[pos++])) left--;
+      el.setSelectionRange(pos, pos);
+    });
+  }
+  const cvcLength = () => cardBrand(digits($('card').value)) === 'Amex' ? 4 : 3;
+  formatAs('card', formatCard);
+  formatAs('expiry', formatExpiry);
+  formatAs('zip', formatZip);
+  formatAs('bzip', formatZip);
+  formatAs('cvc', v => digits(v).slice(0, 4));
+  $('card').addEventListener('input', () => {
+    $('brand').textContent = cardBrand(digits($('card').value));
+    $('cvc-hint').textContent = cvcLength() === 4 ? '4 digits on the front' : '3 digits on the back';
+  });
+
+  /* ---- Validation ---- */
+
+  function passesLuhn(n) {
+    let sum = 0;
+    [...n].reverse().forEach((c, i) => {
+      let d = +c;
+      if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+      sum += d;
+    });
+    return sum % 10 === 0;
+  }
+  const needs = message => v => v ? '' : message;
+  const zipRule = v => !v ? 'Enter a ZIP code' : /^\d{5}(-\d{4})?$/.test(v) ? '' : 'A ZIP code has 5 digits';
+
+  const rules = {
+    email: v => !v ? 'Enter your email address' : /^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(v) ? '' : 'Enter a full email address, like name@example.com',
+    phone: v => !v || digits(v).length >= 10 ? '' : 'Enter the full number with area code, or leave it empty',
+    name: needs('Enter the name for the delivery'),
+    street: needs('Enter a street address'),
+    city: needs('Enter a city'),
+    state: needs('Select a state'),
+    zip: zipRule,
+    card: v => {
+      const n = digits(v), brand = cardBrand(n);
+      if (!n) return 'Enter your card number';
+      const short = n.length < (brand === 'Amex' ? 15 : brand === 'Visa' ? 13 : brand ? 16 : 12);
+      if (short) return 'This card number is too short';
+      return passesLuhn(n) ? '' : 'This card number has a wrong digit. Check it against your card.';
+    },
+    expiry: v => {
+      const n = digits(v);
+      if (!n) return 'Enter the expiry date';
+      const month = +n.slice(0, 2), year = 2000 + +n.slice(2);
+      if (n.length < 4) return 'Enter month and year, like 04 / 29';
+      if (month < 1 || month > 12) return 'The month must be 01 to 12';
+      return new Date(year, month, 1) > new Date() ? '' : 'This card has expired. Use another card.';
+    },
+    cvc: v => !v ? 'Enter the security code' : v.length === cvcLength() ? '' : `The code has ${cvcLength()} digits`,
+    cardname: needs('Enter the name on the card'),
+    bstreet: needs('Enter the billing street address'),
+    bcity: needs('Enter a city'),
+    bstate: needs('Select a state'),
+    bzip: zipRule
+  };
+  const activeIds = () => Object.keys(rules).filter(id => !$('same').checked || !$('billing').contains($(id)));
+  const problem = id => rules[id]($(id).value.trim());
+  let submitted = false;
+
+  function setError(id, message) {
+    $(id + '-error').textContent = message;
+    if (message) $(id).setAttribute('aria-invalid', 'true');
+    else $(id).removeAttribute('aria-invalid');
+  }
+  function updateFormError() {
+    const n = submitted ? activeIds().filter(problem).length : 0;
+    $('form-error').textContent = !n ? '' : n === 1 ? '1 field above needs fixing' : `${n} fields above need fixing`;
+  }
+
+  Object.keys(rules).forEach(id => {
+    const el = $(id);
+    // Leaving an empty field is not a mistake yet. Those are only marked after pressing Pay.
+    el.addEventListener('blur', () => { if (submitted || el.value.trim()) setError(id, problem(id)); });
+    const recheck = () => {
+      if (el.hasAttribute('aria-invalid') && !problem(id)) setError(id, '');
+      updateFormError();
+    };
+    el.addEventListener('input', recheck);
+    el.addEventListener('change', recheck);
+  });
+  // The right code length depends on the card, so recheck it when the card changes.
+  $('card').addEventListener('change', () => { if ($('cvc').value) setError('cvc', problem('cvc')); });
+
+  $('same').addEventListener('change', () => {
+    $('billing').hidden = $('same').checked;
+    updateFormError();
+  });
+
+  $('checkout').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!$('done')) {
+      submitted = true;
+      const ids = activeIds();
+      ids.forEach(id => setError(id, problem(id)));
+      updateFormError();
+      const first = ids.find(problem);
+      if (first) {
+        $(first).focus({ preventScroll: true });
+        $(first).closest('.field').scrollIntoView({ block: 'center' });
+        return;
+      }
+      // A code typed but not applied would change the total, so settle it before paying.
+      if (!$('promo-form').hidden && readCode() && readCode() !== refused) return applyPromo();
+      placeOrder();
+    }
+  });
+
+  /* ---- Confirmation ---- */
+
+  function showConfirmation() {
+    const val = id => $(id).value.trim();
+    const d = delivery();
+    const last4 = digits(val('card')).slice(-4);
+    const address = [val('name'), [val('street'), val('unit')].filter(Boolean).join(', '), `${val('city')}, ${val('state')} ${val('zip')}`].join('\n');
+    const rows = [
+      ['Contact', [val('email'), val('phone')].filter(Boolean).join('\n')],
+      ['Delivering to', address],
+      ['Delivery', `${d.name}\n${d.days}`],
+      ['Paid with', `${cardBrand(digits(val('card'))) || 'Card'} ending ${last4}`]
+    ];
+    $('fields').innerHTML = `<div class="done" id="done">
+      <h1 tabindex="-1">Thank you. Your order is placed.</h1>
+      <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
+    $('pay').remove();
+    $('peek').remove();
+    $('promo').remove();
+    document.title = `Order placed | ${basket.store}`;
+    window.scrollTo(0, 0);
+    document.querySelector('#done h1').focus({ preventScroll: true });
+  }
+})();
+</script>
+</body>
+</html>

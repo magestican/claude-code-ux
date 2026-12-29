@@ -15,6 +15,8 @@ const dir = process.argv[2] && path.resolve(process.argv[2]);
 if (!dir) { console.error("usage: node compare/measure.mjs <dir of run.mjs>"); process.exit(2); }
 const axeSrc = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const PHONE = { viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+const DESKTOP = { viewport: { width: 1440, height: 900 } };
+const read = (task, file) => JSON.parse(fs.readFileSync(path.join(here, "tasks", task, file), "utf8"));
 const names = fs.readdirSync(dir).filter((n) => /^\w+-(raw|ux)-\d+$/.test(n)).sort();
 const tasks = [...new Set(names.map((n) => n.split("-")[0]))];
 
@@ -81,7 +83,7 @@ async function look(browser, name) {
   const r = {};
   if (task === "article") r.wordsOnFirstScreen = (await p.evaluate(READABLE, [])).words;
   if (task === "shop") {
-    const j = JSON.parse(fs.readFileSync(path.join(here, "tasks", "shop", "product.json"), "utf8"));
+    const j = read("shop", "product.json");
     const facts = {
       name: ["Trail Bottle"], price: [j.price], description: [j.description], stock: [j.stock], returns: [j.returns],
       rating: [String(j.rating.average)], "number of ratings": [String(j.rating.count)],
@@ -91,7 +93,7 @@ async function look(browser, name) {
     const { found } = await p.evaluate(READABLE, Object.values(facts));
     r.factsOnFirstScreen = found.filter(Boolean).length;
     r.factsAsked = found.length;
-    const wide = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const wide = await browser.newContext(DESKTOP);
     const w = await wide.newPage();
     await w.goto(urlOf(name));
     await w.waitForTimeout(1200);
@@ -117,6 +119,21 @@ async function look(browser, name) {
       r.answerAfterOneTap = total > 100 && total <= 130 && nums.some((n) => [1, 2].some((k) => Math.abs(n - total / k) < 0.011));
     }
     r.totalFor100 = total;
+  }
+  // the harder pages: how much of the thing people came for can be read before scrolling, on a phone and on a desktop
+  const asked = {
+    search: () => read("search", "cabins.json").cabins.map((c) => [`$${c.pricePerNight * 2}`]),
+    dashboard: () => read("dashboard", "orders.json").orders.map((o) => [o.order]),
+    checkout: () => [["email"], ["name"], ["street", "address line"], ["city"], ["zip"], ["standard"], ["card number"], ["pay $"]],
+  }[task]?.();
+  if (asked) {
+    const on = async (page) => (await page.evaluate(READABLE, asked)).found.filter(Boolean).length;
+    const wide = await browser.newContext(DESKTOP);
+    const w = await wide.newPage();
+    await w.goto(urlOf(name));
+    await w.waitForTimeout(1200);
+    Object.assign(r, { asked: asked.length, onFirstScreen: await on(p), onFirstDesktopScreen: await on(w) });
+    await wide.close();
   }
   const fresh = await browser.newContext(PHONE);
   const q = await fresh.newPage();
@@ -161,7 +178,7 @@ for (const t of tasks) for (const s of ["raw", "ux"]) {
 fs.writeFileSync(path.join(dir, "results.json"), `${JSON.stringify({ typical, runs }, null, 1)}\n`);
 for (const n of names) {
   const r = runs[n], id = (l) => l.map((x) => x.split(":")[0]).join(",") || 0;
-  const own = r.wordsOnFirstScreen ?? (r.factsAsked ? `${r.factsOnFirstScreen}/${r.factsAsked} ${r.factsMissing.join("/")}, desktop ${r.factsOnFirstDesktopScreen}/${r.factsAskedDesktop}` : r.totalFor100 != null ? `${r.answerAfterOneTap} ${r.totalFor100}` : "");
+  const own = r.wordsOnFirstScreen ?? (r.factsAsked ? `${r.factsOnFirstScreen}/${r.factsAsked} ${r.factsMissing.join("/")}, desktop ${r.factsOnFirstDesktopScreen}/${r.factsAskedDesktop}` : r.asked ? `phone ${r.onFirstScreen}, desktop ${r.onFirstDesktopScreen} of ${r.asked}` : r.totalFor100 != null ? `${r.answerAfterOneTap} ${r.totalFor100}` : "");
   console.log([n, `content ${r.contentPct}%`, `fails ${id(r.fails)}`, `warns ${id(r.warns)}`, `axe ${r.axe.join(",") || 0}`, own, `${r.seconds}s $${r.usd}`, `plugin ${r.plugin}`, `audit ${r.ranAudit}`].join(" | "));
 }
 console.log(typical);
