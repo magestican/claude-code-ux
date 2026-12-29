@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Tip calculator</title>
+<meta name="description" content="Work out the tip and split the bill.">
+<meta name="theme-color" content="#bfe0b0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d3b26" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f7faf4;
+    --panel: #bfe0b0;
+    --ink: #14281a;
+    --ink-soft: #3b5241;
+    --field: #ffffff;
+    --edge: #75907a;
+    --rule: #d5e2cf;
+    --on-ink: #f7faf4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0e1610;
+      --panel: #1d3b26;
+      --ink: #e6f2e0;
+      --ink-soft: #aec4b0;
+      --field: #162119;
+      --edge: #66806b;
+      --rule: #25342a;
+      --on-ink: #0e1610;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1.0625rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Result: first on the page and sticky, so the keyboard never covers it. */
+  .result {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--panel);
+    padding:
+      calc(1.25rem + env(safe-area-inset-top))
+      calc(1.25rem + env(safe-area-inset-right))
+      1rem
+      calc(1.25rem + env(safe-area-inset-left));
+  }
+  .result-inner {
+    container-type: inline-size;
+    max-width: 27rem;
+    margin: 0 auto;
+  }
+  .result p { margin: 0; }
+  .who { font-weight: 600; }
+  .each {
+    --chars: 5;
+    height: 5.25rem;
+    display: flex;
+    align-items: center;
+    font-size: min(5rem, calc(100cqw / (var(--chars) * 0.6)));
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+  .is-empty .each { opacity: .45; }
+
+  .sums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .125rem 1.5rem;
+    margin: 0;
+  }
+  .sums div { display: flex; gap: .5rem; }
+  .sums dt { color: var(--ink-soft); }
+  .sums dd { margin: 0; font-weight: 600; }
+  .result .note {
+    min-height: 1.3rem;
+    margin-top: .25rem;
+    font-size: .9375rem;
+    color: var(--ink-soft);
+  }
+
+  form {
+    max-width: calc(29.5rem + env(safe-area-inset-left) + env(safe-area-inset-right));
+    margin: 0 auto;
+    padding:
+      .25rem
+      calc(1.25rem + env(safe-area-inset-right))
+      calc(1.5rem + env(safe-area-inset-bottom))
+      calc(1.25rem + env(safe-area-inset-left));
+  }
+  .row { padding: 1rem 0; }
+  .row + .row { border-top: 1px solid var(--rule); }
+  .line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .line > label { font-weight: 600; flex: none; }
+
+  .field {
+    display: flex;
+    align-items: center;
+    height: 3.25rem;
+    padding: 0 .875rem;
+    background: var(--field);
+    border: 1px solid var(--edge);
+    border-radius: .625rem;
+    font-size: 1.375rem;
+    cursor: text;
+  }
+  .field:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+  .field span { color: var(--ink-soft); }
+  .field input {
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: right;
+  }
+  .field input::placeholder { color: var(--ink-soft); opacity: .75; font-weight: 400; }
+  .field.bill { flex: 0 1 13rem; min-width: 0; }
+  .field.tip { width: 6.5rem; gap: .25rem; }
+  .field.people { width: 4rem; padding: 0 .25rem; }
+  .field.people input { text-align: center; }
+
+  button {
+    height: 3.25rem;
+    padding: 0;
+    border: 1px solid var(--edge);
+    border-radius: .625rem;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  button:active { background: var(--panel); }
+  button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--on-ink);
+  }
+  button[aria-disabled="true"] {
+    border-color: var(--rule);
+    color: var(--edge);
+    background: transparent;
+    cursor: default;
+  }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .5rem;
+    margin-top: .75rem;
+  }
+  .stepper { display: flex; gap: .5rem; }
+  .stepper button { width: 3.25rem; display: grid; place-items: center; }
+  .stepper svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+  /* Very little height left (small phone with the keyboard up). */
+  @media (max-height: 26rem) and (max-width: 39.99rem) {
+    .result { padding-top: calc(.5rem + env(safe-area-inset-top)); padding-bottom: .5rem; }
+    .each { height: 3rem; font-size: min(2.75rem, calc(100cqw / (var(--chars) * 0.6))); }
+    .result .note { display: none; }
+  }
+
+  /* Phone on its side, tablet, desktop: result and form next to each other. */
+  @media (min-width: 40rem) {
+    main { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100dvh; }
+    .result {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 2.5rem;
+    }
+    .result-inner { width: 100%; max-width: 24rem; margin: 0; }
+    form { width: 100%; max-width: 29rem; margin: auto 0; padding-left: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="result is-empty" id="result" aria-label="Result">
+    <div class="result-inner">
+      <h1 class="sr-only">Tip calculator</h1>
+      <p class="who" id="who">Each of 2 people pays</p>
+      <p class="each" id="each">$0.00</p>
+      <dl class="sums">
+        <div><dt>Tip</dt><dd id="tipSum">$0.00</dd></div>
+        <div><dt>Total</dt><dd id="totalSum">$0.00</dd></div>
+      </dl>
+      <p class="note" id="note">Enter the bill to start.</p>
+    </div>
+  </section>
+
+  <form id="form" autocomplete="off" novalidate>
+    <div class="row line">
+      <label for="bill">Bill</label>
+      <label class="field bill">
+        <span aria-hidden="true" id="symbol">$</span>
+        <input id="bill" type="text" inputmode="decimal" enterkeyhint="done" maxlength="12" placeholder="0.00" aria-label="Bill">
+      </label>
+    </div>
+
+    <div class="row">
+      <div class="line">
+        <label for="tip">Tip</label>
+        <label class="field tip">
+          <input id="tip" type="text" inputmode="decimal" enterkeyhint="done" maxlength="5" value="18" placeholder="0" aria-label="Tip percentage">
+          <span aria-hidden="true">%</span>
+        </label>
+      </div>
+      <div class="presets" role="group" aria-label="Common tip percentages">
+        <button type="button" data-tip="15">15%</button>
+        <button type="button" data-tip="18">18%</button>
+        <button type="button" data-tip="20">20%</button>
+        <button type="button" data-tip="25">25%</button>
+      </div>
+    </div>
+
+    <div class="row line">
+      <label for="people">People</label>
+      <div class="stepper">
+        <button type="button" id="fewer" aria-label="One person fewer">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14"/></svg>
+        </button>
+        <div class="field people">
+          <input id="people" type="text" inputmode="numeric" enterkeyhint="done" maxlength="2" value="2" aria-label="Number of people">
+        </div>
+        <button type="button" id="more" aria-label="One person more">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>
+        </button>
+      </div>
+    </div>
+  </form>
+  <p class="sr-only" id="announce" role="status"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var CURRENCY = '$';   // change this to use another symbol
+  var MAX_PEOPLE = 99;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var bill = $('bill'), tip = $('tip'), people = $('people');
+  var presets = Array.prototype.slice.call(document.querySelectorAll('[data-tip]'));
+  var count = 2;        // last valid number of people
+  var announceTimer;
+
+  $('symbol').textContent = CURRENCY;
+
+  function money(cents) {
+    return CURRENCY + (cents / 100).toLocaleString('en-US', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+  }
+
+  // Accepts 84.50, 84,50, 1,250 and 1,250.50. Some phone keypads only offer a comma.
+  function parseAmount(text) {
+    var at = Math.max(text.lastIndexOf('.'), text.lastIndexOf(','));
+    if (at < 0) return Number(text) || 0;
+    var whole = text.slice(0, at).replace(/[.,]/g, '');
+    var rest = text.slice(at + 1);
+    if (text[at] === ',' && rest.length === 3) return Number(whole + rest) || 0;
+    return Number((whole || '0') + '.' + (rest || '0')) || 0;
+  }
+
+  function billCents() { return Math.round(parseAmount(bill.value) * 100); }
+  function tipPercent() {
+    var n = Number(tip.value.replace(',', '.')) || 0;
+    return Math.min(Math.round(n * 100) / 100, 999);
+  }
+
+  function update() {
+    var cents = billCents();
+    var percent = tipPercent();
+    // Whole cents throughout, so the figures on screen always add up.
+    var tipCents = Math.round(cents * Math.round(percent * 100) / 10000);
+    var total = cents + tipCents;
+    var each = Math.ceil(total / count);
+    var extra = each * count - total;
+
+    var who = count === 1 ? 'One person pays' : 'Each of ' + count + ' people pays';
+    var eachText = money(each);
+    $('who').textContent = who;
+    $('each').textContent = eachText;
+    $('each').style.setProperty('--chars', eachText.length);
+    $('tipSum').textContent = money(tipCents);
+    $('totalSum').textContent = money(total);
+    $('note').textContent = !cents ? 'Enter the bill to start.'
+      : extra ? 'Rounded up: ' + extra + '¢ over the total.' : '';
+    $('result').classList.toggle('is-empty', !cents);
+
+    presets.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.dataset.tip) === percent));
+    });
+    $('fewer').setAttribute('aria-disabled', String(count <= 1));
+    $('more').setAttribute('aria-disabled', String(count >= MAX_PEOPLE));
+
+    // Tell screen readers once typing pauses, not on every key.
+    clearTimeout(announceTimer);
+    if (cents) {
+      announceTimer = setTimeout(function () {
+        $('announce').textContent = who + ' ' + eachText + '. Total ' + money(total) + '.';
+      }, 900);
+    }
+  }
+
+  function keepOnly(input, unwanted) {
+    var clean = input.value.replace(unwanted, '');
+    if (clean !== input.value) input.value = clean;
+  }
+
+  function setCount(n) {
+    count = Math.min(Math.max(n, 1), MAX_PEOPLE);
+    people.value = count;
+    update();
+  }
+
+  bill.addEventListener('input', function () { keepOnly(bill, /[^\d.,]/g); update(); });
+  bill.addEventListener('blur', function () {
+    var cents = billCents();
+    bill.value = cents ? (cents / 100).toFixed(2) : '';
+    update();
+  });
+
+  tip.addEventListener('input', function () { keepOnly(tip, /[^\d.,]/g); update(); });
+  tip.addEventListener('blur', function () { tip.value = tipPercent(); update(); });
+
+  people.addEventListener('input', function () {
+    keepOnly(people, /\D/g);
+    var n = Number(people.value);
+    if (n >= 1) count = n;
+    update();
+  });
+  people.addEventListener('blur', function () { setCount(count); });
+
+  presets.forEach(function (b) {
+    b.addEventListener('click', function () { tip.value = b.dataset.tip; update(); });
+  });
+  $('fewer').addEventListener('click', function () { setCount(count - 1); });
+  $('more').addEventListener('click', function () { setCount(count + 1); });
+
+  // Tapping a field selects what is there, so typing replaces it.
+  [bill, tip, people].forEach(function (input) {
+    input.addEventListener('focus', function () {
+      setTimeout(function () { if (document.activeElement === input) input.select(); }, 0);
+    });
+  });
+
+  // Enter / Done closes the keyboard.
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('form').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.target.blur(); }
+  });
+
+  // Browsers may restore old field values on reload or back; pick those up.
+  function sync() { setCount(Number(people.value) || count); }
+  window.addEventListener('pageshow', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

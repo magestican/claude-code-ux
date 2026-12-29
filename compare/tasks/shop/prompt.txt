@@ -1,0 +1,1 @@
+Build the product page for the item in product.json. Put everything in one file, index.html, with no external files. People will mostly visit on their phone.

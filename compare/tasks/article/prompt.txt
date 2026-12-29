@@ -1,0 +1,1 @@
+Turn article.md into a web page. Put everything in one file, index.html, with no external files. People will mostly read it on their phone.

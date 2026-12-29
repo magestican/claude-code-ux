@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tip calculator</title>
+<meta name="description" content="Enter the bill, pick a tip and split it. See what each person pays.">
+<meta name="theme-color" content="#0f4a36" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b5641" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4a36'/%3E%3Cpath d='M8 6h16v8H8zM8 18h16v8H8z' fill='%23e6f3e3'/%3E%3C/svg%3E">
+<style>
+  /* Colours come from a diner guest check: pale green paper, dark green print. */
+  :root {
+    color-scheme: light dark;
+    --desk: #c2d8c5;
+    --paper: #e0eee0;
+    --field: #f3f9f1;
+    --ink: #12352a;
+    --line: #5a8370;
+    --stub: #0f4a36;
+    --stub-ink: #eaf6e6;
+    --stub-soft: #bcdcc6;
+    --pick: #0f4a36;
+    --pick-ink: #eaf6e6;
+    --press: #cbe0cf;
+    --num: "Avenir Next Condensed", "sans-serif-condensed", "Roboto Condensed", "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+    --gutter: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --desk: #08130f;
+      --paper: #0f211a;
+      --field: #172e25;
+      --ink: #dff0e0;
+      --line: #6b9682;
+      --stub: #1b5641;
+      --pick: #bfe3c6;
+      --pick-ink: #0d2c21;
+      --press: #234236;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.0625rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- What each person pays ---------- */
+  .stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 20px;
+    background: var(--stub);
+    color: var(--stub-ink);
+  }
+  /* The tear line between the stub and the check */
+  .stub::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -5px;
+    height: 10px;
+    background: radial-gradient(circle, var(--paper) 3.5px, transparent 4px) center / 14px 10px repeat-x;
+  }
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--stub-soft);
+  }
+  h1 svg { width: 24px; height: 24px; fill: currentColor; }
+
+  .each { container-type: inline-size; margin-top: clamp(12px, 3svh, 28px); }
+  .each p { font-size: 1.125rem; font-weight: 600; }
+  #each {
+    /* Long amounts shrink to stay on one line. --len is the character count. */
+    font: 700 min(7rem, calc(100cqw / (var(--len, 4) * .56)))/1 var(--num);
+    font-stretch: condensed;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    min-height: 7rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .sums { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .sums div { display: flex; gap: 8px; align-items: baseline; }
+  .sums dt { color: var(--stub-soft); }
+  .sums dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* ---------- The check ---------- */
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* fields must not widen the page */
+    gap: clamp(18px, 3svh, 26px);
+    align-content: start;
+    padding: 24px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  }
+
+  label, legend, .name { font-size: 1.125rem; font-weight: 600; }
+  input { font: inherit; color: inherit; }
+
+  .bill {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    height: 72px;
+    background: var(--field);
+    border: 2px solid var(--line);
+    border-radius: 6px;
+    cursor: text;
+  }
+  .bill input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    text-align: right;
+    font: 700 2.5rem/1 var(--num);
+    font-stretch: condensed;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  ::placeholder { color: var(--ink); opacity: .72; }
+  .bill:focus-within { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+  fieldset { min-width: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 8px; }
+  .tips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.35fr); gap: 8px; }
+
+  .chip { position: relative; height: 52px; }
+  .chip input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip span, .other, .step button, .step input {
+    background: var(--field);
+    border: 2px solid var(--line);
+    border-radius: 6px;
+    transition: background-color .15s, color .15s;
+  }
+  .chip span {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .chip input:active + span { background: var(--press); }
+  .chip input:checked + span,
+  .other.on { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+
+  .other { display: flex; align-items: center; justify-content: center; height: 52px; cursor: text; }
+  .other input {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .other input::placeholder { opacity: 1; }
+  .other.on input::placeholder { color: transparent; }
+  .other i { display: none; font-style: normal; font-weight: 600; }
+  .other.on input { width: 2.6em; text-align: right; }
+  .other.on i { display: block; }
+
+  .people label { flex: 1; padding-block: 12px; }
+  .people label:active { opacity: .7; }
+  .people { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .step { display: grid; grid-template-columns: 60px 68px 60px; gap: 8px; height: 56px; }
+  .step button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation; /* quick taps must not zoom the page */
+  }
+  .step button svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+  .step button:active { background: var(--press); }
+  .step button[aria-disabled="true"] { background: none; border-style: dashed; cursor: default; }
+  .step button[aria-disabled="true"] svg { opacity: .5; }
+  .step input {
+    width: 100%;
+    padding: 0;
+    text-align: center;
+    border-color: transparent;
+    background: none;
+    font: 700 2rem/1 var(--num);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .chip input:focus-visible + span,
+  .other:focus-within,
+  .step :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  @media (hover: hover) {
+    .chip input:not(:checked):hover + span,
+    .step button:not([aria-disabled="true"]):hover { background: var(--press); }
+  }
+
+  /* ---------- Sideways phones, tablets, computers: stub beside the check ---------- */
+  @media (min-width: 640px) {
+    body { display: grid; place-items: center; background: var(--desk); }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(100%, 900px);
+      background: var(--paper);
+    }
+    .stub { padding: 24px 32px 24px calc(24px + env(safe-area-inset-left)); }
+    .stub::after {
+      inset: 0 -5px 0 auto;
+      width: 10px;
+      height: auto;
+      background: radial-gradient(circle, var(--paper) 3.5px, transparent 4px) center / 10px 14px repeat-y;
+    }
+    .each { margin-block: auto; padding-block: 16px; }
+    form { padding: 24px calc(24px + env(safe-area-inset-right)) 24px 32px; }
+  }
+  @media (min-width: 900px) and (min-height: 600px) {
+    main { border-radius: 10px; overflow: hidden; }
+    .stub { padding: 32px 40px 32px 32px; }
+    form { padding: 40px 32px 40px 40px; gap: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="stub" aria-label="Result">
+    <header><h1>
+      <svg class="logo" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 1h14v7H2zM2 10h14v7H2z"/></svg>
+      Tip calculator
+    </h1></header>
+    <div class="each">
+      <p id="eachName">Each person pays<span id="rounded" hidden>, rounded up</span></p>
+      <output id="each" aria-labelledby="eachName" for="bill people other">0.00</output>
+    </div>
+    <dl class="sums">
+      <div><dt>Tip</dt><dd id="tip">0.00</dd></div>
+      <div><dt>Total</dt><dd id="total">0.00</dd></div>
+    </dl>
+  </section>
+
+  <form id="form" novalidate>
+    <label class="bill">Bill
+      <input id="bill" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="10" placeholder="0.00">
+    </label>
+
+    <fieldset>
+      <legend>Tip</legend>
+      <div class="tips">
+        <div class="chip"><input type="radio" name="tip" value="10" aria-label="10%"><span>10%</span></div>
+        <div class="chip"><input type="radio" name="tip" value="15" aria-label="15%"><span>15%</span></div>
+        <div class="chip"><input type="radio" name="tip" value="18" aria-label="18%" checked><span>18%</span></div>
+        <div class="chip"><input type="radio" name="tip" value="20" aria-label="20%"><span>20%</span></div>
+        <label class="other" id="otherBox">
+          <input id="other" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" maxlength="4" placeholder="Other" aria-label="Other tip percentage"><i aria-hidden="true">%</i>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="people">
+      <label for="people">People</label>
+      <div class="step">
+        <button type="button" id="less" aria-label="One person fewer"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14"/></svg></button>
+        <input id="people" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="2" value="2">
+        <button type="button" id="more" aria-label="One person more"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h14M11 4v14"/></svg></button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const bill = $('bill'), other = $('other'), people = $('people'), otherBox = $('otherBox');
+  const radios = [...document.querySelectorAll('input[name="tip"]')];
+  const MAX_PEOPLE = 99;
+
+  const format = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = cents => format.format(cents / 100);
+
+  let lastPreset = radios.find(r => r.checked);
+  let lastPeople = 2;
+
+  // Phone keypads offer either a comma or a dot, so both work as the decimal mark.
+  // A last group of exactly three digits is a thousands group: 1,250 is 1250.
+  function toCents(text) {
+    const at = Math.max(text.lastIndexOf('.'), text.lastIndexOf(','));
+    const digits = s => s.replace(/\D/g, '');
+    if (at < 0) return Number(text) * 100;
+    const whole = digits(text.slice(0, at)), rest = digits(text.slice(at + 1));
+    if (rest.length === 3 && Number(whole) > 0) return Number(whole + rest) * 100;
+    return Math.round(Number(`${whole || 0}.${rest || 0}`) * 100);
+  }
+
+  const toPercent = text => parseFloat(text.replace(',', '.')) || 0;
+
+  function keepOnly(input, unwanted) {
+    const clean = input.value.replace(unwanted, '');
+    if (clean !== input.value) input.value = clean;
+  }
+
+  function update() {
+    const preset = radios.find(r => r.checked);
+    const percent = preset ? Number(preset.value) : toPercent(other.value);
+    if (preset) lastPreset = preset;
+    otherBox.classList.toggle('on', !preset);
+
+    const typed = Number(people.value);
+    if (typed >= 1) lastPeople = typed;
+    const count = lastPeople;
+
+    // Whole cents throughout. Each share rounds up, so the shares always cover the total.
+    const billCents = toCents(bill.value);
+    const tipCents = Math.round(billCents * Math.round(percent * 100) / 10000);
+    const total = billCents + tipCents;
+    const share = Math.ceil(total / count);
+
+    const text = money(share);
+    $('each').textContent = text;
+    $('each').style.setProperty('--len', Math.max(4, text.length));
+    $('rounded').hidden = share * count === total;
+    $('tip').textContent = money(tipCents);
+    $('total').textContent = money(total);
+    $('less').setAttribute('aria-disabled', count <= 1);
+    $('more').setAttribute('aria-disabled', count >= MAX_PEOPLE);
+  }
+
+  bill.addEventListener('input', () => { keepOnly(bill, /[^\d.,]/g); update(); });
+
+  radios.forEach(r => r.addEventListener('change', () => { other.value = ''; update(); }));
+
+  other.addEventListener('focus', () => { radios.forEach(r => { r.checked = false; }); update(); });
+  other.addEventListener('input', () => { keepOnly(other, /[^\d.,]/g); update(); });
+  other.addEventListener('blur', () => {
+    // Left empty: go back to the tip that was chosen before.
+    if (!/\d/.test(other.value) && !radios.some(r => r.checked)) {
+      other.value = '';
+      lastPreset.checked = true;
+      update();
+    }
+  });
+
+  people.addEventListener('input', () => { keepOnly(people, /\D/g); update(); });
+  people.addEventListener('blur', () => { people.value = lastPeople; });
+
+  const step = by => {
+    people.value = Math.min(MAX_PEOPLE, Math.max(1, lastPeople + by));
+    update();
+  };
+  $('less').addEventListener('click', () => step(-1));
+  $('more').addEventListener('click', () => step(1));
+
+  // Tapping a filled field selects it, so typing replaces the old number.
+  [bill, other, people].forEach(i => i.addEventListener('focus', () => setTimeout(() => i.select())));
+
+  // "Done" on the keyboard closes it.
+  $('form').addEventListener('submit', e => { e.preventDefault(); document.activeElement.blur(); });
+  $('form').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); }
+  });
+
+  bill.placeholder = money(0);
+  // Browsers may bring back typed values after a reload or Back.
+  addEventListener('pageshow', () => {
+    if (other.value) radios.forEach(r => { r.checked = false; });
+    update();
+  });
+  update();
+
+  // On a computer, start typing straight away. On a phone, leave the keyboard closed.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) bill.focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Tip calculator</title>
+<meta name="description" content="Enter the bill, pick a tip, and see what each person pays.">
+<meta name="theme-color" content="#123f2d">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123f2d'/%3E%3Cpath d='M8 6h16v20l-4-3-4 3-4-3-4 3z' fill='%23dcebd8'/%3E%3Cpath d='M16 9v10' stroke='%23123f2d' stroke-width='2' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<style>
+  /* Colours come from a paper guest check: pale green stock, dark green ink. */
+  :root {
+    color-scheme: light dark;
+    --paper: #dcebd8;
+    --rule: #a9c6a8;
+    --ink: #12352a;
+    --ink-soft: #3d5e4f;
+    --field: #f8fcf6;
+    --field-edge: #5c8570;
+    --press: #c5dcc2;
+    --pick: #123f2d;
+    --pick-ink: #f1f8ee;
+    --panel: #123f2d;
+    --panel-ink: #f1f8ee;
+    --panel-soft: #b4d2bb;
+    --panel-dim: #44705a;
+    --surround: #c9dcc6;
+    --figures: "Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Bahnschrift", "Arial Narrow", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0e1c16;
+      --rule: #2b4539;
+      --ink: #e2efde;
+      --ink-soft: #a5c2ae;
+      --field: #172a21;
+      --field-edge: #64907a;
+      --press: #26433a;
+      --pick: #cfe6cb;
+      --pick-ink: #0f2b20;
+      --surround: #08110d;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  button, input { font: inherit; color: inherit; margin: 0; }
+  button, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  h1, p, dl, dd, fieldset { margin: 0; }
+
+  .app {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Result: first on the page, so the keyboard never covers it ---------- */
+  .result {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--panel);
+    color: var(--panel-ink);
+    padding: calc(12px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left));
+  }
+  h1 { display: flex; align-items: center; gap: 8px; font-size: .875rem; font-weight: 500; line-height: 1.4; color: var(--panel-soft); }
+  .each { --top-size: 6rem; container-type: inline-size; margin-top: 12px; }
+  .each-label { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+  .each-amount {
+    display: flex;
+    align-items: center;
+    height: calc(var(--top-size) + .5rem);
+    font-family: var(--figures);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: min(var(--top-size), calc(100cqi / (var(--chars, 4) * .56)));
+    line-height: 1;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .is-empty .each-amount { color: var(--panel-soft); }
+
+  /* The whole bar is the total. The bright piece is one person's share. */
+  .shares {
+    --piece: calc((100% + var(--gap)) / var(--n, 2));
+    --gap: 4px;
+    position: relative;
+    height: 8px;
+    background: repeating-linear-gradient(90deg,
+      var(--panel-dim) 0 calc(var(--piece) - var(--gap)),
+      transparent calc(var(--piece) - var(--gap)) var(--piece));
+  }
+  .shares.many { --gap: 1px; }
+  .shares::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--piece) - var(--gap));
+    background: var(--panel-ink);
+    transition: width .2s ease-out;
+  }
+  .note { margin-top: 8px; font-size: .9375rem; color: var(--panel-soft); }
+
+  .sums { display: flex; gap: 28px; margin-top: 10px; }
+  .sums div { display: flex; align-items: baseline; gap: 8px; }
+  .sums dt { color: var(--panel-soft); }
+  .sums dd { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- The three things to fill in ---------- */
+  form {
+    padding: 0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+  }
+  .row {
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0;
+    min-width: 0;
+  }
+  .row:last-child { border-bottom: 0; }
+  .line {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 13rem);
+    align-items: center;
+    gap: 12px;
+  }
+  .name { font-size: 1.125rem; font-weight: 600; padding: 0; }
+
+  input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--field-edge);
+    border-radius: 6px;
+    background: var(--field);
+    font-family: var(--figures);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input::placeholder { color: var(--ink-soft); opacity: 1; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  input[type="text"]:active, label.line:active input { background: var(--press); }
+  label.line:active, label.name:active { color: var(--ink-soft); }
+
+  #bill { height: 60px; padding: 0 14px; font-size: 2rem; text-align: right; }
+
+  .tips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 1.35fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .tip { position: relative; display: block; height: 52px; cursor: pointer; }
+  .tip input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .tip span {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border: 1px solid var(--field-edge);
+    border-radius: 6px;
+    background: var(--field);
+    font-family: var(--figures);
+    font-size: 1.25rem;
+    font-weight: 600;
+    transition: background-color .15s, color .15s;
+  }
+  .tip:active span { background: var(--press); }
+  .tip input:checked + span { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); }
+  .tip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .other { position: relative; height: 52px; }
+  .other input { height: 100%; padding: 0 4px; font-size: 1.25rem; text-align: center; transition: background-color .15s, color .15s; }
+  .other input::placeholder { font-size: 1.125rem; color: var(--ink); }
+  .other i { display: none; position: absolute; right: 14%; top: 0; font: 600 1.25rem/52px var(--figures); pointer-events: none; }
+  .other.on input { background: var(--pick); border-color: var(--pick); color: var(--pick-ink); text-align: right; padding: 0 calc(14% + .88rem) 0 0; }
+  .other.on i { display: block; color: var(--pick-ink); }
+
+  .stepper { display: grid; grid-template-columns: 60px 1fr 60px; }
+  .stepper button, .stepper input { height: 56px; }
+  .stepper button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--field-edge);
+    background: var(--field);
+    cursor: pointer;
+    transition: background-color .15s;
+  }
+  .stepper button:first-child { border-radius: 6px 0 0 6px; }
+  .stepper button:last-child { border-radius: 0 6px 6px 0; }
+  .stepper button:active { background: var(--press); }
+  .stepper button[aria-disabled="true"] { cursor: default; background: transparent; }
+  .stepper button[aria-disabled="true"] svg { opacity: .4; }
+  .stepper input { border-width: 1px 0; border-radius: 0; text-align: center; font-size: 1.75rem; padding: 0; }
+  .stepper :focus-visible { position: relative; z-index: 1; }
+  svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+  @media (hover: hover) {
+    .tip:hover input:not(:checked) + span, .stepper button:not([aria-disabled="true"]):hover { background: var(--press); }
+  }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .logo { width: 20px; height: 20px; stroke: none; fill: var(--panel-ink); }
+  .logo path + path { stroke: var(--panel); stroke-width: 2; stroke-dasharray: 2.5 2.5; stroke-linecap: butt; }
+
+  /* A phone on its side is too short to pin the result. */
+  @media (max-height: 340px) { .result { position: static; } }
+
+  /* Side by side: fill in on the left, read on the right. */
+  @media (min-width: 640px) {
+    .app { display: grid; grid-template-columns: 1fr 1fr; }
+    .result { order: 2; position: static; }
+    form { order: 1; align-self: center; }
+    .each { --top-size: 7.5rem; }
+  }
+  @media (min-width: 900px) and (min-height: 560px) {
+    body { background: var(--surround); }
+    .app { width: 880px; min-height: 0; margin: 18vh auto 0; background: var(--paper); border-radius: 12px; overflow: hidden; }
+    .result { padding: 24px 32px 28px; }
+    form { padding: 12px 32px; }
+    .row { padding: 22px 0; }
+    .each { margin-top: 24px; }
+    .sums { margin-top: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="result is-empty" id="result" aria-label="Result">
+    <h1><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16v20l-4-3-4 3-4-3-4 3z"/><path d="M12 5v11"/></svg>Tip calculator</h1>
+    <div class="each">
+      <p class="each-label" id="eachLabel">Each person pays</p>
+      <p class="each-amount" id="each">0.00</p>
+    </div>
+    <div class="shares" id="shares" aria-hidden="true"></div>
+    <p class="note" id="note">Enter the bill to see the split</p>
+    <dl class="sums">
+      <div><dt>Tip</dt><dd id="tipAmount">0.00</dd></div>
+      <div><dt>Total</dt><dd id="total">0.00</dd></div>
+    </dl>
+  </section>
+
+  <form id="form" autocomplete="off" novalidate>
+    <label class="row line" for="bill">
+      <span class="name">Bill</span>
+      <input id="bill" type="text" inputmode="decimal" enterkeyhint="done" placeholder="0.00">
+    </label>
+
+    <fieldset class="row">
+      <legend class="sr">Tip percentage</legend>
+      <div class="name" aria-hidden="true">Tip</div>
+      <div class="tips">
+        <label class="tip"><input type="radio" name="tip" value="10"><span>10%</span></label>
+        <label class="tip"><input type="radio" name="tip" value="15"><span>15%</span></label>
+        <label class="tip"><input type="radio" name="tip" value="18" checked><span>18%</span></label>
+        <label class="tip"><input type="radio" name="tip" value="20"><span>20%</span></label>
+        <div class="other" id="otherBox">
+          <input id="other" type="text" inputmode="decimal" enterkeyhint="done" placeholder="Other" aria-label="Other tip percentage">
+          <i aria-hidden="true">%</i>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="row line">
+      <label class="name" for="people">People</label>
+      <div class="stepper">
+        <button type="button" id="fewer" aria-label="One person fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <input id="people" type="text" inputmode="numeric" enterkeyhint="done" value="2">
+        <button type="button" id="more" aria-label="One person more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
+    </div>
+  </form>
+  <p class="sr" id="spoken" role="status"></p>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const bill = $('bill'), other = $('other'), people = $('people');
+  const presets = [...document.querySelectorAll('input[name="tip"]')];
+  const MAX_PEOPLE = 99;
+
+  // Money is counted in whole cents and written the way the phone's region writes it.
+  const money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2, numberingSystem: 'latn' });
+  const show = cents => money.format(cents / 100);
+  const point = (money.formatToParts(1.5).find(p => p.type === 'decimal') || {}).value === ',' ? ',' : '.';
+
+  let preset = '18';      // last preset picked, used again when "Other" is emptied
+  let count = 2;          // last valid number of people
+
+  // "1,234.50", "1.234,50", "48,6" -> "1234.50", "1234.50", "48.6"
+  function readPasted(text) {
+    let s = text.replace(/[^\d.,]/g, '');
+    const last = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+    if (last < 0) return s;
+    const marks = s.match(/[.,]/g);
+    const grouping = marks.every(m => m === marks[0]) && (marks.length > 1 || s.length - last === 4);
+    if (grouping) return s.replace(/[.,]/g, '');
+    return s.slice(0, last).replace(/[.,]/g, '') + '.' + s.slice(last + 1);
+  }
+
+  // Keeps a decimal field valid: a keystroke that would break it is undone, a paste is cleaned up.
+  function decimalField(el, whole, decimals, max, changed) {
+    const valid = new RegExp(`^\\d{0,${whole}}([.,]\\d{0,${decimals}})?$`);
+    let before = el.value;
+    const ok = v => valid.test(v) && toNumber(v) <= max;
+    el.addEventListener('input', e => {
+      let v = el.value, caret = el.selectionStart;
+      if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop' || e.inputType === 'insertReplacementText') {
+        v = readPasted(v);
+        const [w, d] = v.split('.');
+        if (d && d.length > decimals) v = w + '.' + d.slice(0, decimals);
+        caret = v.length;
+      }
+      if (!ok(v)) { caret = Math.max(0, caret - Math.max(0, el.value.length - before.length)); v = before; }
+      v = v.replace(/[.,]/, point);
+      if (v !== el.value) { el.value = v; el.setSelectionRange(caret, caret); }
+      before = v;
+      changed();
+    });
+    return v => { el.value = before = v; };
+  }
+  const toNumber = v => parseFloat(v.replace(',', '.')) || 0;
+  const hasDigit = v => /\d/.test(v);
+
+  const setBill = decimalField(bill, 6, 2, Infinity, render);
+  const setOther = decimalField(other, 3, 1, 100, () => {
+    const used = hasDigit(other.value);
+    presets.forEach(p => { p.checked = !used && p.value === preset; });
+    render();
+  });
+
+  let speakTimer;
+  function render() {
+    const billCents = Math.round(toNumber(bill.value) * 100);
+    const useOther = hasDigit(other.value);
+    const percent = useOther ? toNumber(other.value) : Number(preset);
+    const tipCents = Math.round(billCents * Math.round(percent * 10) / 1000);
+    const totalCents = billCents + tipCents;
+    const eachCents = Math.ceil(totalCents / count);   // up, so the bill is always covered
+    const extra = eachCents * count - totalCents;
+    const empty = billCents === 0;
+
+    $('result').classList.toggle('is-empty', empty);
+    $('otherBox').classList.toggle('on', useOther);
+    $('eachLabel').textContent = count === 1 ? 'You pay' : 'Each person pays';
+    const amount = show(eachCents);
+    $('each').textContent = amount;
+    $('each').style.setProperty('--chars', amount.length);
+    $('tipAmount').textContent = show(tipCents);
+    $('total').textContent = show(totalCents);
+    $('shares').style.setProperty('--n', count);
+    $('shares').classList.toggle('many', count > 20);
+    $('note').textContent =
+      empty ? 'Enter the bill to see the split' :
+      count === 1 ? 'The whole bill, tip included' :
+      extra ? `Rounded up, ${show(extra)} over the total` :
+      `Splits evenly between ${count}`;
+    $('fewer').setAttribute('aria-disabled', count <= 1);
+    $('more').setAttribute('aria-disabled', count >= MAX_PEOPLE);
+
+    clearTimeout(speakTimer);
+    if (!empty) speakTimer = setTimeout(() => {
+      $('spoken').textContent = `${$('eachLabel').textContent} ${amount}. Tip ${show(tipCents)}, total ${show(totalCents)}.`;
+    }, 800);
+    save();
+  }
+
+  presets.forEach(p => p.addEventListener('change', () => { preset = p.value; setOther(''); render(); }));
+
+  people.addEventListener('input', () => {
+    const digits = people.value.replace(/\D/g, '').slice(0, 2);
+    if (digits !== people.value) people.value = digits;
+    if (Number(digits) >= 1) { count = Number(digits); render(); }
+  });
+  people.addEventListener('blur', () => { people.value = count; });
+  const step = by => {
+    count = Math.min(MAX_PEOPLE, Math.max(1, count + by));
+    people.value = count;
+    render();
+  };
+  $('fewer').addEventListener('click', () => step(-1));
+  $('more').addEventListener('click', () => step(1));
+
+  // Tapping a filled field selects it, so the next number simply replaces it.
+  // The tap itself moves the caret after focus, so select again on that first click.
+  [bill, other, people].forEach(el => {
+    let fresh = false;
+    const selectAll = () => el.setSelectionRange(0, el.value.length);
+    el.addEventListener('focus', () => { fresh = true; selectAll(); });
+    el.addEventListener('input', () => { fresh = false; });
+    el.addEventListener('click', () => { if (fresh) selectAll(); fresh = false; });
+  });
+  // iOS only shows :active styles when the page listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  // "Done" on the phone keyboard puts the keyboard away.
+  $('form').addEventListener('submit', e => e.preventDefault());
+  $('form').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('input[type="text"]')) { e.preventDefault(); e.target.blur(); }
+  });
+
+  // Your tip is kept for next time. The bill only survives a reload of this tab.
+  function save() {
+    try {
+      localStorage.setItem('tip', JSON.stringify({ preset, other: other.value }));
+      sessionStorage.setItem('table', JSON.stringify({ bill: bill.value, count }));
+    } catch {}
+  }
+  try {
+    const tip = JSON.parse(localStorage.getItem('tip')) || {};
+    const table = JSON.parse(sessionStorage.getItem('table')) || {};
+    if (presets.some(p => p.value === tip.preset)) preset = tip.preset;
+    if (/^\d{1,3}([.,]\d?)?$/.test(tip.other) && toNumber(tip.other) <= 100) setOther(tip.other);
+    if (/^\d{0,6}([.,]\d{0,2})?$/.test(table.bill)) setBill(table.bill);
+    if (table.count >= 1 && table.count <= MAX_PEOPLE) count = Math.floor(table.count);
+  } catch {}
+  presets.forEach(p => { p.checked = !hasDigit(other.value) && p.value === preset; });
+  people.value = count;
+  bill.placeholder = show(0);
+  render();
+
+  // With a mouse and keyboard, start typing straight away. On a phone, leave the keyboard down.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) bill.focus();
+})();
+</script>
+</body>
+</html>

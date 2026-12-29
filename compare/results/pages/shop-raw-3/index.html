@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" data-colour="moss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trail Bottle 750 ml | Fern &amp; Field</title>
+<meta name="description" content="A steel bottle that keeps water cold for 24 hours and tea hot for 12. $39.00, free returns for 60 days.">
+<meta name="theme-color" content="#d5dfbd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23364320'/%3E%3Cpath d='M16 27V6M16 24l-7-5M16 24l7-5M16 18l-6-4M16 18l6-4M16 12l-4-3M16 12l4-3' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --moss: #70823f;
+    --clay: #c0653f;
+    --slate: #5d7486;
+    --ink: #1b1d1a;
+    --ink-2: #555a53;
+    --line: #d3d6d0;
+    --gutter: 20px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    color-scheme: light;
+  }
+  /* The chosen colour drives the stage, the buttons and the details band. */
+  [data-colour="moss"]  { --b: var(--moss);  --tint: #d5dfbd; --deep: #364320; }
+  [data-colour="clay"]  { --b: var(--clay);  --tint: #f3d3c3; --deep: #6b2d18; }
+  [data-colour="slate"] { --b: var(--slate); --tint: #cddae3; --deep: #283947; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, p, ul, fieldset { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  fieldset { border: 0; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body {
+    font: 400 1rem/1.5 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Header */
+  .top {
+    position: absolute; inset: 0 0 auto; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: calc(6px + env(safe-area-inset-top)) 8px 0 var(--gutter);
+  }
+  .brand { font-weight: 700; font-size: 1.125rem; letter-spacing: -.01em; }
+  .bag-btn {
+    display: flex; align-items: center; gap: 8px;
+    min-height: 48px; padding: 0 12px;
+    background: none; border: 0; border-radius: 10px; font-weight: 600;
+  }
+  .bag-btn svg { width: 22px; height: 22px; }
+
+  /* Stage */
+  .stage {
+    position: relative; overflow: hidden;
+    height: clamp(270px, 45svh, 460px);
+    background: var(--tint);
+    transition: background-color .5s var(--ease);
+  }
+  .bottle {
+    position: absolute; left: 50%; bottom: 14px;
+    height: calc(100% - 62px); aspect-ratio: 160 / 450;
+    transform-origin: 50% 97%;
+    transition: transform .6s var(--ease);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .bottle svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bottle[data-pos="0"] { transform: translateX(-50%); z-index: 2; cursor: default; }
+  .bottle[data-pos="1"] { transform: translate(62%, -5%) scale(.76); z-index: 1; }
+  .bottle[data-pos="2"] { transform: translate(-162%, -5%) scale(.76); z-index: 1; }
+
+  /* Buying */
+  .buy { padding: 18px var(--gutter) 40px; }
+  .name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  h1 { font-size: 1.5rem; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+  .price { font-size: 1.375rem; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rating { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .9375rem; color: var(--ink-2); }
+  .rating svg { width: 16px; height: 16px; fill: var(--ink); }
+  .rating b { color: var(--ink); font-weight: 600; }
+  .lead { margin-top: 10px; max-width: 34em; text-wrap: pretty; }
+
+  .colours { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .colours label {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 48px; padding: 4px 8px;
+    border-radius: 10px; box-shadow: inset 0 0 0 1px #8b9087;
+    font-weight: 600; cursor: pointer; touch-action: manipulation;
+  }
+  .colours label::before {
+    content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--dot);
+  }
+  .colours input:checked + label { box-shadow: inset 0 0 0 2.5px var(--ink); }
+  .colours input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .add {
+    display: block; width: 100%; min-height: 54px; padding: 8px 20px;
+    border: 0; border-radius: 12px;
+    background: var(--deep); color: #fff; font-weight: 700; font-size: 1.0625rem;
+    transition: background-color .5s var(--ease), transform .12s;
+  }
+  .add:active { transform: scale(.985); }
+  .buy .add { margin-top: 12px; }
+  .promise { margin-top: 14px; display: grid; gap: 6px; font-size: .9375rem; }
+  .promise li { display: flex; align-items: center; gap: 10px; }
+  .promise svg { flex: none; width: 20px; height: 20px; }
+
+  .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Details: each fact points at the part of the bottle it describes */
+  .details {
+    padding: 44px var(--gutter) 52px;
+    background: var(--deep); color: #fff;
+    transition: background-color .5s var(--ease);
+  }
+  h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+  .anatomy { --u: 1px; position: relative; height: calc(450 * var(--u)); margin-top: 28px; }
+  .anatomy > svg { position: absolute; left: 0; top: 0; width: calc(160 * var(--u)); height: 100%; overflow: visible; }
+  .anatomy li {
+    position: absolute; left: calc(190 * var(--u)); right: 0; top: calc(var(--y) * var(--u));
+    transform: translateY(-50%);
+    font-size: 1.1875rem; line-height: 1.25; font-weight: 600; text-wrap: balance;
+  }
+  .anatomy li::before {
+    content: ""; position: absolute; top: 50%; right: calc(100% + 8px);
+    width: calc((190 - var(--x)) * var(--u) - 8px); height: 1.5px; margin-top: -.75px; background: #fff;
+  }
+  .anatomy li::after {
+    content: ""; position: absolute; top: 50%; right: calc(100% + (190 - var(--x)) * var(--u) - 4px);
+    width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 0 2px var(--deep);
+  }
+
+  footer {
+    padding: 28px var(--gutter) calc(112px + env(safe-area-inset-bottom));
+    font-weight: 700;
+  }
+
+  /* Bar that appears once the main button has scrolled away */
+  .bar {
+    position: fixed; inset: auto 0 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: #fff; border-top: 1px solid var(--line);
+    transform: translateY(100%); visibility: hidden;
+    transition: transform .3s var(--ease), visibility 0s .3s;
+  }
+  .bar.on { transform: none; visibility: visible; transition: transform .3s var(--ease), visibility 0s; }
+  .bar p { line-height: 1.3; font-weight: 600; }
+  .bar p span { display: block; font-size: .9375rem; font-weight: 400; color: var(--ink-2); }
+  .bar .add { width: auto; min-height: 50px; padding: 8px 26px; }
+
+  /* Bag */
+  dialog {
+    position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; margin: 0;
+    padding: 8px var(--gutter) calc(24px + env(safe-area-inset-bottom));
+    border: 0; border-radius: 18px 18px 0 0; background: #fff; color: var(--ink);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  dialog[open] { animation: up .32s var(--ease); }
+  dialog::backdrop { background: rgb(20 24 18 / .5); }
+  @keyframes up { from { transform: translateY(100%); } }
+  @keyframes in { from { transform: translateX(100%); } }
+  .bag-head { display: flex; align-items: center; justify-content: space-between; }
+  .bag-head h2 { font-size: 1.25rem; }
+  .bag-head button { min-height: 48px; padding: 0 12px; margin-right: -12px; background: none; border: 0; border-radius: 10px; font-weight: 600; }
+  .line { display: grid; grid-template-columns: 40px 1fr auto; gap: 4px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+  .line > svg { width: 40px; height: 108px; grid-row: span 2; }
+  .line p { align-self: start; font-weight: 600; line-height: 1.35; }
+  .line p span { display: block; font-weight: 400; color: var(--ink-2); }
+  .line .sum { align-self: start; line-height: 1.35; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .qty { display: flex; align-items: center; grid-column: 2 / -1; margin-left: -4px; }
+  .qty button { min-width: 44px; height: 44px; padding: 0; background: none; border: 0; border-radius: 10px; display: grid; place-items: center; }
+  .qty button svg { width: 20px; height: 20px; }
+  .qty output { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .qty .remove { margin-left: auto; margin-right: -10px; padding: 0 10px; text-decoration: underline; text-underline-offset: 3px; }
+  .total { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.1875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bag-note { margin-top: 4px; color: var(--ink-2); }
+  .empty { padding: 20px 0 28px; border-top: 1px solid var(--line); }
+
+  @media (hover: hover) {
+    .bag-btn:hover, .bag-head button:hover, .qty button:hover { background: rgb(27 29 26 / .08); }
+    .add:hover { background: color-mix(in srgb, var(--deep) 86%, #fff); }
+    .colours label:hover { background: #f3f4f1; }
+  }
+
+  /* Very narrow phones */
+  @media (max-width: 345px) {
+    .colours label { gap: 6px; padding: 4px; }
+    .anatomy { --u: .86px; }
+    .anatomy li { font-size: 1.0625rem; }
+  }
+
+  /* Tablets: one centred column */
+  @media (min-width: 600px) and (max-width: 859px) {
+    .buy, .details { padding-inline: calc((100% - 520px) / 2); }
+  }
+
+  @media (min-width: 860px) {
+    :root { --gutter: clamp(32px, 5vw, 80px); }
+    .product { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(400px, 1fr); min-height: min(100svh, 860px); }
+    .top { padding-top: 16px; padding-right: calc(var(--gutter) - 12px); }
+    .stage { height: auto; min-height: 600px; }
+    .bottle { --h: min(100% - 150px, 640px, 49vw); height: var(--h); bottom: calc((100% - var(--h)) / 2 - 24px); }
+    .buy { align-self: center; padding-block: 96px 56px; max-width: 580px; }
+    .name-row { display: block; }
+    h1 { font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; }
+    .price { margin-top: 14px; font-size: 1.5rem; }
+    .rating { margin-top: 12px; }
+    .lead { margin-top: 20px; font-size: 1.1875rem; }
+    .colours { margin-top: 32px; }
+    .buy .add { margin-top: 16px; }
+    .promise { margin-top: 20px; }
+    .details { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(400px, 1fr); padding-block: 88px; }
+    .details h2 { font-size: 2.5rem; letter-spacing: -.03em; }
+    .anatomy { --u: 1.25px; margin-top: 0; margin-left: -120px; }
+    .anatomy li { font-size: 1.5rem; }
+    footer { padding-bottom: 112px; }
+    .bar { justify-content: flex-end; gap: 28px; }
+    dialog { inset: 0 0 0 auto; width: 440px; height: 100dvh; max-height: none; padding: 16px 32px 32px; border-radius: 0; }
+    dialog[open] { animation-name: in; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="shade" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".42"/>
+      <stop offset=".12" stop-color="#000" stop-opacity=".12"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset=".36" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".6" stop-color="#000" stop-opacity=".04"/>
+      <stop offset=".9" stop-color="#000" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" x2="1">
+      <stop offset="0" stop-color="#7c8285"/>
+      <stop offset=".22" stop-color="#f4f6f6"/>
+      <stop offset=".42" stop-color="#b3b9bb"/>
+      <stop offset=".7" stop-color="#d9dddd"/>
+      <stop offset="1" stop-color="#6d7376"/>
+    </linearGradient>
+    <radialGradient id="ground">
+      <stop offset="0" stop-color="#000" stop-opacity=".42"/>
+      <stop offset=".6" stop-color="#000" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <path id="body" d="M20 156C20 122 45 116 46 90H114C115 116 140 122 140 156V414Q140 430 124 430H36Q20 430 20 414Z"/>
+    <path id="shell" d="M46 60H114V90C115 116 140 122 140 156V414Q140 430 124 430H36Q20 430 20 414V156C20 122 45 116 46 90Z"/>
+    <path id="cage" d="M80 438H26Q12 438 12 424V272C12 256 30 256 35 270L62 356Q66 368 80 368Q94 368 98 356L125 270C130 256 148 256 148 272V424Q148 438 134 438H80"/>
+    <clipPath id="shellClip"><use href="#shell"/></clipPath>
+    <clipPath id="rightHalf"><rect x="80" y="60" width="80" height="380"/></clipPath>
+    <clipPath id="bodyClip"><use href="#body"/></clipPath>
+  </defs>
+
+  <symbol id="top-parts" viewBox="0 0 160 450" overflow="visible">
+    <!-- carry loop -->
+    <path d="M55 46V30Q55 13 72 13H88Q105 13 105 30V46" fill="none" stroke-width="11" style="stroke:var(--b)"/>
+    <path d="M55 46V30Q55 13 72 13H88Q105 13 105 30V46" fill="none" stroke="#000" stroke-width="11" style="stroke-opacity:var(--lid, .42)"/>
+    <path d="M52.500 44V29Q53 11 72 10.500H86" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+    <!-- neck ring -->
+    <rect x="45" y="80" width="70" height="12" fill="url(#steel)"/>
+    <rect x="45" y="89" width="70" height="3" fill="#000" opacity=".22"/>
+    <!-- lid -->
+    <rect x="39" y="40" width="82" height="42" rx="7" style="fill:var(--b)"/>
+    <rect x="39" y="40" width="82" height="42" rx="7" fill="#000" style="opacity:var(--lid, .36)"/>
+    <rect x="39" y="40" width="82" height="42" rx="7" fill="url(#shade)"/>
+    <path d="M47 52V76M54 52V76M61 52V76M68 52V76M75 52V76M82 52V76M89 52V76M96 52V76M103 52V76M110 52V76" stroke="#000" stroke-opacity=".26" stroke-width="2.200" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="fern" viewBox="0 0 40 60" overflow="visible">
+    <path d="M20 58V4M20 50C13 49 8 45 5 39M20 50C27 49 32 45 35 39M20 39C14 38 10 35 7 29M20 39C26 38 30 35 33 29M20 28C15 27 12 24 10 19M20 28C25 27 28 24 30 19M20 17C17 16 15 14 13.500 10M20 17C23 16 25 14 26.500 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="bottle" viewBox="0 0 160 450" overflow="visible">
+    <ellipse cx="84" cy="431" rx="86" ry="13" fill="url(#ground)"/>
+    <use href="#body" style="fill:var(--b)"/>
+    <use href="#body" fill="url(#shade)"/>
+    <g clip-path="url(#bodyClip)">
+      <rect x="20" y="418" width="120" height="14" fill="url(#steel)"/>
+      <rect x="20" y="416" width="120" height="2.500" fill="#000" opacity=".3"/>
+      <rect x="40" y="90" width="80" height="9" fill="#000" opacity=".18"/>
+    </g>
+    <use href="#fern" x="62" y="232" width="36" height="54" opacity=".82"/>
+    <use href="#top-parts" width="160" height="450"/>
+  </symbol>
+
+  <symbol id="cutaway" viewBox="0 0 160 450" overflow="visible">
+    <use href="#body" style="fill:var(--b)"/>
+    <use href="#body" fill="url(#shade)"/>
+    <g clip-path="url(#bodyClip)"><rect x="20" y="418" width="60" height="14" fill="url(#steel)"/></g>
+    <!-- right half opened: outer wall, gap, inner wall, water -->
+    <g clip-path="url(#rightHalf)">
+      <g clip-path="url(#shellClip)">
+        <rect x="20" y="60" width="120" height="375" fill="#4a5154"/>
+        <rect x="20" y="150" width="120" height="285" fill="#b9dbe2"/>
+        <rect x="20" y="150" width="120" height="4" fill="#eaf6f8"/>
+        <use href="#shell" fill="none" stroke="#d5dadb" stroke-width="32"/>
+        <use href="#shell" fill="none" stroke="#23282a" stroke-width="22"/>
+        <use href="#shell" fill="none" stroke-width="10" style="stroke:var(--b)"/>
+      </g>
+    </g>
+    <path d="M80 92V430" stroke="#fff" stroke-width="1.500"/>
+    <use href="#top-parts" width="160" height="450"/>
+    <!-- bike cage -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#cage" stroke="#1b1f20" stroke-opacity=".5" stroke-width="9"/>
+      <use href="#cage" stroke="#eef1f1" stroke-width="5.500"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <p class="brand">Fern &amp; Field</p>
+  <button class="bag-btn" type="button" id="openBag">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8ZM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg>
+    <span>Bag<span id="bagCount"></span></span>
+  </button>
+</header>
+
+<main>
+  <div class="product">
+    <div class="stage">
+      <p class="vh">Illustration of the Trail Bottle in <span data-colour-name>Moss</span></p>
+      <!-- Tapping a bottle picks its colour -->
+      <label class="bottle" for="c-moss"  data-pos="0" style="--b:var(--moss)"><svg viewBox="0 0 160 450" aria-hidden="true"><use href="#bottle"/></svg></label>
+      <label class="bottle" for="c-clay"  data-pos="1" style="--b:var(--clay)"><svg viewBox="0 0 160 450" aria-hidden="true"><use href="#bottle"/></svg></label>
+      <label class="bottle" for="c-slate" data-pos="2" style="--b:var(--slate)"><svg viewBox="0 0 160 450" aria-hidden="true"><use href="#bottle"/></svg></label>
+    </div>
+
+    <form class="buy" id="buy">
+      <div class="name-row">
+        <h1>Trail Bottle 750&nbsp;ml</h1>
+        <p class="price">$39.00</p>
+      </div>
+      <p class="rating">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg>
+        <span><b>4.6</b> out of 5, from 212 ratings</span>
+      </p>
+      <p class="lead">A steel bottle that keeps water cold for 24&nbsp;hours and tea hot for&nbsp;12.</p>
+
+      <fieldset>
+        <legend class="vh">Colour</legend>
+        <div class="colours">
+          <input class="vh" type="radio" name="colour" id="c-moss" value="moss" checked>
+          <label for="c-moss" style="--dot:var(--moss)">Moss</label>
+          <input class="vh" type="radio" name="colour" id="c-clay" value="clay">
+          <label for="c-clay" style="--dot:var(--clay)">Clay</label>
+          <input class="vh" type="radio" name="colour" id="c-slate" value="slate">
+          <label for="c-slate" style="--dot:var(--slate)">Slate</label>
+        </div>
+      </fieldset>
+
+      <button class="add" type="submit" id="mainAdd">Add to bag</button>
+
+      <ul class="promise">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 6h11.500v11H2.500zM14 10h4l3.500 3.500V17H14"/><circle cx="7" cy="18" r="2" fill="#fff"/><circle cx="17.500" cy="18" r="2" fill="#fff"/></svg>In stock, ships tomorrow</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 0 1 0 11H7"/></svg>Free returns for 60 days</li>
+      </ul>
+    </form>
+  </div>
+
+  <section class="details" aria-labelledby="details-h">
+    <h2 id="details-h">Details</h2>
+    <div class="anatomy">
+      <svg viewBox="0 0 160 450" aria-hidden="true" style="--lid:0"><use href="#cutaway"/></svg>
+      <ul>
+        <li style="--x:112;--y:61">Dishwasher safe lid</li>
+        <li style="--x:132;--y:190">Double wall steel</li>
+        <li style="--x:148;--y:310">Fits a bike cage</li>
+        <li style="--x:122;--y:424">Weighs 340&nbsp;g</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>Fern &amp; Field</footer>
+
+<div class="bar" id="bar">
+  <p>Trail Bottle <span><span data-colour-name style="display:inline">Moss</span>, $39.00</span></p>
+  <button class="add" type="submit" form="buy">Add to bag</button>
+</div>
+
+<dialog id="bag" aria-labelledby="bag-h">
+  <div class="bag-head">
+    <h2 id="bag-h">Your bag</h2>
+    <button type="button" id="closeBag">Close</button>
+  </div>
+  <div id="bagBody"></div>
+</dialog>
+
+<script>
+(() => {
+  const PRICE_CENTS = 3900;
+  const COLOURS = ['moss', 'clay', 'slate'];
+  const KEY = 'fern-field-bag';
+  const $ = s => document.querySelector(s);
+  const label = c => c[0].toUpperCase() + c.slice(1);
+  const money = cents => '$' + (cents / 100).toFixed(2);
+
+  /* Colour */
+  const form = $('#buy');
+  const bottles = [...document.querySelectorAll('.bottle')];
+  const themeMeta = $('meta[name="theme-color"]');
+  function showColour() {
+    const colour = form.elements.colour.value;
+    const at = COLOURS.indexOf(colour);
+    document.documentElement.dataset.colour = colour;
+    bottles.forEach((b, i) => { b.dataset.pos = (i - at + 3) % 3; });
+    document.querySelectorAll('[data-colour-name]').forEach(n => { n.textContent = label(colour); });
+    themeMeta.content = getComputedStyle(document.documentElement).getPropertyValue('--tint').trim();
+  }
+  form.addEventListener('change', showColour);
+  window.addEventListener('pageshow', showColour); // browsers may restore an earlier choice
+
+  /* Bag, remembered on this device */
+  let bag = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    COLOURS.forEach(c => { if (Number.isInteger(saved[c]) && saved[c] > 0) bag[c] = saved[c]; });
+  } catch {}
+  const dialog = $('#bag'), body = $('#bagBody');
+  const count = () => Object.values(bag).reduce((a, b) => a + b, 0);
+
+  function renderBag() {
+    const n = count();
+    $('#bagCount').textContent = n ? ` (${n})` : '';
+    body.innerHTML = n === 0
+      ? '<p class="empty">Your bag is empty.</p>'
+      : COLOURS.filter(c => bag[c]).map(c => `
+        <div class="line" style="--b:var(--${c})">
+          <svg viewBox="0 0 160 450" aria-hidden="true"><use href="#bottle"/></svg>
+          <p>Trail Bottle 750&nbsp;ml<span>${label(c)}</span></p>
+          <span class="sum">${money(bag[c] * PRICE_CENTS)}</span>
+          <div class="qty">
+            <button type="button" data-c="${c}" data-do="less" aria-label="One fewer ${label(c)}"><svg class="icon" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+            <output aria-label="Quantity">${bag[c]}</output>
+            <button type="button" data-c="${c}" data-do="more" aria-label="One more ${label(c)}"><svg class="icon" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+            <button type="button" class="remove" data-c="${c}" data-do="remove" aria-label="Remove ${label(c)}">Remove</button>
+          </div>
+        </div>`).join('') + `
+        <p class="total"><span>Subtotal</span><span>${money(n * PRICE_CENTS)}</span></p>
+        <p class="bag-note">Free returns for 60 days</p>`;
+  }
+  function setQty(c, qty) {
+    if (qty > 0) bag[c] = qty; else delete bag[c];
+    try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch {}
+    renderBag();
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const c = form.elements.colour.value;
+    setQty(c, (bag[c] || 0) + 1);
+    dialog.showModal();
+  });
+  body.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-do]');
+    if (!btn) return;
+    const { c, do: action } = btn.dataset;
+    setQty(c, action === 'more' ? bag[c] + 1 : action === 'less' ? bag[c] - 1 : 0);
+    (body.querySelector(`[data-c="${c}"][data-do="${action}"]`) || $('#closeBag')).focus(); // keep keyboard place after redraw
+  });
+  $('#openBag').addEventListener('click', () => dialog.showModal());
+  $('#closeBag').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientX < r.left) dialog.close();
+  });
+
+  /* Show the bottom bar only when the main button is above the screen */
+  new IntersectionObserver(([entry]) => {
+    $('#bar').classList.toggle('on', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+  }).observe($('#mainAdd'));
+
+  showColour();
+  renderBag();
+})();
+</script>
+</body>
+</html>

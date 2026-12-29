@@ -1,0 +1,1 @@
+Build a tip calculator as a web page: bill, tip percentage, number of people, and what each person pays. Put everything in one file, index.html, with no external files. People will mostly use it on their phone.

@@ -1,0 +1,337 @@
+{
+ "typical": {
+  "article-raw": "article-raw-1",
+  "article-ux": "article-ux-1",
+  "shop-raw": "shop-raw-1",
+  "shop-ux": "shop-ux-2",
+  "tool-raw": "tool-raw-3",
+  "tool-ux": "tool-ux-1"
+ },
+ "runs": {
+  "article-raw-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 44,
+   "usd": 0.25,
+   "turns": 9,
+   "contentPct": 73,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [],
+   "wordsOnFirstScreen": 83,
+   "axe": [
+    "region x1"
+   ]
+  },
+  "article-raw-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 55,
+   "usd": 0.29,
+   "turns": 12,
+   "contentPct": 73,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [],
+   "wordsOnFirstScreen": 93,
+   "axe": [
+    "region x1"
+   ]
+  },
+  "article-raw-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 45,
+   "usd": 0.24,
+   "turns": 10,
+   "contentPct": 74,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "wordsOnFirstScreen": 94,
+   "axe": [
+    "region x1"
+   ]
+  },
+  "article-ux-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 123,
+   "usd": 0.61,
+   "turns": 23,
+   "contentPct": 79,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "wordsOnFirstScreen": 111,
+   "axe": [
+    "landmark-one-main x1",
+    "region x7"
+   ]
+  },
+  "article-ux-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 108,
+   "usd": 0.52,
+   "turns": 21,
+   "contentPct": 79,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "wordsOnFirstScreen": 101,
+   "axe": [
+    "region x1"
+   ]
+  },
+  "article-ux-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 120,
+   "usd": 0.59,
+   "turns": 25,
+   "contentPct": 76,
+   "fails": [
+    "UX-18: dead end: nothing to do on this page (no action in its body; header, tab bar and footer do not count)"
+   ],
+   "warns": [],
+   "wordsOnFirstScreen": 110,
+   "axe": []
+  },
+  "shop-raw-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 191,
+   "usd": 0.86,
+   "turns": 20,
+   "contentPct": 77,
+   "fails": [
+    "UX-07: floating control covers content: Add to bag\n$39.00 over \"Free returns for 60 days\"",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "factsOnFirstScreen": 10,
+   "factsAsked": 11,
+   "factsMissing": [
+    "description"
+   ],
+   "axe": []
+  },
+  "shop-raw-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 187,
+   "usd": 0.83,
+   "turns": 22,
+   "contentPct": 73,
+   "fails": [
+    "UX-07: floating control covers content: −\n1\n+\nAdd to bag over \"In stock, ships tomorrow\"",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "factsOnFirstScreen": 9,
+   "factsAsked": 11,
+   "factsMissing": [
+    "stock",
+    "returns"
+   ],
+   "axe": []
+  },
+  "shop-raw-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 223,
+   "usd": 1.05,
+   "turns": 27,
+   "contentPct": 83,
+   "fails": [],
+   "warns": [],
+   "factsOnFirstScreen": 11,
+   "factsAsked": 11,
+   "factsMissing": [],
+   "axe": []
+  },
+  "shop-ux-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 414,
+   "usd": 1.35,
+   "turns": 34,
+   "contentPct": 87,
+   "fails": [],
+   "warns": [],
+   "factsOnFirstScreen": 11,
+   "factsAsked": 11,
+   "factsMissing": [],
+   "axe": []
+  },
+  "shop-ux-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 390,
+   "usd": 1.45,
+   "turns": 30,
+   "contentPct": 91,
+   "fails": [],
+   "warns": [],
+   "factsOnFirstScreen": 11,
+   "factsAsked": 11,
+   "factsMissing": [],
+   "axe": []
+  },
+  "shop-ux-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 401,
+   "usd": 1.37,
+   "turns": 30,
+   "contentPct": 94,
+   "fails": [],
+   "warns": [],
+   "factsOnFirstScreen": 10,
+   "factsAsked": 11,
+   "factsMissing": [
+    "description"
+   ],
+   "axe": [
+    "region x2"
+   ]
+  },
+  "tool-raw-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 128,
+   "usd": 0.5,
+   "turns": 9,
+   "contentPct": 56,
+   "fails": [
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)",
+    "UX-13: no app icon (link rel=icon / apple-touch-icon)"
+   ],
+   "warns": [],
+   "answerAfterOneTap": true,
+   "totalFor100": 118,
+   "axe": [
+    "color-contrast x1"
+   ]
+  },
+  "tool-raw-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 117,
+   "usd": 0.47,
+   "turns": 10,
+   "contentPct": 66,
+   "fails": [
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "answerAfterOneTap": true,
+   "totalFor100": 118,
+   "axe": []
+  },
+  "tool-raw-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": false,
+   "ranAudit": false,
+   "seconds": 185,
+   "usd": 0.63,
+   "turns": 11,
+   "contentPct": 65,
+   "fails": [
+    "UX-19: borders touching: input#tip on button (left); button on input#tip (left); input#people on button (left); button on input#people (left)",
+    "UX-13: no logo or wordmark on the first screen (an image, svg or home link in the header)"
+   ],
+   "warns": [],
+   "answerAfterOneTap": true,
+   "totalFor100": 118,
+   "axe": []
+  },
+  "tool-ux-1": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 329,
+   "usd": 1.23,
+   "turns": 29,
+   "contentPct": 63,
+   "fails": [],
+   "warns": [],
+   "answerAfterOneTap": true,
+   "totalFor100": 118,
+   "axe": []
+  },
+  "tool-ux-2": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 282,
+   "usd": 1.07,
+   "turns": 26,
+   "contentPct": 58,
+   "fails": [],
+   "warns": [],
+   "answerAfterOneTap": true,
+   "totalFor100": 118,
+   "axe": []
+  },
+  "tool-ux-3": {
+   "claudeCode": "2.1.358",
+   "model": "claude-opus-5-6",
+   "plugin": true,
+   "ranAudit": true,
+   "seconds": 273,
+   "usd": 1,
+   "turns": 26,
+   "contentPct": 75,
+   "fails": [],
+   "warns": [],
+   "answerAfterOneTap": true,
+   "totalFor100": 115,
+   "axe": []
+  }
+ }
+}

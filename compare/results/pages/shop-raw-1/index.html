@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trail Bottle 750 ml | Fern &amp; Field</title>
+<meta name="description" content="A steel bottle that keeps water cold for 24 hours and tea hot for 12.">
+<meta name="theme-color" content="#93a06b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2393a06b'/%3E%3Cpath d='M13 5h6v4c3 1 4 3 4 6v10a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V15c0-3 1-5 4-6z' fill='%23516032'/%3E%3C/svg%3E">
+<style>
+  /* Registered so the whole page can fade from one colour to the next. */
+  @property --stage  { syntax: "<color>"; inherits: true; initial-value: #93a06b; }
+  @property --bottle { syntax: "<color>"; inherits: true; initial-value: #516032; }
+  @property --ink    { syntax: "<color>"; inherits: true; initial-value: #171c0d; }
+
+  :root {
+    color-scheme: light;
+    --stage: #93a06b;
+    --bottle: #516032;
+    --ink: #171c0d;
+    --quiet: color-mix(in srgb, var(--ink) 72%, white);
+    --line: color-mix(in srgb, var(--ink) 16%, white);
+    --gutter: 20px;
+    --bar: 84px;
+    transition: --stage .35s ease, --bottle .35s ease, --ink .35s ease;
+  }
+  :root[data-colour="Clay"]  { --stage: #d6926f; --bottle: #a34a2c; --ink: #2a1008; }
+  :root[data-colour="Slate"] { --stage: #97a7b5; --bottle: #43566a; --ink: #0f1820; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, p, ul, fieldset { margin: 0; padding: 0; }
+  ul { list-style: none; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1rem/1.5 "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+  }
+
+  /* Stage: title and bottle share one colour field */
+  .stage {
+    background: var(--stage);
+    height: clamp(350px, 62svh, 580px);
+    padding: calc(16px + env(safe-area-inset-top)) var(--gutter) 0;
+    display: grid;
+    grid-template: auto 1fr / 1fr auto;
+    column-gap: 12px;
+    overflow: hidden;
+  }
+  .store { font-weight: 600; font-size: 1.0625rem; }
+  .title { align-self: end; padding-bottom: 28px; }
+  h1 {
+    font-size: clamp(2.5rem, 13vw, 4.25rem);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.035em;
+  }
+  h1 span { display: block; white-space: nowrap; }
+  h1 .size { font-weight: 400; }
+  .price { margin-top: 18px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+  .rating { margin-top: 8px; font-size: .9375rem; line-height: 1.35; }
+  .stars { display: block; width: 96px; height: 18px; margin-bottom: 4px; }
+
+  .bottle {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-height: 0;
+    height: 100%;
+    padding-bottom: 14px;
+    margin-right: 4px;
+  }
+  .bottle svg { display: block; height: 100%; width: auto; overflow: visible; }
+  .paint { fill: var(--bottle); }
+  .lid { fill: color-mix(in srgb, var(--bottle) 52%, #0c0d0c); }
+  .loop { stroke: color-mix(in srgb, var(--bottle) 52%, #0c0d0c); }
+
+  /* Everything after the stage */
+  .info { padding: 22px var(--gutter) 40px; }
+
+  fieldset { border: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+  .colours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .colours label { position: relative; display: block; cursor: pointer; }
+  .colours input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chip {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 52px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 45%, white);
+  }
+  .chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--dot); flex: none; }
+  input:checked + .chip { box-shadow: inset 0 0 0 2.5px var(--bottle); font-weight: 600; }
+  input:focus-visible + .chip { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .promise { margin-top: 18px; }
+  .promise p + p { color: var(--quiet); }
+  .promise p:first-child { font-weight: 600; }
+
+  .lede {
+    margin-top: 44px;
+    font-size: clamp(1.75rem, 7.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  h2 { margin-top: 40px; font-size: 1rem; font-weight: 600; }
+  .details { margin-top: 8px; }
+  .details li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 1.0625rem; }
+
+  /* Buy control: pinned to the thumb on phones, in the column on wide screens */
+  .buy {
+    position: fixed; inset: auto 0 0; z-index: 1;
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--line);
+  }
+  .buy button { font-family: inherit; color: #fff; background: var(--bottle); border: 0; cursor: pointer; touch-action: manipulation; }
+  .buy button:active { background: color-mix(in srgb, var(--bottle) 82%, black); }
+  .buy button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (hover: hover) {
+    .buy button:hover { background: color-mix(in srgb, var(--bottle) 88%, black); }
+    .colours label:hover .chip { background: color-mix(in srgb, var(--stage) 18%, white); }
+  }
+  .add {
+    width: 100%; min-height: 59px; padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-radius: 14px;
+    font-size: 1.125rem; font-weight: 600;
+  }
+  .in-bag { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 59px; }
+  .in-bag p { line-height: 1.35; }
+  .in-bag p strong { display: block; font-weight: 600; }
+  .in-bag p span { color: var(--quiet); font-size: .9375rem; }
+  .stepper { display: flex; align-items: center; flex: none; }
+  .stepper button { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; }
+  .stepper output { min-width: 44px; text-align: center; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Tablets and phones on their side: same stack, more air */
+  @media (min-width: 600px) {
+    :root { --gutter: 40px; }
+    .bottle { margin-right: 8vw; }
+  }
+
+  /* Phone on its side */
+  @media (min-width: 600px) and (max-width: 959px) and (max-height: 480px) {
+    :root { --bar: 69px; }
+    .stage { height: 312px; }
+    .title { padding-bottom: 14px; }
+    h1 { font-size: 2.75rem; }
+    .price { margin-top: 12px; }
+    .buy { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+    .add, .in-bag { min-height: 52px; }
+  }
+
+  @media (min-width: 960px) {
+    :root { --gutter: clamp(40px, 4.5vw, 80px); }
+    body { padding: 0; display: grid; grid-template-columns: 56fr 44fr; }
+    .stage { position: sticky; top: 0; height: 100svh; min-height: 520px; padding-top: 32px; }
+    .store { font-size: 1.25rem; }
+    .title { padding-bottom: 52px; }
+    h1 { font-size: clamp(3.75rem, 6.6vw, 7rem); }
+    .price { font-size: 2rem; margin-top: 28px; }
+    .rating { font-size: 1rem; }
+    .bottle { padding: 12px 0 44px; margin-right: 1vw; }
+    .info {
+      padding-block: 64px;
+      width: 100%; max-width: calc(480px + 2 * var(--gutter));
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .buy { position: static; order: 1; padding: 0; margin-top: 24px; border: 0; }
+    .promise { order: 2; }
+    .lede { order: 3; margin-top: 56px; font-size: 2.125rem; }
+    .more { order: 4; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="stage">
+  <p class="store">Fern &amp; Field</p>
+
+  <div class="title">
+    <h1><span>Trail</span> <span>Bottle</span> <span class="size">750 ml</span></h1>
+    <p class="price">$39.00</p>
+    <div class="rating">
+      <svg class="stars" viewBox="0 0 96 18" aria-hidden="true">
+        <defs>
+          <path id="star" d="M9 1.2l2.4 5 5.5.7-4 3.8 1 5.4L9 13.5l-4.900 2.600 1-5.400-4-3.800 5.500-.700z"/>
+          <g id="row"><use href="#star"/><use href="#star" x="19.500"/><use href="#star" x="39"/><use href="#star" x="58.500"/><use href="#star" x="78"/></g>
+          <!-- four full stars, then 60% of the fifth -->
+          <clipPath id="score"><rect width="88.200" height="18"/></clipPath>
+        </defs>
+        <use href="#row" fill="var(--ink)" opacity=".25"/>
+        <use href="#row" fill="var(--ink)" clip-path="url(#score)"/>
+      </svg>
+      <span>4.6 <span class="sr">out of 5</span> from 212&nbsp;ratings</span>
+    </div>
+  </div>
+
+  <!-- Drawn stand-in for a product photo. Swap this div's contents for an image when there is one. -->
+  <div class="bottle">
+    <svg id="art" viewBox="0 0 200 640" width="200" height="640" role="img" aria-label="Drawing of the Trail Bottle in Moss">
+      <defs>
+        <linearGradient id="round">
+          <stop offset="0" stop-color="#000" stop-opacity=".42"/>
+          <stop offset=".09" stop-color="#000" stop-opacity=".16"/>
+          <stop offset=".2" stop-color="#fff" stop-opacity=".3"/>
+          <stop offset=".29" stop-color="#fff" stop-opacity=".24"/>
+          <stop offset=".44" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".66" stop-color="#000" stop-opacity=".1"/>
+          <stop offset=".92" stop-color="#000" stop-opacity=".46"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+        </linearGradient>
+        <linearGradient id="steel">
+          <stop offset="0" stop-color="#6d7274"/>
+          <stop offset=".16" stop-color="#d5d9da"/>
+          <stop offset=".25" stop-color="#fafbfb"/>
+          <stop offset=".4" stop-color="#b4babc"/>
+          <stop offset=".62" stop-color="#83898b"/>
+          <stop offset=".8" stop-color="#d0d5d6"/>
+          <stop offset="1" stop-color="#5b6062"/>
+        </linearGradient>
+        <linearGradient id="shoulder" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+          <stop offset=".22" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".8" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".2"/>
+        </linearGradient>
+        <radialGradient id="shade">
+          <stop offset="0" stop-color="#000" stop-opacity=".5"/>
+          <stop offset=".6" stop-color="#000" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0"/>
+        </radialGradient>
+        <path id="body" d="M58 140C58 168 18 172 18 226V600H182V226C182 172 142 168 142 140Z"/>
+        <path id="cap" d="M50 62Q50 48 64 48H136Q150 48 150 62V124H50Z"/>
+      </defs>
+
+      <ellipse cx="112" cy="621" rx="128" ry="17" fill="url(#shade)"/>
+
+      <path class="loop" d="M68 54V36Q68 13 91 13H109Q132 13 132 36V54" fill="none" stroke-width="15"/>
+      <path d="M64.500 50V36Q64.500 9.500 91 9.500H107" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2.500" stroke-linecap="round"/>
+
+      <use href="#cap" class="lid"/>
+      <g stroke="#000" stroke-opacity=".3" stroke-width="2.500">
+        <path d="M58 68V116M66 68V116M76 68V116M88 68V116M100 68V116M112 68V116M124 68V116M134 68V116M142 68V116"/>
+      </g>
+      <use href="#cap" fill="url(#round)"/>
+
+      <rect x="56" y="124" width="88" height="18" fill="url(#steel)"/>
+      <path d="M56 125.500H144" stroke="#000" stroke-opacity=".4" stroke-width="3"/>
+
+      <use href="#body" class="paint"/>
+      <use href="#body" fill="url(#round)"/>
+      <use href="#body" fill="url(#shoulder)"/>
+
+      <path d="M18 600H182V612Q182 624 170 624H30Q18 624 18 612Z" fill="url(#steel)"/>
+      <path d="M18 601H182" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+    </svg>
+  </div>
+</header>
+
+<main class="info">
+  <fieldset>
+    <legend>Colour</legend>
+    <div class="colours">
+      <label><input type="radio" name="colour" value="Moss" checked><span class="chip" style="--dot:#516032"><i></i>Moss</span></label>
+      <label><input type="radio" name="colour" value="Clay"><span class="chip" style="--dot:#a34a2c"><i></i>Clay</span></label>
+      <label><input type="radio" name="colour" value="Slate"><span class="chip" style="--dot:#43566a"><i></i>Slate</span></label>
+    </div>
+  </fieldset>
+
+  <div class="promise">
+    <p>In stock, ships tomorrow</p>
+    <p>Free returns for 60 days</p>
+  </div>
+
+  <p class="lede">A steel bottle that keeps water cold for 24&nbsp;hours and tea hot for&nbsp;12.</p>
+
+  <div class="more">
+    <h2>Details</h2>
+    <ul class="details">
+      <li>Double wall steel</li>
+      <li>Weighs 340 g</li>
+      <li>Fits a bike cage</li>
+      <li>Dishwasher safe lid</li>
+    </ul>
+  </div>
+
+  <div class="buy" role="group" aria-label="Buy">
+    <button class="add" id="add" type="button"><span id="addLabel">Add to bag</span> <span>$39.00</span></button>
+    <div class="in-bag" id="inBag" hidden>
+      <p><strong id="line"></strong><span id="total"></span></p>
+      <div class="stepper">
+        <button type="button" id="less" aria-label="Remove one">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+        </button>
+        <output id="qty">1</output>
+        <button type="button" id="more" aria-label="Add one more">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="sr" id="say" role="status"></p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const PRICE_CENTS = 3900;
+  const COLOURS = ["Moss", "Clay", "Slate"];
+  const KEY = "fern-field-bag:trail-bottle-750";
+  const $ = id => document.getElementById(id);
+  const radios = [...document.querySelectorAll('input[name="colour"]')];
+
+  const bag = { Moss: 0, Clay: 0, Slate: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    for (const c of COLOURS) if (Number.isInteger(saved[c]) && saved[c] > 0) bag[c] = saved[c];
+    if (COLOURS.includes(saved.colour)) radios.find(r => r.value === saved.colour).checked = true;
+  } catch {}
+
+  const colour = () => radios.find(r => r.checked).value;
+  const count = () => COLOURS.reduce((n, c) => n + bag[c], 0);
+  const money = cents => "$" + (cents / 100).toFixed(2);
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ ...bag, colour: colour() })); } catch {}
+  }
+
+  function render() {
+    const c = colour(), n = bag[c], all = count();
+    document.documentElement.dataset.colour = c;
+    $("art").setAttribute("aria-label", `Drawing of the Trail Bottle in ${c}`);
+    document.querySelector('meta[name="theme-color"]').content =
+      { Moss: "#93a06b", Clay: "#d6926f", Slate: "#97a7b5" }[c];
+
+    $("add").hidden = n > 0;
+    $("inBag").hidden = n === 0;
+    $("addLabel").textContent = all > 0 ? `Add ${c} too` : "Add to bag";
+    $("qty").textContent = n;
+    $("line").textContent = `${c} in bag`;
+    $("total").textContent = all > n
+      ? `${all} in all, ${money(all * PRICE_CENTS)}`
+      : `Total ${money(all * PRICE_CENTS)}`;
+  }
+
+  function change(by) {
+    const c = colour();
+    bag[c] = Math.max(0, bag[c] + by);
+    save();
+    render();
+    $("say").textContent = bag[c]
+      ? `${bag[c]} ${c} in your bag. ${$("total").textContent}.`
+      : `${c} removed from your bag.`;
+    // Connect the shop's real bag here: detail holds the quantity of each colour.
+    document.dispatchEvent(new CustomEvent("bag:change", { detail: { ...bag } }));
+  }
+
+  // The button and the stepper replace each other, so hand focus across.
+  $("add").addEventListener("click", () => { change(1); $("more").focus({ preventScroll: true }); });
+  $("more").addEventListener("click", () => change(1));
+  $("less").addEventListener("click", () => {
+    change(-1);
+    if (!bag[colour()]) $("add").focus({ preventScroll: true });
+  });
+  radios.forEach(r => r.addEventListener("change", () => { save(); render(); }));
+  addEventListener("pageshow", render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "store": "Fern & Field",
+  "name": "Trail Bottle 750 ml",
+  "price": "$39.00",
+  "colours": ["Moss", "Clay", "Slate"],
+  "stock": "In stock, ships tomorrow",
+  "description": "A steel bottle that keeps water cold for 24 hours and tea hot for 12.",
+  "details": ["Double wall steel", "Weighs 340 g", "Fits a bike cage", "Dishwasher safe lid"],
+  "returns": "Free returns for 60 days",
+  "rating": { "average": 4.6, "count": 212 }
+}

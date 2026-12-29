@@ -1,0 +1,7 @@
+{
+  "name": "claude-code-ux-compare",
+  "private": true,
+  "type": "module",
+  "description": "Only for repeating the comparison: axe-core checks both sides with rules that are not ours",
+  "dependencies": { "axe-core": "4.14.1" }
+}

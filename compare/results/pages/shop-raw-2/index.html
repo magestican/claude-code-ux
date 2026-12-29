@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en" data-colour="moss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trail Bottle 750 ml | Fern & Field</title>
+<meta name="description" content="A steel bottle that keeps water cold for 24 hours and tea hot for 12. $39.00, free returns for 60 days.">
+<meta name="theme-color" content="#cdd5b4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='10' y='10' width='12' height='20' rx='3' fill='%235f6f3a'/%3E%3Crect x='12' y='3' width='8' height='6' rx='2' fill='%232c3420'/%3E%3C/svg%3E">
+<style>
+  /* Each colour sets the bottle, its lid, the scene behind it, and the accent used for controls. */
+  :root, [data-colour="moss"] { --bottle: #66763f; --deep: #414d26; --sky: #cdd5b4; --ground: #b5c096; }
+  [data-colour="clay"]        { --bottle: #b8623f; --deep: #7d3a20; --sky: #ebcbb8; --ground: #dcb099; }
+  [data-colour="slate"]       { --bottle: #5b6e7d; --deep: #364653; --sky: #c9d3da; --ground: #afbdc7; }
+
+  :root {
+    --ink: #1b1f1a;
+    --soft: #555c53;
+    --line: #dcdfda;
+    --gutter: 20px;
+    --bar: 76px;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 1.0625rem/1.5 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+  }
+  h1, h2, p, ul, fieldset { margin: 0; padding: 0; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* Header sits on top of the scene */
+  header {
+    position: absolute; inset: 0 0 auto; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: calc(8px + env(safe-area-inset-top)) var(--gutter) 0;
+  }
+  .store { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
+  .bag-open { min-height: 44px; min-width: 44px; padding: 0 10px; margin-right: -10px; font-weight: 600; }
+
+  /* Scene */
+  .scene {
+    position: relative; overflow: hidden;
+    height: clamp(230px, 45svh, 460px);
+    background: var(--sky);
+    transition: background-color .35s;
+  }
+  .scene::before {
+    content: ""; position: absolute; left: -30%; right: -30%; top: 70%; height: 90%;
+    border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+    background: var(--ground);
+    transition: background-color .35s;
+  }
+  .scene svg {
+    position: absolute; bottom: 7%; left: 50%; height: 77%; width: auto;
+    transform: translateX(-50%); overflow: visible;
+  }
+  .paint { fill: var(--bottle); transition: fill .35s; }
+  .lid { fill: var(--deep); transition: fill .35s; }
+  .loop { fill: none; stroke: var(--deep); stroke-width: 11; transition: stroke .35s; }
+
+  /* Product information */
+  .info { padding: 22px var(--gutter) 48px; }
+  h1 { font-size: clamp(1.75rem, 7.6vw, 2.75rem); line-height: 1.1; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+  .facts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 8px; }
+  .price { font-size: 1.375rem; font-weight: 600; }
+  .rating { display: flex; align-items: center; gap: 8px; font-size: 1rem; color: var(--soft); }
+  .stars { width: 90px; height: 18px; flex: none; }
+  .blurb { margin-top: 12px; max-width: 34em; }
+
+  fieldset { border: 0; min-width: 0; margin-top: 20px; }
+  legend { padding: 0; font-weight: 600; }
+  .colours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .colours label {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 8px;
+    border-radius: 10px; box-shadow: inset 0 0 0 1px #8b9188;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .colours input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .colours i { width: 22px; height: 22px; border-radius: 50%; background: var(--bottle); flex: none; }
+  .colours label:has(:checked) { box-shadow: inset 0 0 0 3px var(--deep); background: color-mix(in srgb, var(--sky) 40%, #fff); font-weight: 600; }
+  .colours label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .promise { margin-top: 20px; }
+  .promise strong { font-weight: 600; }
+
+  h2 { font-size: 1.1875rem; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+  .details { margin-top: 28px; }
+  .details ul { list-style: none; margin-top: 6px; }
+  .details li { padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .details li:last-child { border-bottom: 0; }
+
+  /* Buy controls: pinned within thumb reach on phones, in the column on wide screens */
+  .buy {
+    position: fixed; inset: auto 0 0; z-index: 3;
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: #fff; border-top: 1px solid var(--line);
+  }
+  .buy-row { display: flex; gap: 12px; }
+  .stepper { display: flex; align-items: center; flex: none; border-radius: 10px; box-shadow: inset 0 0 0 1px #8b9188; }
+  .stepper button { width: 44px; height: 52px; font-size: 1.375rem; line-height: 1; border-radius: 10px; }
+  .stepper button:disabled { color: #a3a8a1; cursor: default; }
+  .stepper output { min-width: 26px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .primary {
+    display: flex; align-items: center; justify-content: center; flex: 1; min-height: 52px; padding: 0 16px;
+    border-radius: 10px; background: var(--deep); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: background-color .35s;
+  }
+  .primary:active { filter: brightness(.85); }
+  .added { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -6px 0 4px; }
+  .link { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+  /* Bag */
+  dialog {
+    width: 100%; max-width: none; max-height: 85svh; margin: auto 0 0; border: 0; overflow: auto;
+    padding: 12px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0; color: var(--ink); background: #fff;
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(20 24 19 / .5); }
+  .bag-head { display: flex; justify-content: space-between; align-items: center; }
+  .bag-lines { list-style: none; }
+  .bag-lines li { display: grid; grid-template-columns: 48px 1fr auto; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .thumb { grid-row: span 2; width: 48px; height: 88px; padding: 8px 0; background: var(--sky); border-radius: 8px; }
+  .bag-lines .stepper button { height: 44px; }
+  .bag-lines small { display: block; font-size: 1rem; color: var(--soft); }
+  .line-actions { grid-column: 2 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .subtotal { display: flex; justify-content: space-between; padding: 16px 0; font-weight: 700; font-size: 1.1875rem; }
+  .empty { padding: 20px 0 28px; }
+
+  @media (hover: hover) {
+    .primary:hover { filter: brightness(.88); }
+    .colours label:not(:has(:checked)):hover { box-shadow: inset 0 0 0 2px var(--soft); }
+    .stepper button:not(:disabled):hover { background: #eef0ed; }
+    .bag-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  }
+
+  @media (min-width: 720px) {
+    :root { --gutter: 32px; }
+    body { padding-bottom: 0; }
+    header { padding-top: 16px; }
+    main { display: grid; grid-template-columns: 1.1fr 1fr; }
+    .scene { position: sticky; top: 0; height: 100svh; }
+    .info { max-width: 560px; padding: clamp(84px, 14svh, 160px) clamp(32px, 5vw, 72px) 48px; }
+    .buy { position: static; padding: 0; border: 0; margin-top: 20px; display: flex; flex-direction: column-reverse; }
+    .added { margin: 6px 0 -6px; }
+    dialog { width: 440px; margin: auto; border-radius: 16px; padding: 16px 24px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="store">Fern & Field</span>
+  <button class="bag-open" type="button" data-open-bag>Bag (<span id="bag-count">0</span>)</button>
+</header>
+
+<main>
+  <div class="scene">
+    <svg viewBox="0 0 200 446" role="img" aria-labelledby="art-title">
+      <title id="art-title">Illustration of the Trail Bottle in Moss</title>
+      <defs>
+        <linearGradient id="round">
+          <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+          <stop offset=".12" stop-color="#000" stop-opacity=".08"/>
+          <stop offset=".24" stop-color="#fff" stop-opacity=".34"/>
+          <stop offset=".36" stop-color="#fff" stop-opacity=".06"/>
+          <stop offset=".6" stop-color="#000" stop-opacity=".06"/>
+          <stop offset=".9" stop-color="#000" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+        </linearGradient>
+        <linearGradient id="steel">
+          <stop offset="0" stop-color="#7d8382"/>
+          <stop offset=".24" stop-color="#fafbfb"/>
+          <stop offset=".5" stop-color="#b9bebd"/>
+          <stop offset=".72" stop-color="#dfe2e1"/>
+          <stop offset="1" stop-color="#666c6b"/>
+        </linearGradient>
+        <linearGradient id="cast" gradientUnits="userSpaceOnUse" x1="100" y1="436" x2="390" y2="370">
+          <stop offset="0" stop-color="#000" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#000" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M46 430 L150 443 L620 337 L560 314 Z" fill="url(#cast)"/>
+
+      <g id="bottle">
+        <path class="loop" d="M76 56V34q0-20 20-20h8q20 0 20 20v22"/>
+        <path class="lid" d="M58 60q0-8 8-8h68q8 0 8 8v34H58z"/>
+        <path d="M58 60q0-8 8-8h68q8 0 8 8v34H58z" fill="url(#round)"/>
+        <path d="M61 94h78v11H61z" fill="url(#steel)"/>
+        <path class="paint" d="M61 105h78c0 27 22 32 22 66v257H39V171c0-34 22-39 22-66z"/>
+        <path d="M61 105h78c0 27 22 32 22 66v257H39V171c0-34 22-39 22-66z" fill="url(#round)"/>
+        <path d="M39 426h122v6q0 12-12 12H51q-12 0-12-12z" fill="url(#steel)"/>
+      </g>
+    </svg>
+  </div>
+
+  <form class="info" id="product">
+    <h1>Trail Bottle 750&nbsp;ml</h1>
+    <div class="facts">
+      <p class="price">$39.00</p>
+      <p class="rating">
+        <svg class="stars" viewBox="0 0 90 18" aria-hidden="true">
+          <defs>
+            <path id="star" d="M9 1.2l2.4 5 5.4.7-4 3.8 1 5.4L9 13.500l-4.800 2.600 1-5.400-4-3.800 5.400-.7z"/>
+            <g id="five"><use href="#star"/><use href="#star" x="18"/><use href="#star" x="36"/><use href="#star" x="54"/><use href="#star" x="72"/></g>
+            <!-- 4 full stars plus 0.6 of the fifth -->
+            <clipPath id="score"><rect width="82.600" height="18"/></clipPath>
+          </defs>
+          <use href="#five" fill="#d3d7d1"/>
+          <use href="#five" fill="#1b1f1a" clip-path="url(#score)"/>
+        </svg>
+        <span><span class="sr">Rated </span>4.6<span class="sr"> out of 5</span> from 212 ratings</span>
+      </p>
+    </div>
+    <p class="blurb">A steel bottle that keeps water cold for 24 hours and tea hot for 12.</p>
+
+    <fieldset>
+      <legend>Colour</legend>
+      <div class="colours">
+        <label data-colour="moss"><input type="radio" name="colour" value="Moss" autocomplete="off" checked><i></i>Moss</label>
+        <label data-colour="clay"><input type="radio" name="colour" value="Clay" autocomplete="off"><i></i>Clay</label>
+        <label data-colour="slate"><input type="radio" name="colour" value="Slate" autocomplete="off"><i></i>Slate</label>
+      </div>
+    </fieldset>
+
+    <div class="buy">
+      <div role="status" id="status"></div>
+      <div class="buy-row">
+        <div class="stepper" role="group" aria-label="Quantity">
+          <button type="button" id="less" aria-label="Decrease quantity" disabled>−</button>
+          <output id="qty">1</output>
+          <button type="button" id="more" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="primary" type="submit">Add to bag</button>
+      </div>
+    </div>
+
+    <div class="promise">
+      <p><strong>In stock, ships tomorrow</strong></p>
+      <p>Free returns for 60 days</p>
+    </div>
+
+    <section class="details">
+      <h2>Details</h2>
+      <ul>
+        <li>Double wall steel</li>
+        <li>Weighs 340 g</li>
+        <li>Fits a bike cage</li>
+        <li>Dishwasher safe lid</li>
+      </ul>
+    </section>
+  </form>
+</main>
+
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-head">
+    <h2 id="bag-title" tabindex="-1">Your bag</h2>
+    <button class="link" type="button" id="bag-close">Close</button>
+  </div>
+  <p class="empty" id="bag-empty">Your bag is empty.</p>
+  <div id="bag-full" hidden>
+    <ul class="bag-lines" id="bag-lines"></ul>
+    <p class="subtotal"><span>Subtotal</span><span id="subtotal"></span></p>
+    <a class="primary" id="checkout" hidden>Check out</a>
+  </div>
+</dialog>
+
+<script>
+  // Set this to the store's checkout address. The "Check out" button stays hidden until it is set.
+  const CHECKOUT_URL = "";
+
+  const NAME = "Trail Bottle 750 ml", PRICE_CENTS = 3900, MAX = 99, KEY = "fern-field-bag";
+  const COLOURS = ["Moss", "Clay", "Slate"];
+  const $ = id => document.getElementById(id);
+  const money = cents => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const root = document.documentElement, form = $("product"), bagDialog = $("bag");
+
+  // The bag maps a colour to a quantity, e.g. { Moss: 2 }. It survives a reload where storage is allowed.
+  const bag = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+    for (const c of COLOURS) if (Number.isInteger(saved[c]) && saved[c] > 0) bag[c] = Math.min(MAX, saved[c]);
+  } catch {}
+
+  /* Colour */
+  form.addEventListener("change", () => {
+    const colour = form.elements.colour.value;
+    root.dataset.colour = colour.toLowerCase();
+    $("art-title").textContent = `Illustration of the Trail Bottle in ${colour}`;
+    document.querySelector("meta[name=theme-color]").content = getComputedStyle(root).getPropertyValue("--sky").trim();
+    $("status").replaceChildren();
+  });
+
+  /* Quantity */
+  let qty = 1;
+  function setQty(n) {
+    qty = Math.max(1, Math.min(MAX, n));
+    $("qty").textContent = qty;
+    $("less").disabled = qty === 1;
+    $("more").disabled = qty === MAX;
+  }
+  $("less").onclick = () => setQty(qty - 1);
+  $("more").onclick = () => setQty(qty + 1);
+
+  /* Add to bag */
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const colour = form.elements.colour.value, before = bag[colour] || 0;
+    bag[colour] = Math.min(MAX, before + qty);
+    const added = bag[colour] - before;
+    renderBag();
+    const row = document.createElement("div");
+    row.className = "added";
+    row.innerHTML = `<span></span><button class="link" type="button" data-open-bag>View bag</button>`;
+    row.firstChild.textContent = added ? `Added ${added} in ${colour}` : `Limit of ${MAX} in ${colour} reached`;
+    $("status").replaceChildren(row);
+    setQty(1);
+  });
+
+  /* Bag */
+  function renderBag() {
+    const lines = COLOURS.filter(c => bag[c]);
+    const count = lines.reduce((sum, c) => sum + bag[c], 0);
+    $("bag-count").textContent = count;
+    $("bag-empty").hidden = count > 0;
+    $("bag-full").hidden = count === 0;
+    $("subtotal").textContent = money(count * PRICE_CENTS);
+    $("bag-lines").innerHTML = lines.map(c => `
+      <li data-line="${c}" data-colour="${c.toLowerCase()}">
+        <svg class="thumb" viewBox="0 0 200 446" aria-hidden="true"><use href="#bottle"/></svg>
+        <div>${NAME}<small>${c}</small></div>
+        <div>${money(bag[c] * PRICE_CENTS)}</div>
+        <div class="line-actions">
+          <div class="stepper" role="group" aria-label="Quantity in ${c}">
+            <button type="button" data-step="-1" aria-label="Decrease quantity in ${c}" ${bag[c] === 1 ? "disabled" : ""}>−</button>
+            <output>${bag[c]}</output>
+            <button type="button" data-step="1" aria-label="Increase quantity in ${c}" ${bag[c] === MAX ? "disabled" : ""}>+</button>
+          </div>
+          <button class="link" type="button" data-remove aria-label="Remove ${c} bottle">Remove</button>
+        </div>
+      </li>`).join("");
+    try { localStorage.setItem(KEY, JSON.stringify(bag)); } catch {}
+  }
+
+  $("bag-lines").addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    const colour = button.closest("li").dataset.line, step = Number(button.dataset.step);
+    if (step) bag[colour] += step; else delete bag[colour];
+    renderBag();
+    // The list was redrawn, so put keyboard focus back where it was.
+    const line = $("bag-lines").querySelector(`[data-line="${colour}"]`);
+    const same = line && line.querySelector(`[data-step="${step}"]:not(:disabled)`);
+    (same || (line && line.querySelector("[data-step]:not(:disabled)")) || $("bag-title")).focus();
+  });
+
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-open-bag]")) {
+      $("status").replaceChildren();
+      document.querySelector(".bag-open").focus({ preventScroll: true }); // focus returns here on close
+      bagDialog.showModal();
+    }
+  });
+  $("bag-close").onclick = () => bagDialog.close();
+  bagDialog.addEventListener("click", e => {
+    // A click on the dialog element itself but outside its box is a click on the backdrop.
+    if (e.target !== bagDialog) return;
+    const r = bagDialog.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) bagDialog.close();
+  });
+
+  if (CHECKOUT_URL) { $("checkout").href = CHECKOUT_URL; $("checkout").hidden = false; }
+  renderBag();
+</script>
+</body>
+</html>

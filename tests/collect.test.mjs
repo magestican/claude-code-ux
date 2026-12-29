@@ -133,6 +133,15 @@ test("a tall header that holds the page's h1 is content, not chrome", async () =
   assert.ok(at(m, 60).includes("content") && !at(m, 60).includes("chrome"), JSON.stringify(m.boxes));
 });
 
+test("a header that holds the h1 and the page's own figures is content, not chrome", async () => {
+  const body = (figures) => `<header style="height:200px"><h1 style="margin:0;font-size:20px">Tip calculator</h1><p>Each person pays 0.00</p>${figures}</header><main><p>Bill</p></main>`;
+  for (const figures of ["<dl><dt>Tip</dt><dd>0.00</dd></dl>", "<output>0.00</output>"]) {
+    const m = await run(body(figures));
+    assert.ok(at(m, 10).includes("content") && !at(m, 10).includes("chrome"), JSON.stringify(m.boxes));
+  }
+  assert.ok(at(await run(body("")), 10).includes("chrome"));
+});
+
 test("a short header bar with a logo h1 stays chrome", async () => {
   const m = await run(`<header style="height:56px"><h1 style="margin:0;font-size:20px">Site</h1></header><main><p>Body</p></main>`);
   assert.ok(at(m, 10).includes("chrome") && !at(m, 10).includes("content"), JSON.stringify(m.boxes));
@@ -312,6 +321,12 @@ test("actions: controls in the page body only, not header / nav / pinned tab bar
   assert.deepEqual(labels, ["Start a workout", "Buy dumbbells"], JSON.stringify(m.actions));
   assert.equal(m.actions[1].external, true);
   assert.equal(m.actions[0].external, false);
+});
+
+test("actions: a pinned buy button counts, a pinned cookie or newsletter button does not", async () => {
+  const m = await run(`<main><h1>Bottle</h1><p>Steel</p></main>
+    <div style="position:fixed;bottom:0;left:0;right:0;height:56px"><button>Add to bag</button><button>Accept cookies</button><button>Subscribe</button></div>`);
+  assert.deepEqual(m.actions.map((a) => a.label), ["Add to bag"], JSON.stringify(m.actions));
 });
 
 test("actions: a pinned <main> is the page's body; a pinned cookie bar is not", async () => {
