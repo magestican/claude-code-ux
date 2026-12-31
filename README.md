@@ -1,5 +1,7 @@
 # claude-code-ux
 
+[![Listed on ClaudePluginHub](https://www.claudepluginhub.com/badge/magestican-ux)](https://www.claudepluginhub.com/plugins/magestican-ux)
+
 claude-code-ux gives Claude Code a set of UX rules and a tool that measures a page the way a phone shows it. Claude reads the rules when it works on a website, measures the first screen before and after a change, and has to look at its own screenshots before it ends the turn.
 
 It is a Claude Code plugin written in plain Node, with one dependency, `playwright-core`. It sends no telemetry. The audit opens the addresses you give it in a headless browser, and nothing else goes over the network. This is an independent project, not affiliated with or endorsed by Anthropic.
